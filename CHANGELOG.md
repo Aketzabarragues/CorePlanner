@@ -35,6 +35,14 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
   corto ("2 – 4 nov", con el ISO en el `title`). Las columnas tienen ancho maximo y
   quedan alineadas a la izquierda, para que las tarjetas no se estiren al ancho de la
   pantalla.
+- **frontend**: la cabecera del calendario pasa a una linea. La celda de dia lleva el
+  numero y el nombre ("2 Lun"); el festivo baja a una segunda linea de la celda como texto
+  de color, sin caja, con el alcance en el `title` (en la linea del numero no cabia: la
+  columna de dia mide unos 67 px). "Hoy" deja de ser una pastilla azul: se marca la celda
+  y el numero va en el color de marca. La clave ISO de la semana sale del DOM visible y
+  queda en el `title` de la celda del rango. La barra pinta el nombre del proyecto solo
+  si ocupa tres o mas dias, y su nombre accesible lo nombra siempre. La columna de
+  nombres pasa a 200 px, como ya decia la metrica del motor.
 
 ### Fixed
 

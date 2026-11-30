@@ -27,13 +27,28 @@
  * la tarea (`puedeRedimensionarInicio` / `puedeRedimensionarFin`): una barra
  * recortada por la semana no se redimensiona por el extremo que no se ve.
  *
+ * El nombre del proyecto solo se pinta si la barra es ancha: por debajo del
+ * umbral no cabe y queda solo en el globo y en el `title`. El ancho no se
+ * mide: la barra ya sabe cuantos dias ocupa en la semana (`span`, el mismo
+ * dato que va en `data-columnas`).
+ *
  * El teclado se opera igual que la barra del Gantt: roving tabindex, la
  * unica barra con `tabindex` 0 es la enfocada (`seleccionada`), el foco la
  * emite con `seleccionar` y cada tecla se sube con `tecla`. El `aria-label`
  * es la descripcion completa de la tarea; sin permiso de escritura la barra
  * se anuncia deshabilitada, pero sigue enfocable para leerse.
  */
+import { computed } from 'vue'
+
 import { conBlanco, pildora } from '../../utils/statusColor'
+
+/**
+ * Columnas minimas para que la barra ensene el nombre del proyecto.
+ *
+ * Con menos de tres dias la barra es demasiado estrecha para que el nombre se
+ * lea: se queda en el globo y en el `title` de la barra, que si los tienen.
+ */
+const COLUMNAS_MINIMAS_PROYECTO = 3
 
 const props = defineProps({
   /** Barra con su celda: {tarea, inicio, fin, carril, span}. */
@@ -55,6 +70,15 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['drag-start', 'abrir', 'seleccionar', 'tecla', 'contexto', 'entrar', 'salir'])
+
+/**
+ * Si la barra tiene sitio para el nombre del proyecto.
+ *
+ * `span` es el numero de columnas de dia que la barra ocupa en la semana
+ * visible: el mismo dato que sale en `data-columnas`. No hace falta medir el
+ * DOM.
+ */
+const muestraProyecto = computed(() => Number(props.barra.span ?? 0) >= COLUMNAS_MINIMAS_PROYECTO)
 
 /**
  * Agarrar la barra: solo boton izquierdo, fuera de controles y con permiso de
@@ -151,7 +175,10 @@ function estiloBarra(tarea) {
         {{ barra.tarea.progress }} %
       </span>
     </span>
-    <span class="truncate font-mono text-cp-micro leading-tight opacity-80">
+    <span
+      v-if="muestraProyecto"
+      class="truncate font-mono text-cp-micro leading-tight opacity-80"
+    >
       {{ barra.tarea.project_name }}
     </span>
 

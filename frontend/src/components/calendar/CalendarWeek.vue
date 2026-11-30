@@ -161,12 +161,14 @@ function extremoVisible(tarea, campo) {
 }
 
 /**
- * Etiqueta aria de la barra: titulo, persona, fechas y avance, en el mismo
- * criterio que el Gantt. Sin permiso de escritura termina en "Solo lectura.".
+ * Etiqueta aria de la barra: titulo, proyecto, persona, fechas y avance, en
+ * el mismo criterio que el Gantt. El proyecto siempre va, pintado o no en la
+ * barra: es lo que identifica la barra por color. Sin permiso de escritura
+ * termina en "Solo lectura.".
  */
 function etiquetaAriaDe(tarea, editable) {
   if (!tarea) return ''
-  const partes = [tarea.title]
+  const partes = [tarea.title, tarea.project_name]
   if (tarea.assigned_name) partes.push(tarea.assigned_name)
   const desde = parseIsoDate(tarea.start)
   const hasta = parseIsoDate(tarea.end)
@@ -265,7 +267,7 @@ function alCrearHueco(event) {
       >
         <th
           v-if="indiceCarril === 0"
-          class="sticky left-0 z-10 w-40 border-r border-borde bg-tarjeta px-3 py-1.5 text-left align-top"
+          class="sticky left-0 z-10 w-[200px] border-r border-borde bg-tarjeta px-3 py-1.5 text-left align-top"
           :rowspan="fila.carriles.length"
           scope="row"
           :data-testid="

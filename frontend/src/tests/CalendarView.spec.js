@@ -366,21 +366,19 @@ describe('CalendarView', () => {
     expect(wrapper.findAll('[data-testid="week-lanes"]')).toHaveLength(6)
   })
 
-  it('cada semana lleva su rango en negrita y su clave en mono', async () => {
+  it('cada semana lleva su rango en negrita y su clave ISO en el title de la celda', async () => {
     const { wrapper } = await mountView()
 
     const rangos = wrapper.findAll('[data-testid="week-lane-range"]')
     expect(rangos).toHaveLength(6)
     expect(rangos[1].text()).toBe('2 - 8 nov')
     expect(rangos[2].text()).toBe('9 - 15 nov')
-    // El rango va en negrita sin mono; la clave ISO, en mono atenuada.
+    // El rango va en negrita sin mono; la celda solo lo lleva, sin clave ISO
+    // pintada: esta es dato de desarrollo y se queda en el title de la celda.
     expect(rangos[1].classes()).toContain('font-bold')
     expect(rangos[1].classes()).not.toContain('font-mono')
-    const celda = rangos[1].element.closest('th')
-    const clave = celda.children[1]
-    expect(clave.textContent).toBe('2026-W45')
-    expect([...clave.classList]).toContain('font-mono')
-    expect(wrapper.findAll('[data-testid="week-lanes"]')[2].text()).toContain('2026-W46')
+    expect(rangos[1].element.parentElement.childElementCount).toBe(1)
+    expect(rangos[1].element.closest('th').getAttribute('title')).toBe('Semana 2026-W45')
   })
 
   it('cada persona tiene su fila en cada semana', async () => {
@@ -458,10 +456,19 @@ describe('CalendarView', () => {
     // El avance va a la derecha: es el segundo elemento de la primera linea.
     expect(lineas[0].children[1].textContent.trim()).toBe('50 %')
     expect([...lineas[0].children[1].classList]).toContain('font-mono')
-    // Segunda linea: el nombre del proyecto, mono y atenuado.
+    // Segunda linea: el nombre del proyecto, mono y atenuado. La barra ocupa
+    // cinco dias, por encima del umbral de tres columnas.
     expect(lineas[1].textContent).toBe('Linea Pasteurizadora SIVE')
     expect([...lineas[1].classList]).toContain('font-mono')
     expect([...lineas[1].classList]).toContain('opacity-80')
+
+    // Barra estrecha (dos columnas): el nombre del proyecto no cabe y no se
+    // pinta; queda en el title, que si lo lleva.
+    const segunda = wrapper.findAll('[data-testid="week-lanes"]')[2].find('[data-testid="week-task"]')
+    expect(segunda.attributes('data-columnas')).toBe('2')
+    expect([...segunda.element.children]).toHaveLength(1)
+    expect(segunda.text()).not.toContain('Red de tuberias linea 2')
+    expect(segunda.attributes('title')).toContain('Red de tuberias linea 2')
   })
 
   it('marca el dia de hoy en la cabecera', async () => {
@@ -474,6 +481,12 @@ describe('CalendarView', () => {
     expect(
       wrapper.findAll('[data-testid="week-lanes"]')[1].find('[data-testid="week-lane-today"]').exists(),
     ).toBe(true)
+    // La senal visual no es una pastilla: la celda entera lleva el tinte suave
+    // de la marca y el boton del numero va en el color de marca.
+    const celda = wrapper.find('[data-testid="week-lane-head-2026-11-06"]')
+    expect(celda.classes()).toContain('bg-primario-suave')
+    expect(celda.find('button').classes()).toContain('text-primario-fuerte')
+    expect(celda.find('button').attributes('aria-label')).toBe('Ver el día 6 (hoy)')
   })
 
   it('marca los dias no laborables con su alcance', async () => {
@@ -485,24 +498,28 @@ describe('CalendarView', () => {
     expect(marcados[1].text()).toBe('Fiesta local')
   })
 
-  it('la celda de cada dia lleva nombre y festivo arriba, numero y hoy debajo', async () => {
+  it('la celda del dia lleva numero y nombre en la primera linea y el festivo en la segunda', async () => {
     const { wrapper } = await mountView()
 
-    // El lunes 2 es festivo global: dos filas, con el festivo a la derecha del
-    // nombre del dia y el numero abajo.
+    // El lunes 2 es festivo global: dos lineas. La primera, el numero (boton)
+    // y el nombre del dia; la segunda, el festivo como texto sin caja, con el
+    // alcance en el title.
     const lunes = wrapper.find('[data-testid="week-lane-head-2026-11-02"]')
-    const [arriba, debajo] = lunes.element.children
+    const [linea1, linea2] = lunes.element.children
     expect(lunes.element.children).toHaveLength(2)
-    // El nombre del dia va primero; el festivo no se le pega: esta en su span.
-    expect(arriba.firstElementChild.textContent.trim()).toBe('Lun')
-    const festivo = arriba.querySelector('[data-testid="week-lane-holiday"]')
+    expect(linea1.querySelector('button').textContent.trim()).toBe('2')
+    expect(linea1.textContent).toContain('Lun')
+    const festivo = linea2.querySelector('[data-testid="week-lane-holiday"]')
     expect(festivo?.textContent?.trim()).toBe('Puente')
-    expect(debajo.querySelector('button').textContent.trim()).toBe('2')
+    expect(festivo.getAttribute('title')).toBe('Puente')
 
-    // Hoy (viernes 6): la pill "Hoy" va en la segunda fila, junto al numero.
-    const hoy = wrapper.find('[data-testid="week-lane-head-2026-11-06"]')
-    const pill = hoy.element.children[1].querySelector('[data-testid="week-lane-today"]')
-    expect(pill?.textContent?.trim()).toBe('Hoy')
+    // Un dia sin festivo, como el miercoles 4: la celda solo lleva la linea
+    // del numero.
+    const miercoles = wrapper.find('[data-testid="week-lane-head-2026-11-04"]')
+    expect(miercoles.element.children).toHaveLength(1)
+    expect(
+      miercoles.element.querySelector('[data-testid="week-lane-holiday"]') === null,
+    ).toBe(true)
   })
 
   it('la fila de sin asignar sale solo donde hay tareas sin persona', async () => {
@@ -2708,11 +2725,13 @@ describe('CalendarView: arrastrar a otro dia, crear y editar', () => {
       expect(wrapper.find('[data-task-id="2"]').attributes('tabindex')).toBe('0')
     })
 
-    it('el aria-label describe la tarea y anade Solo lectura. sin permiso', async () => {
+    it('el aria-label describe la tarea con su proyecto y anade Solo lectura. sin permiso', async () => {
       setupFetchEdicion()
       const { wrapper } = await mountView()
+      // El proyecto va siempre en la etiqueta, pintado o no en la barra: es
+      // lo que la identifica por color.
       expect(wrapper.find('[data-task-id="1"]').attributes('aria-label')).toBe(
-        'Programacion SCADA Ana Del 2 de nov al 6 de nov de 2026. 50 % de avance.',
+        'Programacion SCADA Linea Pasteurizadora SIVE Ana Del 2 de nov al 6 de nov de 2026. 50 % de avance.',
       )
 
       await mountView()
@@ -2721,7 +2740,7 @@ describe('CalendarView: arrastrar a otro dia, crear y editar', () => {
       expect(
         soloLectura.find('[data-task-id="1"]').attributes('aria-label'),
       ).toBe(
-        'Programacion SCADA Ana Del 2 de nov al 6 de nov de 2026. 50 % de avance. Solo lectura.',
+        'Programacion SCADA Linea Pasteurizadora SIVE Ana Del 2 de nov al 6 de nov de 2026. 50 % de avance. Solo lectura.',
       )
       expect(soloLectura.find('[data-task-id="1"]').attributes('aria-disabled')).toBe('true')
     })

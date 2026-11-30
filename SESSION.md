@@ -5,8 +5,8 @@
 Tanda de tokens del frontend: llevarla al registro visual actual
 (Linear/Vercel/Stripe): tipografia neutra con `tabular-nums` en las cifras, radio
 pequeno y consistente, bordes finos, un solo acento y sin etiquetas en
-VERSALITAS. Despues, por componentes: la vista de Capacidad y la de Tablero,
-que se veian sobrecargadas.
+VERSALITAS. Despues, por componentes: la vista de Capacidad, la de Tablero y la
+de Calendario, que se veian sobrecargadas.
 
 Commits locales de checkpoint (sin push, sin merge):
 
@@ -27,6 +27,10 @@ Commits locales de checkpoint (sin push, sin merge):
   estado, sin linea "libre X h" (baja al detalle de celda), leyenda en
   insignias, avisos en su propia fila, cabecera de semana a una linea y el
   total de equipo quantizado (ya no sale 157.76999999999998).
+- `761af08` tarjeta del tablero a tres filas y a los controles del sistema.
+- `?` calendario: cabecera de dias a una linea, festivo como texto de color en
+  su propia linea, "Hoy" marcando la celda, clave ISO al `title`, proyecto en
+  la barra solo si ocupa 3+ dias, columna de nombres a 200 px.
 
 ## 2) Cambios realizados
 
@@ -74,11 +78,15 @@ OK, `npm run build` OK. Sin backend tocado.
   estilos en linea y no se tocan.
 - **El orden de los `<select>` de la tarjeta es contrato**: responsable y luego
   estado; lo indexan varios tests.
+- **`CALENDAR_METRICS` no lo importa nadie**: la geometria real se mide del DOM
+  (`CalendarGrid.vue:239-240` mide el primer `th` y divide el ancho entre 7).
+  El fichero es documentacion, no codigo. Queda decidir si se borra o si se
+  conecta de verdad para que las medidas sean la fuente.
 
 ## 4) Pendientes / siguiente paso inmediato
 
 - Revision visual del usuario. El lateral, el radio base, la matriz de
-  capacidad y el tablero no se han visto renderizados.
+  capacidad, el tablero y el calendario no se han visto renderizados.
 - **Sin push de la tanda de tokens**: los commits de `c4e0c42` a `fc2be5e` estan
   en local; `origin/Main` esta en `3e21619`.
 - La cabecera de semana en una linea ensancha la columna (~128 px): a 1440 px la
@@ -97,5 +105,8 @@ OK, `npm run build` OK. Sin backend tocado.
   - Hay tres "fecha corta" distintas en el frontend (`ganttColumns.js`,
     `MyWorkView.vue`, `PanelView.vue`): el tablero reutiliza
     `shortMonthName` de `utils/month.js` en vez de anadir una cuarta.
-- Siguiente componente por el mismo camino: el calendario y el Panel.
+  - `CALENDAR_METRICS` no lo importa nadie (ver arriba).
+- Siguiente por el mismo camino: el Panel (4 KPIs, grafico por semana, tabla de
+  estado por departamento y lista de incidencias) y, si sigue pidiendo, la vista
+  de proyecto.
 - Opcionales sin pedir: tema oscuro (infra `[data-tema]` lista), `.ics` del Gantt.

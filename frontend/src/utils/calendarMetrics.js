@@ -10,7 +10,7 @@
 
 export const CALENDAR_METRICS = {
   altoCarril: 28, // Sub-fila de una persona dentro de su fila
-  altoCabeceraDia: 56, // Cabecera de los siete dias de la semana
+  altoCabeceraDia: 47, // Cabecera de los siete dias: 18 + 2 + 14 + 12 + 1, con festivo
   anchoMinColumnaDia: 96, // Minimo de una columna de dia, antes de desplazar
   anchoNombres: 200, // Columna de nombres
   handleWidth: 8, // Zona sensible del asa de redimension

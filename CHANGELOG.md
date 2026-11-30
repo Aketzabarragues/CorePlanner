@@ -29,6 +29,12 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
   tres avisos del equipo quedan en su propia fila y la cabecera de semana se compacta
   en una linea. El total de equipo deja de mostrar `157.76999999999998`: se cuantiza a
   centimas de hora.
+- **frontend**: la tarjeta del tablero pasa a tres filas (titulo, meta y estado) y a los
+  controles del sistema. El responsable y el estado son campos compactos de 28 px, las
+  horas son una cifra discreta en vez de un rectangulo azul, y las fechas van en formato
+  corto ("2 – 4 nov", con el ISO en el `title`). Las columnas tienen ancho maximo y
+  quedan alineadas a la izquierda, para que las tarjetas no se estiren al ancho de la
+  pantalla.
 
 ### Fixed
 

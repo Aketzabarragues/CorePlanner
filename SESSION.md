@@ -5,8 +5,8 @@
 Tanda de tokens del frontend: llevarla al registro visual actual
 (Linear/Vercel/Stripe): tipografia neutra con `tabular-nums` en las cifras, radio
 pequeno y consistente, bordes finos, un solo acento y sin etiquetas en
-VERSALITAS. Despues, por componentes: la vista de Capacidad, que se veia
-sobrecargada.
+VERSALITAS. Despues, por componentes: la vista de Capacidad y la de Tablero,
+que se veian sobrecargadas.
 
 Commits locales de checkpoint (sin push, sin merge):
 
@@ -23,6 +23,10 @@ Commits locales de checkpoint (sin push, sin merge):
 - `39b98f6` celdas de capacidad mas claras: cada estado baja un paso en su
   rampa; texto, barra y borde intactos.
 - `fc2be5e` entrada del CHANGELOG.
+- `cb3d7d9` matriz de capacidad como rejilla: la celda sin caja ni borde de
+  estado, sin linea "libre X h" (baja al detalle de celda), leyenda en
+  insignias, avisos en su propia fila, cabecera de semana a una linea y el
+  total de equipo quantizado (ya no sale 157.76999999999998).
 
 ## 2) Cambios realizados
 
@@ -64,11 +68,17 @@ OK, `npm run build` OK. Sin backend tocado.
   barra, y el filete lo pone la tabla (`border-separate border-spacing-0`).
   El borde de estado sigue existiendo como token, pero solo lo usan la muestra
   de la leyenda y la previsualizacion de arrastre.
+- **El tablero se toca solo en `KanbanView.vue`**: `utils/kanban.js` y
+  `utils/statusColor.js` los usan unas 10 vistas (My Work, resumen, detalle de
+  tarea, Gantt, calendario...), asi que las pastillas de estado se pintan con
+  estilos en linea y no se tocan.
+- **El orden de los `<select>` de la tarjeta es contrato**: responsable y luego
+  estado; lo indexan varios tests.
 
 ## 4) Pendientes / siguiente paso inmediato
 
-- Revision visual del usuario. El lateral y el radio base, y ahora la matriz de
-  capacidad, no se han visto renderizados.
+- Revision visual del usuario. El lateral, el radio base, la matriz de
+  capacidad y el tablero no se han visto renderizados.
 - **Sin push de la tanda de tokens**: los commits de `c4e0c42` a `fc2be5e` estan
   en local; `origin/Main` esta en `3e21619`.
 - La cabecera de semana en una linea ensancha la columna (~128 px): a 1440 px la
@@ -84,5 +94,8 @@ OK, `npm run build` OK. Sin backend tocado.
     (`--cp-carga-capacidad-desconocida-borde` a slate-400), no de fondo.
   - Quedan clases `white` de Tailwind en `DayDetail.vue` (`bg-white/20`,
     `bg-white/10`, `border-white/40`): velos alfa, no colores de estado.
-- Siguiente componente por el mismo camino: el tablero y el calendario.
+  - Hay tres "fecha corta" distintas en el frontend (`ganttColumns.js`,
+    `MyWorkView.vue`, `PanelView.vue`): el tablero reutiliza
+    `shortMonthName` de `utils/month.js` en vez de anadir una cuarta.
+- Siguiente componente por el mismo camino: el calendario y el Panel.
 - Opcionales sin pedir: tema oscuro (infra `[data-tema]` lista), `.ics` del Gantt.

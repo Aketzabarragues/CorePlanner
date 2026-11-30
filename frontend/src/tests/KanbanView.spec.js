@@ -376,7 +376,11 @@ describe('KanbanView', () => {
     expect(texto).toContain('Esquemas EPLAN')
     expect(texto).toContain('Ana')
     expect(texto).toContain('10 h')
-    expect(texto).toContain('2026-11-02')
+    // Las fechas van en formato corto, sin ISO.
+    expect(texto).toContain('2 – 4 nov')
+    // El ISO completo se conserva en el title del span de fechas.
+    const fechas = wrapper.find('article span[title^="2026-11-02"]')
+    expect(fechas.attributes('title')).toBe('2026-11-02 → 2026-11-04')
   })
 
   it('si la peticion de estados falla, la tarea con estado propio del proyecto sigue en el tablero y se puede elegir', async () => {
@@ -794,9 +798,8 @@ describe('KanbanView', () => {
     const wrapper = await mountKanban()
 
     const tarjeta = wrapper.findAll('article')[0]
-    // El badge de horas es el span de la fila de controles.
-    const badge = tarjeta.findAll('span').find((s) => s.text().includes('h'))
-    await badge.trigger('dblclick')
+    const horas = tarjeta.find('[data-testid="kanban-hours"]')
+    await horas.trigger('dblclick')
     await flushPromises()
 
     const input = tarjeta.find('input[type="number"]')
@@ -885,14 +888,14 @@ describe('KanbanView', () => {
     }
 
     const tarjeta = wrapper.findAll('article')[0]
-    for (const clase of ['rounded-control', 'border-borde', 'bg-tarjeta', 'shadow-control']) {
+    for (const clase of ['rounded-control', 'border-borde', 'bg-tarjeta', 'shadow-tarjeta']) {
       expect(tarjeta.classes()).toContain(clase)
     }
 
-    const horas = tarjeta
-      .findAll('span')
-      .find((el) => /\d/.test(el.text()) && el.text().includes('h'))
-    expect(horas.classes()).toContain('bg-primario-fuerte')
-    expect(horas.classes()).toContain('text-sobre-primario')
+    // Las horas son una cifra discreta, sin badge de fondo.
+    const horas = tarjeta.find('[data-testid="kanban-hours"]')
+    for (const clase of ['font-mono', 'text-cp-xs', 'tabular-nums', 'text-texto-suave']) {
+      expect(horas.classes()).toContain(clase)
+    }
   })
 })

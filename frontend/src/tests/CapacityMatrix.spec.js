@@ -203,9 +203,9 @@ describe('CapacityMatrix', () => {
     expect(celda.classes()).toContain('text-carga-sobrecarga-alta-texto')
     // 48 h de 40 h: el triangulo va junto al valor y el porcentaje se queda en
     // texto, sin depender del color; el nombre accesible tambien lo lleva.
-    expect(celda.text()).toContain('48/40')
-    expect(celda.text()).toContain('libre -8 h')
+    expect(celda.text()).toContain('48')
     expect(celda.text()).toContain('120 %')
+    expect(celda.text()).toContain('/40')
     expect(celda.find('svg').exists()).toBe(true)
     expect(celda.attributes('aria-label')).toContain('120 %')
   })
@@ -245,15 +245,14 @@ describe('CapacityMatrix', () => {
     expect(vacia.element.querySelector('.bg-texto\\/10')).toBeNull()
   })
 
-  it('la celda con carga muestra valor y horas libres en dos lineas, sin porcentaje', async () => {
+  it('la celda con carga muestra valor y capacidad en dos lineas, sin porcentaje', async () => {
     setupFetch()
     const wrapper = await mountMatrix()
 
-    // 24 h de 40 h en modo Horas: "24/40" y "libre 16 h"; el porcentaje no
-    // sale en texto, se queda en el aria-label.
+    // 24 h de 40 h en modo Horas: el valor y la capacidad en dos lineas; el
+    // porcentaje no sale en texto, se queda en el aria-label.
     const celda = wrapper.get('[data-testid="cell-2-2026-W45"]')
     expect(celda.text()).toContain('24/40')
-    expect(celda.text()).toContain('libre 16 h')
     expect(celda.text()).not.toContain('%')
     expect(celda.attributes('aria-label')).toContain('60 %')
   })
@@ -410,43 +409,56 @@ describe('CapacityMatrix', () => {
     setupFetch()
     const wrapper = await mountMatrix()
 
+    // Sin carga y capacidad desconocida no llevan rango: solo el nombre.
     const texto = wrapper.text()
+    expect(texto).toContain('Sin carga')
+    expect(texto).toContain('Capacidad desconocida')
     expect(texto).toContain('< 50 % Libre')
     expect(texto).toContain('50-85 % Carga media')
     expect(texto).toContain('85-100 % Óptimo')
     expect(texto).toContain('100-110 % Sobrecarga leve')
     expect(texto).toContain('> 110 % Sobrecarga alta')
-    expect(texto).toContain('0 h Sin carga')
-    expect(texto).toContain('sin capacidad Capacidad desconocida')
   })
 
-  it('el resumen es una fila: chips a la izquierda, leyenda a la derecha', async () => {
+  it('el resumen es una columna: arriba los chips, abajo la leyenda', async () => {
     setupFetch()
     const wrapper = await mountMatrix()
 
-    const fila = wrapper
+    const bloque = wrapper
       .get('[data-testid="summary-overload"]')
       .element.parentElement.parentElement
-    expect(fila.className).toContain('justify-between')
+    expect(bloque.className).toContain('flex-col')
+    // Los dos grupos son los dos hijos del bloque: primero los chips,
+    // despues la leyenda.
+    expect(bloque.children).toHaveLength(2)
 
-    // Los tres chips van juntos, en el grupo izquierdo.
-    const grupoIzq = fila.firstElementChild
+    const grupoChips = bloque.firstElementChild
     for (const testid of ['summary-overload', 'summary-free', 'summary-average']) {
-      expect(grupoIzq.querySelector(`[data-testid="${testid}"]`)).toBeTruthy()
+      expect(grupoChips.querySelector(`[data-testid="${testid}"]`)).toBeTruthy()
     }
 
-    // La leyenda va en el grupo derecho: siete estados, con muestra y rango.
-    const grupoDer = grupoIzq.nextElementSibling
-    const items = Array.from(grupoDer.children)
+    // La leyenda va debajo: siete estados, con muestra y rango.
+    const grupoLeyenda = grupoChips.nextElementSibling
+    const items = Array.from(grupoLeyenda.children)
     expect(items).toHaveLength(7)
-    expect(items[0].textContent).toContain('0 h')
-    expect(items[1].textContent).toContain('sin capacidad')
-    expect(items[2].textContent).toContain('< 50 %')
-    expect(items[6].textContent).toContain('> 110 %')
+    // Afirma insignia por insignia: el texto de la fila va pegado en el DOM.
+    const textos = items.map((item) => item.textContent)
+    expect(textos[0]).toContain('Sin carga')
+    expect(textos[1]).toContain('Capacidad desconocida')
+    expect(textos[2]).toContain('< 50 %')
+    expect(textos[2]).toContain('Libre')
+    expect(textos[3]).toContain('50-85 %')
+    expect(textos[3]).toContain('Carga media')
+    expect(textos[4]).toContain('85-100 %')
+    expect(textos[4]).toContain('Óptimo')
+    expect(textos[5]).toContain('100-110 %')
+    expect(textos[5]).toContain('Sobrecarga leve')
+    expect(textos[6]).toContain('> 110 %')
+    expect(textos[6]).toContain('Sobrecarga alta')
     for (const item of items) {
       const muestra = item.querySelector('span')
       expect(muestra.className).toContain('border')
-      expect(muestra.className).toContain('rounded-control')
+      expect(muestra.className).toContain('rounded-full')
     }
   })
 
@@ -1051,7 +1063,10 @@ describe('CapacityMatrix', () => {
     expect(wrapper.get('[data-testid="mode-pct"]').attributes('aria-pressed')).toBe('false')
     const celda = wrapper.get('[data-testid="cell-2-2026-W46"]')
     expect(celda.find('[data-testid="cell-project"]').exists()).toBe(false)
-    expect(celda.text()).toContain('48/40')
+    // Sobrecarga: el valor va con su porcentaje antes de la capacidad.
+    expect(celda.text()).toContain('48')
+    expect(celda.text()).toContain('120 %')
+    expect(celda.text()).toContain('/40')
   })
 
   it('el modo de proyectos enseña de que proyectos sale cada celda', async () => {
@@ -1459,40 +1474,20 @@ describe('capacidad libre', () => {
     setActivePinia(createPinia())
   })
 
-  it('la celda enseña las horas libres: capacidad menos carga', async () => {
+  it('la celda no enseña horas libres: lo unico que queda es el detalle', async () => {
     setupFetch()
     const wrapper = await mountMatrix()
 
-    // Ana W45: 10 h de 40.
-    expect(wrapper.get('[data-testid="cell-1-2026-W45"] [data-testid="cell-libre"]').text()).toContain(
-      'libre 30 h',
-    )
-  })
-
-  it('si la carga pasa de la capacidad, las libres salen negativas', async () => {
-    setupFetch()
-    const wrapper = await mountMatrix()
-
-    // Sebastian W46: 48 h de 40.
+    // La linea "libre X h" ya no esta en la celda: el detalle de celda
+    // (CellBreakdown, con su propio spec) sigue enseñando la capacidad libre.
     expect(
-      wrapper.get('[data-testid="cell-2-2026-W46"] [data-testid="cell-libre"]').text(),
-    ).toContain('libre -8 h')
-  })
-
-  it('sin capacidad conocida no enseña horas libres', async () => {
-    setupFetch({
-      '/api/capacity': () =>
-        jsonResponse({
-          ...capacityReport,
-          rows: capacityReport.rows.map((row) => ({
-            ...row,
-            cells: row.cells.map((cell) => ({ ...cell, capacity: null })),
-          })),
-        }),
-    })
-    const wrapper = await mountMatrix()
-
-    expect(wrapper.get('[data-testid="cell-1-2026-W45"]').find('[data-testid="cell-libre"]').exists()).toBe(false)
+      wrapper.find('[data-testid="cell-1-2026-W45"] [data-testid="cell-libre"]').exists(),
+    ).toBe(false)
+    expect(
+      wrapper.find('[data-testid="cell-2-2026-W46"] [data-testid="cell-libre"]').exists(),
+    ).toBe(false)
+    expect(wrapper.find('[data-testid="cell-1-2026-W45"]').text()).not.toContain('libre')
+    expect(wrapper.find('[data-testid="cell-2-2026-W46"]').text()).not.toContain('libre')
   })
 })
 
@@ -1520,7 +1515,6 @@ describe('provisional', () => {
     const celda = wrapper.get('[data-testid="cell-2-2026-W46"]')
     expect(celda.text()).toContain('12/40')
     expect(celda.text()).not.toContain('48')
-    expect(celda.text()).toContain('libre 28 h')
   })
 
   it('con el interruptor, la celda lee confirmada mas provisional y cambia de estado', async () => {
@@ -1532,8 +1526,9 @@ describe('provisional', () => {
 
     const celda = wrapper.get('[data-testid="cell-2-2026-W46"]')
     // 12 + 36 = 48 h de 40: sobrecarga; el porcentaje se queda en el aria.
-    expect(celda.text()).toContain('48/40')
-    expect(celda.text()).toContain('libre -8 h')
+    expect(celda.text()).toContain('48')
+    expect(celda.text()).toContain('120 %')
+    expect(celda.text()).toContain('/40')
     expect(celda.attributes('aria-label')).toContain('120 %')
     expect(celda.classes()).toContain('bg-carga-sobrecarga-alta-fondo')
     // Lo que se esta leyendo incluye lo provisional: contorno punteado.
@@ -1542,7 +1537,7 @@ describe('provisional', () => {
     expect(router.currentRoute.value.query.provisional).toBe('1')
   })
 
-  it('una celda con solo carga provisional deja la capacidad libre y entrega el provisional al detalle', async () => {
+  it('una celda con solo carga provisional no lee como carga y entrega el provisional al detalle', async () => {
     // Un proyecto entero sin firmar: no hay carga confirmada, solo provisional.
     const reportSoloProvisional = {
       ...capacityReport,
@@ -1565,8 +1560,8 @@ describe('provisional', () => {
     const wrapper = await mountMatrix()
 
     const celda = wrapper.get('[data-testid="cell-2-2026-W46"]')
-    // Sin carga confirmada, toda la capacidad de la semana queda libre.
-    expect(celda.text()).toContain('libre 40 h')
+    // Sin carga confirmada, la celda no lee carga: 0 h de 40.
+    expect(celda.text()).toContain('0/40')
 
     await celda.trigger('click')
     await flushPromises()
@@ -1581,7 +1576,8 @@ describe('provisional', () => {
 
     const interruptor = wrapper.get('[data-testid="provisional-filter"]')
     expect(interruptor.attributes('aria-checked')).toBe('true')
-    expect(wrapper.get('[data-testid="cell-2-2026-W46"]').text()).toContain('48/40')
+    expect(wrapper.get('[data-testid="cell-2-2026-W46"]').text()).toContain('48')
+    expect(wrapper.get('[data-testid="cell-2-2026-W46"]').text()).toContain('/40')
 
     await interruptor.trigger('click')
     await flushPromises()

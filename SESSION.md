@@ -5,7 +5,8 @@
 Tanda de tokens del frontend: llevarla al registro visual actual
 (Linear/Vercel/Stripe): tipografia neutra con `tabular-nums` en las cifras, radio
 pequeno y consistente, bordes finos, un solo acento y sin etiquetas en
-VERSALITAS. Cambia tokens centralizados, no pantallas.
+VERSALITAS. Despues, por componentes: la vista de Capacidad, que se veia
+sobrecargada.
 
 Commits locales de checkpoint (sin push, sin merge):
 
@@ -55,12 +56,24 @@ OK, `npm run build` OK. Sin backend tocado.
   celdas ya traen peso.
 - **Un agente local a la vez**: `explorer`, `fixer` y `deep-context` comparten la
   unica GPU local.
+- **La capacidad se lee en el detalle de celda, no en la celda**: quitar la linea
+  "libre X h" de la matriz no es cosmetico, cambia lo que dice la pantalla; el
+  contrato esta en `docs/especificaciones.md` (seccion 54) y en el cerebro
+  privado.
+- **La celda de capacidad no es una ficha**: el estado lo dice el relleno y la
+  barra, y el filete lo pone la tabla (`border-separate border-spacing-0`).
+  El borde de estado sigue existiendo como token, pero solo lo usan la muestra
+  de la leyenda y la previsualizacion de arrastre.
 
 ## 4) Pendientes / siguiente paso inmediato
 
-- Revision visual del usuario (Panel y Capacidad al menos). No hay navegador en
-  este entorno: las capturas no se pudieron sacar.
-- El item activo del lateral y el radio base no se han visto renderizados.
+- Revision visual del usuario. El lateral y el radio base, y ahora la matriz de
+  capacidad, no se han visto renderizados.
+- **Sin push de la tanda de tokens**: los commits de `c4e0c42` a `fc2be5e` estan
+  en local; `origin/Main` esta en `3e21619`.
+- La cabecera de semana en una linea ensancha la columna (~128 px): a 1440 px la
+  tabla ya no cabe entera y hace scroll horizontal. A 1920 px si cabe. Si molesta,
+  el ajuste minimo es `px-1` en la cabecera o el rango a `text-[9px]`.
 - Sin tocar, anotado para cuando se quiera:
   - `--cp-lateral-hover-opacidad`, `--cp-lateral-activo-fondo-opacidad` y
     `--cp-lateral-activo-borde-opacidad` no los consume nadie (las clases
@@ -71,4 +84,5 @@ OK, `npm run build` OK. Sin backend tocado.
     (`--cp-carga-capacidad-desconocida-borde` a slate-400), no de fondo.
   - Quedan clases `white` de Tailwind en `DayDetail.vue` (`bg-white/20`,
     `bg-white/10`, `border-white/40`): velos alfa, no colores de estado.
+- Siguiente componente por el mismo camino: el tablero y el calendario.
 - Opcionales sin pedir: tema oscuro (infra `[data-tema]` lista), `.ics` del Gantt.

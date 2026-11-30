@@ -31,7 +31,6 @@ import {
   isOverloaded,
   loadAspect,
   loadBarWidth,
-  loadFree,
   loadLabel,
   loadRatio,
   loadRange,
@@ -136,9 +135,19 @@ const breakdownTitle = computed(() =>
 const currentWeek = computed(() => currentWeekKey())
 
 /**
+ * Estados de la escala sin rango propio: "sin carga" y "capacidad
+ * desconocida". Su rango ("0 h" y "sin capacidad") repite lo que ya dice la
+ * etiqueta, asi que la leyenda los teacha solo con el nombre.
+ */
+const SIN_RANGO = [LOAD_STATE.EMPTY, LOAD_STATE.UNKNOWN]
+
+/**
  * Leyenda de la escala de carga: los siete estados, con su etiqueta y su
  * muestra. Sin "vacio" y "capacidad desconocida" la leyenda no cuenta toda la
  * escala.
+ *
+ * El rango va delante de la etiqueta, en mono: el dato y el nombre no se
+ * confunden.
  */
 const LEGEND = [
   LOAD_STATE.EMPTY,
@@ -151,7 +160,9 @@ const LEGEND = [
 ].map((state) => ({
   state,
   label: loadLabel(state),
-  range: loadRange(state),
+  // El rango lleva su espacio de separacion: los dos textos se pintan con
+  // estilos distintos y el texto completo se tiene que leer de corrido.
+  rango: SIN_RANGO.includes(state) ? '' : `${loadRange(state)} `,
 }))
 
 /** Modos de la celda, con su etiqueta. */
@@ -513,7 +524,6 @@ function cellView(row, week) {
     porcentaje: vacia || ratio === null ? '' : `${ratio} %`,
     horasCapacidad:
       vacia || ratio === null ? '' : `${horasAplicables}/${cell.capacity} h`,
-    libre: vacia ? '' : loadFree(horasAplicables, cell.capacity),
     anchoBarra: loadBarWidth(horasAplicables, cell.capacity),
     preview,
     // El veredicto de la politica, si la hay: la marca de la celda.
@@ -527,7 +537,9 @@ function cellView(row, week) {
       : [
           aspect.cell,
           aspect.text,
-          aspect.border,
+          // La celda no lleva borde de estado: es una casilla de una rejilla,
+          // no una ficha. El filete neutro lo pone la tabla, y es el mismo
+          // para todas las celdas.
           // La carga que se esta leyendo incluye lo provisional: contorno.
           ...(provisional > 0 && countProvisional.value ? [PREVIEW_BORDER] : []),
         ]
@@ -614,15 +626,20 @@ const team = computed(() =>
       week: semana.week,
       porcentaje: ratio === null ? '' : `${ratio} %`,
       anchoBarra: loadBarWidth(usage.hours, usage.capacity),
-      clases: [aspect.cell, aspect.text, aspect.border].filter(Boolean).join(' '),
+      // La fila de equipo no se marca con cajas: solo el numero y la barra
+      // llevan el color del estado.
+      clases: aspect.text,
       claseBarra: aspect.bar,
     }
   }),
 )
 
-/** Horas totales del equipo. */
+/**
+ * Horas totales del equipo. Quantizado a 2 decimales: la suma en coma
+ * flotante deja ruido (44.8 + 45.21 + 10 + 57.76 = 157.769999...).
+ */
 const teamTotal = computed(() =>
-  rows.value.reduce((sum, row) => sum + Number(row.total_hours ?? 0), 0),
+  centimas(rows.value.reduce((sum, row) => sum + Number(row.total_hours ?? 0), 0)),
 )
 
 /** Colores de la muestra de la leyenda. */
@@ -1384,12 +1401,12 @@ watch(
         imputan: su carga no aparece en la matriz.
       </p>
 
-      <!-- Resumen del equipo: los chips a la izquierda y la leyenda de la
-           escala a la derecha, los dos en su grupo. En 1440 px caben en una
-           fila; por debajo la leyenda se reenvuelve sola dentro de su grupo
-           (los chips se quedan siempre juntos). -->
-      <div class="mb-3 flex flex-none flex-wrap items-start justify-between gap-3 text-cp-xs">
-        <div class="flex flex-none flex-wrap items-center gap-2">
+      <!-- Resumen del equipo y escala de carga, en dos filas: arriba los tres
+           avisos del equipo, abajo la escala. La leyenda va en insignias
+           compactas: el rango delante de la etiqueta, y sin repetir el
+           nombre en los estados que no tienen rango propio. -->
+      <div class="mb-3 flex flex-none flex-col gap-2 text-cp-xs">
+        <div class="flex flex-wrap items-center gap-2">
           <span
             class="inline-flex items-center gap-1.5 rounded-pastilla border border-peligro-borde bg-peligro-fondo px-3 py-1 font-medium text-peligro-texto"
             data-testid="summary-overload"
@@ -1416,38 +1433,54 @@ watch(
           </span>
         </div>
 
-        <!-- Leyenda de la escala: el rango delante de la etiqueta, y el
-             rango sale de los umbrales de load.js. Se reenvuelve dentro de su
-             grupo cuando no cabe al lado de los chips. -->
-        <div class="flex min-w-0 flex-wrap items-center gap-3 text-texto-tenue xl:flex-1">
+        <div class="flex flex-wrap items-center gap-1.5">
           <span
             v-for="item in LEGEND"
             :key="item.state"
-            class="flex items-center gap-1.5"
+            class="inline-flex items-center gap-1.5 rounded-pastilla border border-borde-suave bg-tarjeta px-2 py-0.5"
           >
-            <span class="h-2.5 w-2.5 rounded-control border" :class="legendSwatch(item.state)"></span>
-            {{ item.range }} {{ item.label }}
+            <span
+              class="h-2 w-2 shrink-0 rounded-full border"
+              :class="legendSwatch(item.state)"
+            ></span>
+            <span class="inline-flex items-baseline">
+              <span class="font-mono text-[10px] tabular-nums text-texto-tenue">
+                {{ item.rango }}
+              </span>
+              <span class="text-cp-xs text-texto-suave">{{ item.label }}</span>
+            </span>
           </span>
         </div>
       </div>
 
       <div class="min-h-0 flex-1 overflow-auto rounded-tarjeta border border-borde bg-tarjeta">
-        <table class="w-full border-collapse text-sm">
+        <!-- La rejilla se dibuja con filetes finos de la tabla, no con cajas
+             alrededor de cada celda. `border-separate` deja que las lineas
+             peguen a las celdas cuando la cabecera o la primera columna
+             quedan pegadas al borde. -->
+        <table class="w-full border-separate border-spacing-0 text-sm">
           <thead class="sticky top-0 z-20 bg-tarjeta-suave">
             <tr class="bg-tarjeta-suave">
               <th
-                class="sticky left-0 top-0 z-20 border border-borde bg-tarjeta-suave px-3 py-2 text-left font-bold"
+                class="sticky left-0 top-0 z-30 border-b border-r border-borde bg-tarjeta-suave px-3 py-2 text-left font-bold"
               >
                 Persona
               </th>
+              <!-- Una linea por semana: el numero destacado y el rango de
+                   fechas al lado, con la insignia de festivo al final. -->
               <th
                 v-for="semana in weeks"
                 :key="semana.week"
                 data-testid="capacity-week-header"
-                class="border border-borde px-2 py-2 text-center align-top"
+                class="border-b border-r border-borde px-1.5 py-1.5 text-center align-top"
               >
-                <span class="flex items-center justify-center gap-1">
-                  <span class="text-xs font-bold tabular-nums text-texto">{{ weekTitle(semana.week) }}</span>
+                <span class="flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <span class="text-cp-sm font-bold tabular-nums text-texto">
+                    {{ weekTitle(semana.week) }}
+                  </span>
+                  <span class="text-[10px] font-normal tabular-nums text-texto-tenue">
+                    {{ weekRangeCorto(semana.week) }}
+                  </span>
                   <span
                     v-if="semana.week === currentWeek"
                     data-testid="today-badge"
@@ -1455,26 +1488,23 @@ watch(
                   >
                     Hoy
                   </span>
-                </span>
-                <span class="mt-0.5 block text-[10px] font-normal text-texto-tenue">
-                  {{ weekRangeCorto(semana.week) }}
-                </span>
-                <span
-                  v-if="semana.holidays && semana.holidays.length"
-                  class="mt-1 inline-block max-w-full truncate rounded-pastilla border border-aviso-borde bg-aviso-fondo px-1.5 py-px text-[9px] font-medium text-aviso-texto"
-                  :title="festivoTitulo(semana.holidays)"
-                  data-testid="holiday-badge"
-                >
-                  {{ festivoEtiqueta(semana.holidays) }}
+                  <span
+                    v-if="semana.holidays && semana.holidays.length"
+                    class="inline-block max-w-full truncate rounded-pastilla border border-aviso-borde bg-aviso-fondo px-1.5 py-px text-[9px] font-medium text-aviso-texto"
+                    :title="festivoTitulo(semana.holidays)"
+                    data-testid="holiday-badge"
+                  >
+                    {{ festivoEtiqueta(semana.holidays) }}
+                  </span>
                 </span>
               </th>
-              <th class="border border-borde px-3 py-2 text-right">Total</th>
+              <th class="border-b border-borde px-3 py-2 text-right">Total</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="entrada in matrix" :key="entrada.fila.user_id">
               <th
-                class="sticky left-0 z-10 border border-borde bg-tarjeta text-left"
+                class="sticky left-0 z-10 border-b border-borde-suave border-r border-borde bg-tarjeta text-left"
                 :class="entrada.nuevoDepartamento ? 'border-t-2 border-t-borde-fuerte' : ''"
               >
                 <div class="flex items-center gap-2.5 px-3 py-2">
@@ -1511,17 +1541,20 @@ watch(
               <td
                 v-for="celda in entrada.celdas"
                 :key="celda.week"
-                class="border border-borde p-1"
+                class="border-b border-r border-borde-suave p-0"
                 :class="entrada.nuevoDepartamento ? 'border-t-2 border-t-borde-fuerte' : ''"
               >
+                <!-- Sin caja: la celda es una casilla de la rejilla. El
+                     relleno es el del estado de carga y el filete lo pone la
+                     tabla. El anillo interior marca el puntero o el foco. -->
                 <button
                   type="button"
-                  class="flex w-full min-h-14 flex-col items-center justify-center gap-1 rounded-control border px-1 py-1.5"
+                  class="flex w-full min-h-14 flex-col items-center justify-center gap-1 rounded-none px-1 py-1.5 transition-shadow hover:ring-2 hover:ring-inset hover:ring-primario focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foco"
                   :class="
                     celda.preview
                       ? celda.clases
                       : celda.vacia
-                        ? 'border-transparent bg-transparent text-carga-vacio-texto'
+                        ? 'bg-transparent text-carga-vacio-texto'
                         : celda.clases
                   "
                   :title="`Ver tareas de ${entrada.fila.name} en ${celda.week}`"
@@ -1532,33 +1565,63 @@ watch(
                   @click="onCellClick(entrada.fila, celda.week)"
                   @drop.prevent="dropOn(entrada.fila, celda.week, $event)"
                 >
-                  <template v-if="celda.preview">
-                    <span class="text-cp-sm font-semibold tabular-nums">
-                      {{ celda.preview.principal }}
-                    </span>
-                    <span class="text-cp-micro tabular-nums opacity-80">
-                      {{ celda.preview.sub }}
-                    </span>
-                  </template>
+                  <!-- El contenido de la celda va en su propio bloque: centrado
+                       dentro de la casilla, con la barra anclada al pie. -->
+                  <span class="flex flex-1 flex-col items-center justify-center gap-1">
+                    <template v-if="celda.preview">
+                      <span class="text-cp-sm font-semibold tabular-nums">
+                        {{ celda.preview.principal }}
+                      </span>
+                      <span class="text-cp-micro tabular-nums opacity-80">
+                        {{ celda.preview.sub }}
+                      </span>
+                    </template>
 
-                  <template v-else-if="mode === MODE.HOURS">
-                    <!-- Celda sin carga: solo un punto tenue centrado, sin caja
-                         ni barra. Punto solido sin tareas, anillo hueco si hay
-                         tareas que suman 0 h: la distincion es por forma, no
-                         por color. -->
-                    <span
-                      v-if="celda.vacia"
-                      :class="
-                        celda.tareasCeroHoras
-                          ? 'h-2 w-2 rounded-full border-2 border-texto-tenue bg-transparent'
-                          : 'h-2 w-2 rounded-full bg-texto-tenue'
-                      "
-                      aria-hidden="true"
-                    ></span>
-                    <template v-else>
+                    <template v-else-if="mode === MODE.HOURS">
+                      <!-- Celda sin carga: solo un punto tenue centrado, sin caja
+                           ni barra. Punto solido sin tareas, anillo hueco si hay
+                           tareas que suman 0 h: la distincion es por forma, no
+                           por color. -->
+                      <span
+                        v-if="celda.vacia"
+                        :class="
+                          celda.tareasCeroHoras
+                            ? 'h-2 w-2 rounded-full border-2 border-texto-tenue bg-transparent'
+                            : 'h-2 w-2 rounded-full bg-texto-tenue'
+                        "
+                        aria-hidden="true"
+                      ></span>
+                      <template v-else>
+                        <span class="flex items-center gap-1">
+                          <!-- La sobrecarga conserva triangulo y porcentaje en
+                               texto: el color no es la unica senal. -->
+                          <svg
+                            v-if="celda.sobrecargada"
+                            class="h-3 w-3 shrink-0"
+                            fill="currentColor"
+                            viewBox="0 0 24 24"
+                            aria-hidden="true"
+                          >
+                            <path d="M12 3 L22 20 H2 Z" />
+                          </svg>
+                          <span class="font-mono text-[13px] font-bold leading-none tabular-nums">
+                            {{ celda.principal }}
+                          </span>
+                          <span
+                            v-if="celda.sobrecargada && celda.porcentaje"
+                            class="font-mono text-[10px] font-bold tabular-nums"
+                          >
+                            {{ celda.porcentaje }}
+                          </span>
+                        </span>
+                        <span class="font-mono text-[10px] leading-none tabular-nums opacity-75">
+                          {{ celda.capacidad }}
+                        </span>
+                      </template>
+                    </template>
+
+                    <template v-else-if="mode === MODE.PERCENT">
                       <span class="flex items-center gap-1">
-                        <!-- La sobrecarga conserva triangulo y porcentaje en
-                             texto: el color no es la unica senal. -->
                         <svg
                           v-if="celda.sobrecargada"
                           class="h-3 w-3 shrink-0"
@@ -1568,95 +1631,66 @@ watch(
                         >
                           <path d="M12 3 L22 20 H2 Z" />
                         </svg>
-                        <span class="font-mono text-cp-sm font-bold tabular-nums">{{ celda.principal }}</span>
-                        <span class="font-mono text-[10px] opacity-60 tabular-nums">
-                          {{ celda.capacidad }}
-                        </span>
-                        <span
-                          v-if="celda.sobrecargada && celda.porcentaje"
-                          class="font-mono text-[10px] font-bold tabular-nums"
-                        >
-                          {{ celda.porcentaje }}
+                        <span class="font-mono text-[13px] font-bold leading-none tabular-nums">
+                          {{ celda.porcentaje || '·' }}
                         </span>
                       </span>
-                      <span
-                        v-if="celda.libre !== null && celda.libre !== ''"
-                        class="font-mono text-[10px] tabular-nums opacity-80"
-                        data-testid="cell-libre"
-                      >
-                        libre {{ celda.libre }} h
+                      <span class="font-mono text-[10px] leading-none tabular-nums opacity-75">
+                        {{ celda.horasCapacidad }}
                       </span>
                     </template>
-                  </template>
 
-                  <template v-else-if="mode === MODE.PERCENT">
-                    <span class="flex items-center gap-1">
-                      <svg
-                        v-if="celda.sobrecargada"
-                        class="h-3 w-3 shrink-0"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
+                    <template v-else>
+                      <span v-if="!celda.proyectos.length" class="text-sm font-semibold">·</span>
+                      <span
+                        v-for="proyecto in celda.proyectos"
+                        :key="proyecto.id"
+                        class="block max-w-full truncate rounded-control bg-neutro-fondo px-1 text-[10px] font-medium"
+                        :class="proyecto.provisional ? PREVIEW_BORDER : ''"
+                        :title="`${proyecto.nombre}: ${proyecto.horas} h${proyecto.provisional ? ' (provisional)' : ''}`"
+                        data-testid="cell-project"
                       >
-                        <path d="M12 3 L22 20 H2 Z" />
-                      </svg>
-                      <span class="font-mono text-cp-sm font-bold tabular-nums">
-                        {{ celda.porcentaje || '·' }}
+                        {{ proyecto.nombre }} · {{ proyecto.horas }} h
                       </span>
-                    </span>
-                    <span class="font-mono text-[10px] tabular-nums opacity-80">
-                      {{ celda.horasCapacidad }}
-                    </span>
-                  </template>
+                    </template>
 
-                  <template v-else>
-                    <span v-if="!celda.proyectos.length" class="text-sm font-semibold">·</span>
                     <span
-                      v-for="proyecto in celda.proyectos"
-                      :key="proyecto.id"
-                      class="block max-w-full truncate rounded-control bg-neutro-fondo px-1 text-[10px] font-medium"
-                      :class="proyecto.provisional ? PREVIEW_BORDER : ''"
-                      :title="`${proyecto.nombre}: ${proyecto.horas} h${proyecto.provisional ? ' (provisional)' : ''}`"
-                      data-testid="cell-project"
+                      v-if="celda.veredicto"
+                      class="flex items-center gap-0.5 rounded-pastilla border px-1 text-[10px] font-semibold leading-tight"
+                      :class="celda.claseVeredicto"
+                      :data-testid="`cell-policy-${celda.veredicto}`"
                     >
-                      {{ proyecto.nombre }} · {{ proyecto.horas }} h
+                      <span class="h-2.5 w-2.5 shrink-0">
+                        <AppIcon :name="celda.veredicto === 'aviso' ? 'warning' : 'error'" />
+                      </span>
+                      {{ celda.veredicto === 'aviso' ? 'aviso' : 'aprobación' }}
                     </span>
-                  </template>
-
-                  <span
-                    v-if="celda.veredicto"
-                    class="flex items-center gap-0.5 rounded-pastilla border px-1 text-[10px] font-semibold leading-tight"
-                    :class="celda.claseVeredicto"
-                    :data-testid="`cell-policy-${celda.veredicto}`"
-                  >
-                    <span class="h-2.5 w-2.5 shrink-0">
-                      <AppIcon :name="celda.veredicto === 'aviso' ? 'warning' : 'error'" />
-                    </span>
-                    {{ celda.veredicto === 'aviso' ? 'aviso' : 'aprobación' }}
                   </span>
 
-                  <!-- Barra fina de progreso al pie de la caja: solo cuando
-                        hay carga con capacidad resuelta; vacia, nada. -->
+                  <!-- Barra de 2 px al pie de la celda: solo cuando hay
+                       carga con capacidad resuelta; vacia, nada. -->
                   <span
                     v-if="celda.muestraBarra"
-                    class="mt-auto block h-1 w-3/4 overflow-hidden rounded-pastilla bg-texto/10"
+                    class="block h-0.5 w-full overflow-hidden rounded-pastilla bg-texto/10"
                   >
                     <span
-                      class="block h-1 rounded-pastilla"
+                      class="block h-0.5 rounded-pastilla"
                       :class="celda.claseBarra"
                       :style="{ width: `${celda.anchoBarra}%` }"
                     ></span>
                   </span>
                 </button>
               </td>
-              <td class="border border-borde px-3 py-2 text-right tabular-nums">
+              <td class="border-b border-borde-suave px-3 py-2 text-right tabular-nums">
                 {{ entrada.fila.total_hours }}
               </td>
             </tr>
 
+            <!-- Fila de equipo: banda de pie, sin cajas. El color del estado
+                 lo lleva la barra; el numero va en el color del estado. -->
             <tr class="bg-lienzo">
               <th
-                class="sticky left-0 z-10 border border-borde bg-lienzo px-3 py-2 text-left font-medium"
+                class="sticky left-0 z-10 border-b border-r border-t border-borde bg-lienzo px-3 py-2 text-left font-medium"
               >
                 Equipo
                 <span class="block text-xs font-normal text-texto-tenue">uso agregado</span>
@@ -1664,25 +1698,27 @@ watch(
               <td
                 v-for="semana in team"
                 :key="semana.week"
-                class="border border-borde p-1"
+                class="border-b border-r border-borde-suave border-t border-borde p-0"
               >
                 <div
-                  class="flex h-[76px] flex-col items-center justify-center gap-1 rounded-control border px-1 py-1.5"
-                  :class="semana.clases"
+                  class="flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-1.5"
                 >
-                  <span class="font-mono text-cp-sm font-semibold tabular-nums">
+                  <span
+                    class="flex flex-1 items-center justify-center font-mono text-[13px] font-semibold leading-none tabular-nums"
+                    :class="semana.clases"
+                  >
                     {{ semana.porcentaje || '·' }}
                   </span>
-                  <span class="mt-auto block h-1 w-3/4 overflow-hidden rounded-pastilla bg-carga-vacio-barra/30">
+                  <span class="block h-0.5 w-full overflow-hidden rounded-pastilla bg-texto/10">
                     <span
-                      class="block h-1 rounded-pastilla"
+                      class="block h-0.5 rounded-pastilla"
                       :class="semana.claseBarra"
                       :style="{ width: `${semana.anchoBarra}%` }"
                     ></span>
                   </span>
                 </div>
               </td>
-              <td class="border border-borde px-3 py-2 text-right tabular-nums">
+              <td class="border-b border-borde-suave border-t border-borde px-3 py-2 text-right tabular-nums">
                 {{ teamTotal }}
               </td>
             </tr>

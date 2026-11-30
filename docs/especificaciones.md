@@ -734,7 +734,8 @@ fase 2 de la propuesta de interfaz, con el cierre de la correccion 6.5.
 - **La fila de equipo**, al final de la tabla: el uso agregado por semana.
 - **La cabecera de semana**: el numero de semana, el rango de fechas y la
   insignia de "Hoy" en la semana en curso.
-- **La leyenda** de la escala, debajo de la matriz.
+- **La leyenda** de la escala, en una fila propia encima de la matriz, con los tres
+  chips del resumen en la fila de arriba.
 - **El informe de capacidad trae el perfil de cada persona**: su
   departamento, su puesto y los proyectos de los que es miembro. Con eso, la
   pantalla deja de pedir los miembros de cada proyecto por separado.
@@ -2424,7 +2425,8 @@ La matriz dice si alguien esta sobrecargado. No dice cuanto le queda libre, ni q
 - `projects.is_provisional`: un proyecto no firmado todavia. Lo marca el gerente en el formulario del proyecto. El estado del proyecto ("planning", "active") es su ciclo de vida y no dice nada de si esta firmado: son dos cosas distintas.
 - El informe de capacidad separa la carga **confirmada** de la **provisional**: la celda lleva `hours` (la confirmada, la que cuenta) y `hours_provisional`, y el desglose por proyecto lleva `provisional` para poder distinguirlo en la vista.
 - **Lo provisional no sobrecarga**: `is_overloaded` se calcula con la carga confirmada, porque un trabajo sin firmar no agota a nadie. El total de la persona lleva `total_hours` (confirmada) y `total_hours_provisional`.
-- **La capacidad libre** se lee en la celda de la matriz y en el detalle de celda: lo que queda de la capacidad de esa persona en esa semana.
+- **La capacidad libre** se lee en el detalle de celda: lo que queda de la capacidad de
+  esa persona en esa semana. La celda de la matriz no la enseña.
 - Un interruptor **"Contar lo provisional"** en los filtros de la matriz, que cambia la lectura: sin el, solo cuenta lo firmado; con el, la celda se lee con todo lo planificado, que es la pregunta "¿y si se confirma?".
 
 ### Decisiones tomadas

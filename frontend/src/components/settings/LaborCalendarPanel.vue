@@ -313,7 +313,7 @@ onMounted(load)
             </div>
 
             <div class="mt-3 border-t border-borde-suave pt-3">
-              <span class="text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+              <span class="text-cp-micro font-semibold text-texto-tenue">
                 Impacto en la capacidad semanal
               </span>
               <div role="list" class="mt-1 flex flex-col">
@@ -474,7 +474,7 @@ onMounted(load)
       <div class="p-4">
         <div class="overflow-x-auto rounded-control border border-borde bg-tarjeta" data-testid="labor-impact">
           <table class="w-full text-cp-sm">
-            <thead class="bg-tarjeta-suave text-left text-cp-micro uppercase tracking-wider text-texto-tenue">
+            <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
               <tr>
                 <th class="whitespace-nowrap px-3 py-2.5 text-left font-semibold">Persona</th>
                 <th class="whitespace-nowrap px-3 py-2.5 text-left font-semibold">Semana</th>
@@ -491,11 +491,11 @@ onMounted(load)
                 data-testid="labor-impact-month-row"
               >
                 <td class="px-3 py-2 text-texto">{{ row.user_name }}</td>
-                <td class="px-3 py-2 text-texto-suave">{{ row.week }}</td>
+                <td class="px-3 py-2 tabular-nums text-texto-suave">{{ row.week }}</td>
                 <td class="px-3 py-2 text-texto-suave">{{ row.reasons.join(', ') }}</td>
-                <td class="px-3 py-2 text-right text-texto-suave">{{ hoursText(row.capacity_without) }}</td>
-                <td class="px-3 py-2 text-right text-texto-suave">{{ hoursText(row.capacity_effective) }}</td>
-                <td class="px-3 py-2 text-right font-medium text-peligro-texto">
+                <td class="px-3 py-2 text-right tabular-nums text-texto-suave">{{ hoursText(row.capacity_without) }}</td>
+                <td class="px-3 py-2 text-right tabular-nums text-texto-suave">{{ hoursText(row.capacity_effective) }}</td>
+                <td class="px-3 py-2 text-right font-medium tabular-nums text-peligro-texto">
                   -{{ hoursText(row.difference) }}
                 </td>
               </tr>

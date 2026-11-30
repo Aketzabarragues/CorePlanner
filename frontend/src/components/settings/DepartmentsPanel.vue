@@ -98,7 +98,7 @@ useConfigAccion({ etiqueta: '+ Nuevo departamento', onClick: openCreate })
   <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
     <div class="overflow-x-auto">
       <table class="w-full text-cp-sm">
-        <thead class="bg-tarjeta-suave text-left text-cp-micro uppercase tracking-wider text-texto-tenue">
+        <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
           <tr>
             <th class="px-3 py-2.5 font-semibold">Departamento</th>
             <th class="px-3 py-2.5 font-semibold">Responsable</th>

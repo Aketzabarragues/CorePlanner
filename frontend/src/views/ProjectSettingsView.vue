@@ -483,7 +483,7 @@ watch(() => props.id, load)
                 Estados de tarea del proyecto, en el orden en que aparecen en el tablero
               </caption>
               <thead>
-                <tr class="bg-tarjeta-suave text-cp-xs font-semibold uppercase tracking-wider text-texto-tenue">
+                <tr class="bg-tarjeta-suave text-cp-xs font-semibold text-texto-tenue">
                   <th scope="col" class="border-b border-borde px-3 py-2 text-left">
                     Estado
                   </th>

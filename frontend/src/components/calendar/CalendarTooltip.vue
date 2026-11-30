@@ -60,7 +60,7 @@ const estilo = computed(() => {
     aria-hidden="true"
     data-testid="calendar-tooltip"
   >
-    <p class="text-cp-micro font-semibold uppercase tracking-wide text-lateral-texto-tenue">Tarea</p>
+    <p class="text-cp-micro font-semibold text-lateral-texto-tenue">Tarea</p>
     <p class="text-cp-sm font-semibold leading-tight text-lateral-activo-texto">{{ datos.titulo }}</p>
 
     <dl class="mt-1.5 space-y-0.5 text-cp-xs leading-tight">
@@ -82,7 +82,7 @@ const estilo = computed(() => {
       </div>
       <div v-if="datos.avance > 0" class="flex gap-1.5">
         <dt class="w-16 shrink-0 text-lateral-texto-tenue">Avance</dt>
-        <dd class="text-lateral-texto">{{ datos.avance }} %</dd>
+        <dd class="text-lateral-texto tabular-nums">{{ datos.avance }} %</dd>
       </div>
     </dl>
   </div>

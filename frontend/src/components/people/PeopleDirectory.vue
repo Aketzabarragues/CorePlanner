@@ -94,7 +94,7 @@ function estadoDe(person) {
       Departamento se truncan en extremos, con el texto completo en el title.
     -->
     <table class="w-full table-fixed text-sm">
-      <thead class="bg-tarjeta-suave text-left text-cp-xs uppercase tracking-wider text-texto-tenue">
+      <thead class="bg-tarjeta-suave text-left text-cp-xs text-texto-tenue">
         <tr>
           <th class="w-[18.5%] whitespace-nowrap px-3 py-2 font-semibold">Persona</th>
           <th class="w-[15.5%] whitespace-nowrap px-3 py-2 font-semibold">Puesto</th>
@@ -161,13 +161,13 @@ function estadoDe(person) {
             </div>
             <span v-else class="text-cp-xs text-texto-tenue">Sin horario</span>
           </td>
-          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs text-texto-suave">
+          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs tabular-nums text-texto-suave">
             {{ person.schedule ? `${person.schedule.availability_factor} %` : '—' }}
           </td>
-          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs font-bold text-texto">
+          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs font-bold tabular-nums text-texto">
             {{ person.capacity === null ? '—' : `${person.capacity} h` }}
           </td>
-          <td v-if="hasLoad" class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs text-texto-suave">
+          <td v-if="hasLoad" class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs tabular-nums text-texto-suave">
             {{ person.hours === null ? '—' : `${person.hours} h` }}
           </td>
           <td class="px-3 py-3">

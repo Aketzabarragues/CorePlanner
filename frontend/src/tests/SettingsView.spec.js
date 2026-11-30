@@ -387,8 +387,9 @@ describe('SettingsView', () => {
     const tabla = wrapper.find('table')
     const cabecera = tabla.find('thead')
     expect(cabecera.classes()).toContain('bg-tarjeta-suave')
-    expect(cabecera.classes()).toContain('uppercase')
-    expect(cabecera.classes()).toContain('tracking-wider')
+    expect(cabecera.classes()).not.toContain('uppercase')
+    expect(cabecera.classes()).not.toContain('tracking-wider')
+    expect(cabecera.find('th').classes()).toContain('font-semibold')
     expect(tabla.find('tbody').classes()).toContain('divide-y')
 
     // El avatar de iniciales es el mismo circulo que en el directorio; sin

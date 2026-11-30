@@ -508,7 +508,8 @@ describe('ProjectSettingsView · estados de tarea', () => {
     for (const clase of ['rounded-tarjeta', 'border-borde', 'bg-tarjeta', 'shadow-tarjeta']) {
       expect(seccion.classes()).toContain(clase)
     }
-    expect(seccion.find('thead tr').classes()).toContain('uppercase')
+    expect(seccion.find('thead tr').classes()).not.toContain('uppercase')
+    expect(seccion.find('thead tr').classes()).toContain('font-semibold')
 
     const borrar = wrapper.find('[data-testid="task-status-delete"]')
     for (const clase of ['bg-tarjeta', 'text-peligro-texto', 'border-peligro-borde']) {

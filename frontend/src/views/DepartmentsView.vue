@@ -251,7 +251,7 @@ onMounted(load)
               </div>
 
               <span
-                class="shrink-0 rounded-control bg-tarjeta-suave px-2 py-1 font-mono text-cp-xs font-semibold text-texto-suave"
+                class="shrink-0 rounded-control bg-tarjeta-suave px-2 py-1 font-mono text-cp-xs font-semibold tabular-nums text-texto-suave"
                 data-testid="department-projects-count"
               >
                 {{ department.projects.length }} proy.
@@ -261,7 +261,7 @@ onMounted(load)
             <div class="mb-4 mt-3 border-t border-borde-suave pt-3">
               <p
                 v-if="department.projects.length"
-                class="text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue"
+                class="text-cp-micro font-semibold text-texto-tenue"
               >
                 Proyectos gestionados
               </p>
@@ -328,7 +328,7 @@ onMounted(load)
                 />
                 <span
                   v-if="restoDe(department)"
-                  class="ml-1.5 text-cp-xs text-texto-tenue"
+                  class="ml-1.5 text-cp-xs tabular-nums text-texto-tenue"
                   data-testid="department-members-rest"
                 >
                   +{{ restoDe(department) }}

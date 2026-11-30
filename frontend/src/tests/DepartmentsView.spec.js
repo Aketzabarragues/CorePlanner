@@ -150,11 +150,11 @@ describe('DepartmentsView', () => {
 
     const seccion = wrapper.findAll('section')[0]
     expect(seccion.find('[data-testid="department-projects-count"]').text()).toBe('1 proy.')
-    // La etiqueta va en versal por CSS: el texto sigue en su forma natural.
-    const etiqueta = seccion.findAll('p').find((elemento) =>
-      elemento.classes().includes('uppercase'),
-    )
-    expect(etiqueta.text()).toBe('Proyectos gestionados')
+    // La etiqueta se busca por su texto; la jerarquia la sostiene el peso, no la versalita.
+    const etiqueta = seccion.findAll('p').find((elemento) => elemento.text() === 'Proyectos gestionados')
+    expect(etiqueta).toBeTruthy()
+    expect(etiqueta.classes()).not.toContain('uppercase')
+    expect(etiqueta.classes()).toContain('font-semibold')
   })
 
   it('la fila de proyecto lleva franja de color, codigo en mono y estado con punto', async () => {

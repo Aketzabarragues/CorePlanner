@@ -395,7 +395,7 @@ useTaskReload(load)
         <div class="overflow-x-auto">
           <table class="w-full text-left text-cp-sm">
             <thead>
-              <tr class="border-b border-borde text-cp-xs uppercase tracking-wider text-texto-tenue">
+              <tr class="border-b border-borde text-cp-xs text-texto-tenue">
                 <th scope="col" class="py-2 pr-3 font-medium">Departamento</th>
                 <th scope="col" class="px-3 py-2 font-medium">Proyectos activos</th>
                 <th scope="col" class="px-3 py-2 font-medium">Personas con sobrecarga</th>
@@ -548,7 +548,7 @@ useTaskReload(load)
               Personas con sobrecarga
             </h2>
             <span
-              class="rounded-pastilla bg-neutro-fondo px-2 py-0.5 font-mono text-cp-xs font-bold text-neutro-texto"
+              class="rounded-pastilla bg-neutro-fondo px-2 py-0.5 font-mono text-cp-xs font-bold tabular-nums text-neutro-texto"
             >
               {{ overloadedPeople.length }}
             </span>
@@ -615,7 +615,7 @@ useTaskReload(load)
                     {{ projectStatus(project.status).label }}
                   </span>
                 </div>
-                <span class="shrink-0 font-mono text-cp-xs text-texto-suave">
+                <span class="shrink-0 font-mono text-cp-xs tabular-nums text-texto-suave">
                   {{ formatHours(project.estimated_hours) }} ·
                   {{ plural(project.people_count, 'persona', 'personas') }}
                 </span>
@@ -683,7 +683,7 @@ useTaskReload(load)
           class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta"
           data-testid="panel-projects-status"
         >
-          <h2 class="mb-3 text-cp-xs font-bold uppercase tracking-wider text-texto-tenue">
+          <h2 class="mb-3 text-cp-xs font-bold text-texto-tenue">
             Proyectos por estado
           </h2>
           <div
@@ -695,7 +695,7 @@ useTaskReload(load)
               <span class="h-2 w-2 rounded-full" :class="puntoProyecto(status)" aria-hidden="true"></span>
               {{ projectStatus(status).label }}
             </span>
-            <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold text-texto-marca">
+            <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
               {{ count }}
             </span>
           </div>
@@ -708,7 +708,7 @@ useTaskReload(load)
           class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta"
           data-testid="panel-tasks-status"
         >
-          <h2 class="mb-3 text-cp-xs font-bold uppercase tracking-wider text-texto-tenue">
+          <h2 class="mb-3 text-cp-xs font-bold text-texto-tenue">
             Tareas por estado
           </h2>
           <div
@@ -720,7 +720,7 @@ useTaskReload(load)
               <span class="h-2 w-2 rounded-full bg-neutro-punto" aria-hidden="true"></span>
               {{ etiquetaDe(status) }}
             </span>
-            <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold text-texto-marca">
+            <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
               {{ count }}
             </span>
           </div>

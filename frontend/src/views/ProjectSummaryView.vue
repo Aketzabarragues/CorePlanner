@@ -299,14 +299,14 @@ useTaskReload(load)
 
         <div class="mb-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+            <span class="text-cp-micro font-semibold text-texto-tenue">
               Avance
             </span>
             <div class="mt-2 flex items-baseline gap-2">
               <span class="font-mono text-cp-kpi font-bold tabular-nums text-texto-marca">
                 {{ avance }} %
               </span>
-              <span class="font-mono text-cp-sm text-texto-tenue">
+              <span class="font-mono text-cp-sm tabular-nums text-texto-tenue">
                 {{ hechas }}/{{ totalTasks }}
               </span>
             </div>
@@ -316,7 +316,7 @@ useTaskReload(load)
           </article>
 
           <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+            <span class="text-cp-micro font-semibold text-texto-tenue">
               Carga de la semana
             </span>
             <div class="mt-2 flex items-baseline gap-2">
@@ -331,7 +331,7 @@ useTaskReload(load)
           </article>
 
           <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+            <span class="text-cp-micro font-semibold text-texto-tenue">
               Personas
             </span>
             <div class="mt-2 flex items-baseline gap-2">
@@ -348,7 +348,7 @@ useTaskReload(load)
           </article>
 
           <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+            <span class="text-cp-micro font-semibold text-texto-tenue">
               Tareas por estado
             </span>
             <div class="mt-2 space-y-1">
@@ -439,7 +439,7 @@ useTaskReload(load)
                       :style="{ height: `${Math.max(2, weekBarWidth(item))}%` }"
                     />
                   </span>
-                  <span class="text-cp-micro text-texto-tenue">
+                  <span class="text-cp-micro tabular-nums text-texto-tenue">
                     Sem {{ weekNumber(item.week) }}
                   </span>
                 </div>

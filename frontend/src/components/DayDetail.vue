@@ -200,7 +200,7 @@ function nonWorkingClass(scope) {
     >
       <div class="flex items-baseline justify-between gap-2 bg-tarjeta-suave px-4 py-1.5">
         <h3
-          class="truncate text-cp-xs font-semibold uppercase tracking-wide text-texto-suave"
+          class="truncate text-cp-xs font-semibold text-texto-suave"
           :data-testid="
             seccion.id === null ? 'day-person-sin-asignar' : `day-person-${seccion.id}`
           "

@@ -47,7 +47,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
       <span class="hidden text-cp-sm font-medium 2xl:inline">Columnas</span>
       <span
         v-if="props.seleccionadas.length"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 text-cp-micro font-semibold text-sobre-primario"
+        class="rounded-pastilla bg-primario-fuerte px-1.5 text-cp-micro font-semibold tabular-nums text-sobre-primario"
         data-testid="gantt-columns-count"
       >
         {{ props.seleccionadas.length }}
@@ -59,7 +59,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
       class="absolute left-0 z-30 mt-1 w-52 rounded-control bg-tarjeta p-3 shadow-flotante ring-1 ring-borde"
       data-testid="gantt-columns-panel"
     >
-      <span class="text-cp-micro font-semibold uppercase tracking-wide text-texto-tenue">
+      <span class="text-cp-micro font-semibold text-texto-tenue">
         Columnas
       </span>
 

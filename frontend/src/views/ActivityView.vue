@@ -299,7 +299,7 @@ watch(
           class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-control border border-borde bg-tarjeta-suave px-3 py-1.5 text-cp-sm font-medium text-texto-suave"
           data-testid="activity-count"
         >
-          <strong class="font-mono text-texto-marca">{{ total }}</strong>
+          <strong class="font-mono tabular-nums text-texto-marca">{{ total }}</strong>
           {{ total === 1 ? 'evento reciente' : 'eventos recientes' }}
         </span>
       </template>
@@ -327,9 +327,9 @@ watch(
         data-testid="activity-list"
       >
         <template v-for="dia in dias" :key="dia.clave">
-          <!-- cabecera de dia: la fecha en mayusculas pequenas, sin contador -->
+          <!-- cabecera de dia: el relativo y la fecha, sin contador -->
           <div class="border-b border-borde bg-tarjeta-suave px-4 py-2" data-testid="activity-day">
-            <h2 class="text-cp-xs font-bold uppercase tracking-wider text-texto-suave">
+            <h2 class="text-cp-xs font-bold text-texto-suave">
               {{ dia.etiqueta }}
             </h2>
           </div>
@@ -353,7 +353,7 @@ watch(
                     >{{ actionLabel(entrada, estadosDe(entrada.project_id)) }}</span
                   ><span
                     v-if="entrada.repetidas > 1"
-                    class="ml-1.5 inline-flex rounded-control border border-borde bg-tarjeta-suave px-1.5 py-px font-mono text-cp-micro font-semibold text-texto-suave"
+                    class="ml-1.5 inline-flex rounded-control border border-borde bg-tarjeta-suave px-1.5 py-px font-mono text-cp-micro font-semibold tabular-nums text-texto-suave"
                     title="Cambios consecutivos agrupados"
                     data-testid="activity-repeat"
                     >x{{ entrada.repetidas }}</span

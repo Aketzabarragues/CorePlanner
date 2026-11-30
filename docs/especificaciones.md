@@ -599,6 +599,11 @@ lo demas si la lleva.
   faltaba.
 - La **tilde en las cadenas visibles** del frontend y de los mensajes de error
   que ve el operario.
+- **Las etiquetas no van en versalitas**: los rotulos, las cabeceras de tabla y
+  las insignias se escriben en caja normal, sin `uppercase` ni `tracking`; la
+  jerarquia la sostienen el peso (`font-semibold` en la etiqueta, `font-bold` en
+  el titulo de seccion) y el color. Las cifras (KPI, horas, porcentajes,
+  contadores y semanas) van con `tabular-nums`.
 
 ### Que no entra
 
@@ -1892,7 +1897,7 @@ Hay dos UIs de personas: el directorio de Personas y Competencias (boton "Perfil
 ### Que entra
 
 - El mismo contenedor de tabla: `overflow-x-auto rounded-lg border border-slate-200 bg-white`.
-- La misma cabecera: `thead` con `bg-slate-50`, texto `uppercase tracking-wide text-slate-500` y `th` con `font-medium`.
+- La misma cabecera: `thead` con `bg-tarjeta-suave` y texto `text-cp-micro text-texto-tenue` en caja normal (sin versalita ni tracking), y `th` con `font-semibold`.
 - Los mismos separadores de fila: `divide-y divide-slate-100`.
 - El mismo avatar de iniciales: circulo `h-8 w-8 rounded-full bg-siemens-900` con las iniciales de la persona, tambien en la tabla de Configuracion, que no tenia ninguno.
 - Las iniciales salen de un util compartido (`frontend/src/utils/people.js`), en vez de repetidas en cada componente.

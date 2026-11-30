@@ -1447,11 +1447,11 @@ watch(
                 class="border border-borde px-2 py-2 text-center align-top"
               >
                 <span class="flex items-center justify-center gap-1">
-                  <span class="text-xs font-bold text-texto">{{ weekTitle(semana.week) }}</span>
+                  <span class="text-xs font-bold tabular-nums text-texto">{{ weekTitle(semana.week) }}</span>
                   <span
                     v-if="semana.week === currentWeek"
                     data-testid="today-badge"
-                    class="rounded-pastilla bg-texto px-1.5 py-px text-[9px] font-bold uppercase leading-none text-texto-inverso"
+                    class="rounded-pastilla bg-texto px-1.5 py-px text-[9px] font-bold leading-none text-texto-inverso"
                   >
                     Hoy
                   </span>

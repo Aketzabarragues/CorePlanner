@@ -148,7 +148,7 @@ function atajoCuatroSemanas() {
       <span class="hidden text-cp-sm font-medium 2xl:inline">Rango</span>
       <span
         v-if="diasElegidos"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 text-cp-micro font-semibold text-sobre-primario"
+        class="rounded-pastilla bg-primario-fuerte px-1.5 text-cp-micro font-semibold tabular-nums text-sobre-primario"
         data-testid="gantt-range-days"
       >
         {{ diasElegidos }}
@@ -160,7 +160,7 @@ function atajoCuatroSemanas() {
       class="absolute left-0 z-30 mt-1 w-72 rounded-control bg-tarjeta p-3 shadow-flotante ring-1 ring-borde"
       data-testid="gantt-range-panel"
     >
-      <span class="text-cp-micro font-semibold uppercase tracking-wide text-texto-tenue">
+      <span class="text-cp-micro font-semibold text-texto-tenue">
         Rango de fechas
       </span>
 

@@ -96,7 +96,7 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
 
       <div class="overflow-x-auto">
         <table class="w-full text-cp-sm">
-          <thead class="bg-tarjeta-suave text-left text-cp-micro uppercase tracking-wider text-texto-tenue">
+          <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
             <tr>
               <th class="px-3 py-2.5 font-semibold">Persona</th>
               <th class="px-3 py-2.5 font-semibold">Rol en el proyecto</th>

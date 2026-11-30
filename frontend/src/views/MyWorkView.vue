@@ -246,11 +246,11 @@ useTaskReload(load)
           v-if="!loading && !error"
           class="inline-flex items-center gap-1.5 rounded-control border border-borde bg-tarjeta-suave px-3 py-1.5 text-cp-sm font-medium text-texto-suave"
         >
-          <strong class="font-mono text-texto-marca">
+          <strong class="font-mono tabular-nums text-texto-marca">
             {{ plural(tasks.length, 'tarea', 'tareas') }}
           </strong>
           ·
-          <strong class="font-mono text-texto-marca">{{ formatHours(totalHours) }}</strong>
+          <strong class="font-mono tabular-nums text-texto-marca">{{ formatHours(totalHours) }}</strong>
           en el período
         </span>
       </template>
@@ -289,7 +289,7 @@ useTaskReload(load)
           <template #header-extra>
             <span
               v-if="weeks.length > 1"
-              class="rounded-control border border-borde bg-tarjeta-suave px-2.5 py-1 font-mono text-cp-micro text-texto-suave"
+              class="rounded-control border border-borde bg-tarjeta-suave px-2.5 py-1 font-mono text-cp-micro tabular-nums text-texto-suave"
               data-testid="my-work-weeks-range"
             >
               Sem {{ weekNumber(weeks[0].week) }} → Sem {{ weekNumber(weeks.at(-1).week) }}
@@ -306,7 +306,7 @@ useTaskReload(load)
           <template #header-extra>
             <span
               v-if="currentWeek"
-              class="rounded-pastilla bg-primario-fuerte px-2 py-0.5 text-cp-micro font-bold uppercase text-sobre-primario"
+              class="rounded-pastilla bg-primario-fuerte px-2 py-0.5 text-cp-micro font-bold tabular-nums text-sobre-primario"
               data-testid="my-work-week-badge"
             >
               Sem {{ weekNumber(currentWeek.week) }}
@@ -320,7 +320,7 @@ useTaskReload(load)
               <span class="font-mono text-cp-display font-bold tabular-nums text-texto-marca">
                 {{ formatHours(currentWeek.hours) }}
               </span>
-              <span class="font-mono text-cp-sm text-texto-tenue">
+              <span class="font-mono text-cp-sm tabular-nums text-texto-tenue">
                 de {{ formatHours(currentWeek.capacity) }}
               </span>
             </div>
@@ -340,7 +340,7 @@ useTaskReload(load)
               </span>
               <span
                 v-if="card.free"
-                class="font-mono text-cp-xs text-texto-tenue"
+                class="font-mono text-cp-xs tabular-nums text-texto-tenue"
                 data-testid="my-work-card-free"
               >
                 {{ card.free }}
@@ -380,7 +380,7 @@ useTaskReload(load)
       <BaseCard aria-label="Mis tareas" title="Mis tareas">
         <template #header-extra>
           <span
-            class="rounded-pastilla bg-tarjeta-suave px-2 py-0.5 font-mono text-cp-micro font-semibold text-texto-suave"
+            class="rounded-pastilla bg-tarjeta-suave px-2 py-0.5 font-mono text-cp-micro font-semibold tabular-nums text-texto-suave"
             data-testid="my-work-task-count"
           >
             {{ visibleTasks.length }}

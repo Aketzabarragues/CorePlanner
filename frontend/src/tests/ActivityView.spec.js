@@ -209,11 +209,12 @@ describe('ActivityView', () => {
       'Hoy · 8 nov 2026',
       'Ayer · 7 nov 2026',
     ])
-    // Mayusculas pequenas y tracking-wider por CSS, sin contador en la franja.
+    // Titulo del dia en caja normal, con el peso como jerarquia, sin contador en la franja.
     const cabecera = wrapper.find('[data-testid="activity-day"]')
-    expect(cabecera.find('h2').classes()).toContain('uppercase')
-    expect(cabecera.find('h2').classes()).toContain('tracking-wider')
+    expect(cabecera.find('h2').classes()).not.toContain('uppercase')
+    expect(cabecera.find('h2').classes()).not.toContain('tracking-wider')
     expect(cabecera.find('h2').classes()).toContain('text-cp-xs')
+    expect(cabecera.find('h2').classes()).toContain('font-bold')
     expect(cabecera.text()).not.toMatch(/\d+\s+event/)
   })
 

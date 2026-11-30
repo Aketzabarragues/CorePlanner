@@ -101,7 +101,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
 
     <div class="overflow-x-auto">
       <table class="w-full text-cp-sm">
-        <thead class="bg-tarjeta-suave text-left text-cp-micro uppercase tracking-wider text-texto-tenue">
+        <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
           <tr>
             <th class="px-3 py-2.5 font-semibold">Competencia</th>
             <th class="px-3 py-2.5 font-semibold">Personas</th>
@@ -130,7 +130,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
                 <span class="font-medium text-texto">{{ skill.name }}</span>
               </template>
             </td>
-            <td class="px-3 py-2 text-texto-suave">
+            <td class="px-3 py-2 tabular-nums text-texto-suave">
               {{ skill.person_count }} persona{{ skill.person_count === 1 ? '' : 's' }}
             </td>
             <td class="px-3 py-2 text-right">

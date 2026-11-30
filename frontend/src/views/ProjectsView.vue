@@ -269,7 +269,7 @@ onMounted(load)
           class="inline-flex items-center gap-1.5 rounded-control border border-borde bg-tarjeta-suave px-3 py-1.5 text-cp-sm font-medium text-texto-suave"
           data-testid="projects-count"
         >
-          <span class="font-mono text-texto-marca">{{ store.projects.length }}</span>
+          <span class="font-mono tabular-nums text-texto-marca">{{ store.projects.length }}</span>
           {{ store.projects.length === 1 ? 'proyecto visible' : 'proyectos visibles' }}
         </span>
       </template>
@@ -371,7 +371,7 @@ onMounted(load)
               class="inline-flex items-center gap-1.5 rounded-control border border-borde bg-tarjeta px-2.5 py-1 text-cp-xs font-medium text-texto-suave"
               data-testid="projects-group-hours"
             >
-              <strong class="font-mono text-texto-marca">{{ horasDe(group) }}</strong>
+              <strong class="font-mono tabular-nums text-texto-marca">{{ horasDe(group) }}</strong>
               h planificadas
             </span>
           </header>
@@ -380,7 +380,7 @@ onMounted(load)
           <div class="overflow-x-auto">
             <table class="w-full border-collapse text-left">
               <thead>
-                <tr class="border-b border-borde text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+                <tr class="border-b border-borde text-cp-micro font-semibold text-texto-tenue">
                   <th scope="col" class="px-4 py-2 font-semibold">Proyecto</th>
                   <th scope="col" class="px-4 py-2 font-semibold">Responsable</th>
                   <th scope="col" class="px-4 py-2 font-semibold">Equipo</th>
@@ -445,7 +445,7 @@ onMounted(load)
                       />
                       <span
                         v-if="restoDe(project)"
-                        class="ml-1 text-cp-xs text-texto-tenue"
+                        class="ml-1 text-cp-xs tabular-nums text-texto-tenue"
                         data-testid="project-members-rest"
                       >
                         +{{ restoDe(project) }}
@@ -457,7 +457,7 @@ onMounted(load)
                   <!-- Tareas: completadas/total y barra de avance. -->
                   <td class="px-4 py-3 align-middle">
                     <div v-if="resumenDe(project)" class="w-28">
-                      <div class="mb-1 flex items-center justify-between font-mono text-cp-xs text-texto-suave">
+                      <div class="mb-1 flex items-center justify-between font-mono text-cp-xs tabular-nums text-texto-suave">
                         <span data-testid="project-tasks">
                           {{ resumenDe(project).tasks_done }}/{{ resumenDe(project).tasks_total }}
                         </span>

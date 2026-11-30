@@ -62,7 +62,7 @@ const puntoInsignia = computed(() =>
     :data-testid="testId || undefined"
   >
     <div class="flex items-start justify-between gap-2">
-      <span class="text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+      <span class="text-cp-micro font-semibold text-texto-tenue">
         {{ etiqueta }}
       </span>
       <span

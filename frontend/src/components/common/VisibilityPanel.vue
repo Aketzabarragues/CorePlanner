@@ -97,7 +97,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
       </span>
       <span
         v-if="ocultosCount"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 text-[10px] font-semibold text-texto-inverso"
+        class="rounded-pastilla bg-primario-fuerte px-1.5 text-[10px] font-semibold tabular-nums text-texto-inverso"
         data-testid="hidden-count"
       >
         {{ ocultosCount }} {{ ocultosCount === 1 ? 'oculto' : 'ocultos' }}
@@ -110,7 +110,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
       data-testid="visibility-panel"
     >
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-semibold uppercase tracking-wide text-texto-tenue">
+        <span class="text-xs font-semibold text-texto-tenue">
           Visibilidad
         </span>
         <button

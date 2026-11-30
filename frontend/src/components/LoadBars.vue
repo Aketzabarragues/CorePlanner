@@ -151,7 +151,7 @@ const alturaLinea = `${(LINE / MAX_SCALE) * 100}%`
       <span class="text-cp-xs text-texto-tenue">{{ weekTitle(item.week) }}</span>
       <span
         v-if="item.week === hoy"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 py-px text-[10px] font-semibold uppercase text-sobre-primario"
+        class="rounded-pastilla bg-primario-fuerte px-1.5 py-px text-[10px] font-semibold text-sobre-primario"
       >
         Hoy
       </span>

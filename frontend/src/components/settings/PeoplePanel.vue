@@ -142,7 +142,7 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
   <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
     <div class="overflow-x-auto">
       <table class="w-full text-cp-sm">
-        <thead class="bg-tarjeta-suave text-left text-cp-micro uppercase tracking-wider text-texto-tenue">
+        <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
           <tr>
             <th class="px-3 py-2.5 font-semibold">Nombre</th>
             <th class="px-3 py-2.5 font-semibold">Rol</th>
@@ -197,7 +197,7 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
               </span>
             </td>
             <td
-              class="px-3 py-3 text-right font-mono text-cp-sm font-bold"
+              class="px-3 py-3 text-right font-mono text-cp-sm font-bold tabular-nums"
               :class="
                 Number(person.weekly_base_hours) === 0 ? 'text-peligro-texto' : 'text-texto-marca'
               "

@@ -45,7 +45,7 @@ const rows = computed(() =>
 <template>
   <div class="overflow-x-auto rounded-tarjeta border border-borde bg-tarjeta">
     <table class="w-full text-sm">
-      <thead class="bg-tarjeta-suave text-left text-xs uppercase tracking-wide text-texto-tenue">
+      <thead class="bg-tarjeta-suave text-left text-xs text-texto-tenue">
         <tr>
           <th class="px-3 py-2 font-medium">Habilidad</th>
           <th v-for="person in people" :key="person.id" class="px-3 py-2 text-center font-medium">
@@ -58,7 +58,7 @@ const rows = computed(() =>
           <td class="px-3 py-2 text-texto-suave">{{ row.name }}</td>
           <td v-for="(level, index) in row.cells" :key="index" class="px-3 py-2">
             <!-- Sin nivel no hay pastilla activa: texto tenue, no puntos. -->
-            <span v-if="level === 0" class="text-cp-xs text-texto-tenue" data-testid="skill-level-none">
+            <span v-if="level === 0" class="text-cp-xs tabular-nums text-texto-tenue" data-testid="skill-level-none">
               0 · Sin asignar
             </span>
             <span v-else class="flex items-center justify-center gap-2" :data-testid="`skill-level-${level}`">

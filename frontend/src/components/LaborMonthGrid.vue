@@ -63,7 +63,7 @@ const daysByDate = computed(() => {
           <th
             v-for="name in weekdayNames()"
             :key="name"
-            class="pb-1 text-center text-cp-xs font-medium uppercase tracking-wide text-texto-tenue"
+            class="pb-1 text-center text-cp-xs font-medium text-texto-tenue"
           >
             {{ name }}
           </th>
@@ -88,7 +88,7 @@ const daysByDate = computed(() => {
               @click="emit('select', cell.date)"
             >
               <span
-                class="block text-cp-sm font-medium"
+                class="block text-cp-sm font-medium tabular-nums"
                 :class="cell.inMonth ? 'text-texto' : 'text-texto-tenue'"
               >
                 {{ cell.day }}
@@ -108,7 +108,7 @@ const daysByDate = computed(() => {
             </button>
             <template v-else>
               <div
-                class="text-cp-sm font-medium"
+                class="text-cp-sm font-medium tabular-nums"
                 :class="cell.inMonth ? 'text-texto' : 'text-texto-tenue'"
               >
                 {{ cell.day }}

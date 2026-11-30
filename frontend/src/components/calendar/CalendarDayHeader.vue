@@ -81,7 +81,7 @@ const noLaborablesPorFecha = computed(() => {
       <!-- Primera fila: nombre del dia a la izquierda y el festivo como etiqueta
            unica cortada a una linea a la derecha. -->
       <span class="flex min-w-0 items-center justify-between gap-1">
-        <span class="shrink-0 text-cp-micro font-semibold uppercase tracking-wider text-texto-tenue">
+        <span class="shrink-0 text-cp-micro font-semibold text-texto-tenue">
           {{ NOMBRES_DIA[dia.weekday] }}
         </span>
         <span class="flex min-w-0 items-center gap-1">
@@ -117,7 +117,7 @@ const noLaborablesPorFecha = computed(() => {
       <span class="mt-0.5 flex items-center gap-1.5">
         <button
           type="button"
-          class="text-left text-cp-sm font-bold text-texto-marca transition-colors hover:text-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="text-left text-cp-sm font-bold tabular-nums text-texto-marca transition-colors hover:text-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
           :title="`Ver el día ${dia.date}`"
           :data-testid="`week-day-${dia.date}`"
           @click="emit('open-day', dia.date)"
@@ -126,7 +126,7 @@ const noLaborablesPorFecha = computed(() => {
         </button>
         <span
           v-if="dia.date === hoy"
-          class="rounded-pastilla bg-primario-fuerte px-1.5 py-px text-cp-micro font-bold uppercase text-sobre-primario"
+          class="rounded-pastilla bg-primario-fuerte px-1.5 py-px text-cp-micro font-bold text-sobre-primario"
           data-testid="week-lane-today"
         >
           Hoy

@@ -215,15 +215,15 @@ async function saveSkills() {
           <dt class="text-texto-tenue">Tipo de contrato</dt>
           <dd class="text-texto">{{ person.employment_type_label }}</dd>
           <dt class="text-texto-tenue">Factor de disponibilidad</dt>
-          <dd class="text-texto">
+          <dd class="text-texto tabular-nums">
             {{ person.schedule ? `${person.schedule.availability_factor} %` : '—' }}
           </dd>
           <dt class="text-texto-tenue">Capacidad de la semana</dt>
-          <dd class="text-texto">
+          <dd class="text-texto tabular-nums">
             {{ person.capacity === null ? 'Sin definir' : `${person.capacity} h` }}
           </dd>
           <dt class="text-texto-tenue">Carga de la semana</dt>
-          <dd class="text-texto">
+          <dd class="text-texto tabular-nums">
             {{ person.hours === null ? 'No visible' : `${person.hours} h` }}
           </dd>
         </dl>
@@ -238,7 +238,7 @@ async function saveSkills() {
             loading-label="Cargando el historial de horarios"
           >
             <table class="w-full text-sm">
-              <thead class="text-left text-xs uppercase tracking-wide text-texto-tenue">
+              <thead class="text-left text-xs text-texto-tenue">
                 <tr>
                   <th class="py-1 font-medium">Vigente desde</th>
                   <th class="py-1 font-medium">Días</th>
@@ -249,7 +249,7 @@ async function saveSkills() {
               </thead>
               <tbody class="divide-y divide-borde-suave">
                 <tr v-for="entry in history" :key="entry.id" data-testid="schedule-history-row">
-                  <td class="py-2 text-texto">{{ entry.valid_from }}</td>
+                  <td class="py-2 text-texto tabular-nums">{{ entry.valid_from }}</td>
                   <td class="py-2">
                     <span class="flex gap-1">
                       <span

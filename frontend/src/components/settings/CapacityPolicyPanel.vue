@@ -121,7 +121,7 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
 <template>
   <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
     <table class="w-full text-cp-sm" data-testid="capacity-policies-table">
-      <thead class="bg-tarjeta-suave text-left text-cp-micro uppercase tracking-wider text-texto-tenue">
+      <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
         <tr>
           <th class="px-3 py-2.5 font-semibold">Ambito</th>
           <th class="px-3 py-2.5 font-semibold">Aplica a</th>
@@ -141,8 +141,8 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
             {{ policy.scope_type === 'persona' ? 'Persona' : 'Departamento' }}
           </td>
           <td class="px-3 py-2 text-texto-suave">{{ scopeName(policy) }}</td>
-          <td class="px-3 py-2 text-texto-suave">{{ policy.warn_percent }} %</td>
-          <td class="px-3 py-2 text-texto-suave">{{ policy.requires_approval_percent }} %</td>
+          <td class="px-3 py-2 tabular-nums text-texto-suave">{{ policy.warn_percent }} %</td>
+          <td class="px-3 py-2 tabular-nums text-texto-suave">{{ policy.requires_approval_percent }} %</td>
           <td class="px-3 py-2">
             <span
               :data-testid="`policy-active-${policy.id}`"

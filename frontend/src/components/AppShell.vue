@@ -291,7 +291,7 @@ watch(() => route.fullPath, () => {
 
       <div class="px-3 py-3" data-testid="sidebar-context">
         <div class="rounded-xl border border-lateral-borde bg-lateral-hover/40 px-2.5 py-2">
-          <p class="text-cp-micro font-semibold uppercase tracking-wider text-lateral-titulo-seccion">
+          <p class="text-cp-micro font-semibold text-lateral-titulo-seccion">
             {{ enProyecto ? 'Proyecto' : 'Espacio Global' }}
           </p>
           <p class="mt-0.5 truncate text-cp-sm font-medium text-texto-inverso">
@@ -312,7 +312,7 @@ watch(() => route.fullPath, () => {
           <div v-for="section in sections" :key="section.title">
             <p
               v-if="!menuCompacto && sections.length > 1"
-              class="px-2.5 mb-1.5 text-cp-micro font-semibold uppercase tracking-wider text-lateral-titulo-seccion"
+              class="px-2.5 mb-1.5 text-cp-micro font-semibold text-lateral-titulo-seccion"
             >
               {{ section.title }}
             </p>

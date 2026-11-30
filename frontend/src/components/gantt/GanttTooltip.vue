@@ -86,7 +86,7 @@ const estilo = computed(() => {
     aria-hidden="true"
     data-testid="gantt-tooltip"
   >
-    <p class="text-cp-micro font-semibold uppercase tracking-wide text-texto-tenue">Tarea</p>
+    <p class="text-cp-micro font-semibold text-texto-tenue">Tarea</p>
     <p class="text-cp-xs font-semibold leading-tight text-texto">{{ datos.titulo }}</p>
 
     <dl class="mt-1.5 space-y-0.5 text-cp-xs leading-tight">
@@ -100,13 +100,13 @@ const estilo = computed(() => {
       </div>
       <div class="flex gap-1.5">
         <dt class="w-16 shrink-0 text-texto-tenue">Duración</dt>
-        <dd class="text-texto-suave">
+        <dd class="text-texto-suave tabular-nums">
           {{ datos.duracion }} {{ datos.duracion === 1 ? 'día' : 'días' }}
         </dd>
       </div>
       <div v-if="datos.avance > 0" class="flex gap-1.5">
         <dt class="w-16 shrink-0 text-texto-tenue">Avance</dt>
-        <dd class="text-texto-suave">{{ datos.avance }} %</dd>
+        <dd class="text-texto-suave tabular-nums">{{ datos.avance }} %</dd>
       </div>
       <div v-if="datos.critica" class="flex gap-1.5">
         <dt class="w-16 shrink-0 text-texto-tenue">Ruta</dt>
@@ -115,7 +115,7 @@ const estilo = computed(() => {
     </dl>
 
     <div v-for="grupo in grupos" :key="grupo.titulo" class="mt-1.5">
-      <p class="text-cp-micro font-semibold uppercase tracking-wide text-texto-tenue">
+      <p class="text-cp-micro font-semibold text-texto-tenue">
         {{ grupo.titulo }}
       </p>
       <ul class="mt-0.5 space-y-0.5">

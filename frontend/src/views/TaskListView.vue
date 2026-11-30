@@ -257,7 +257,7 @@ useTaskReload(load)
               <th
                 v-for="column in COLUMNAS"
                 :key="column.key"
-                class="border-b border-borde px-3 py-2 text-left text-cp-xs font-semibold uppercase tracking-wider text-texto-tenue"
+                class="border-b border-borde px-3 py-2 text-left text-cp-xs font-semibold text-texto-tenue"
               >
                 <button
                   type="button"

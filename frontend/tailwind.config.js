@@ -108,6 +108,7 @@ export default {
         'cp-display': ['var(--cp-texto-display)', { lineHeight: '1.2' }],
       },
       borderRadius: {
+        DEFAULT: 'var(--cp-radio-control)',
         tarjeta: 'var(--cp-radio-tarjeta)',
         control: 'var(--cp-radio-control)',
         pastilla: 'var(--cp-radio-pastilla)',

@@ -39,13 +39,15 @@
   --cp-lateral-borde: 30 41 59;
   --cp-lateral-hover: 30 41 59;
   --cp-lateral-hover-opacidad: 0.6;
-  --cp-lateral-activo-fondo: 37 99 235;
+  /* Activo: familia del azul de marca, nunca la paleta de Tailwind.
+     El fondo y el borde se diluyen sobre el fondo del lateral. */
+  --cp-lateral-activo-fondo: 0 100 180;
   --cp-lateral-activo-fondo-opacidad: 0.2;
-  --cp-lateral-activo-borde: 59 130 246;
+  --cp-lateral-activo-borde: 0 132 230;
   --cp-lateral-activo-borde-opacidad: 0.3;
   --cp-lateral-activo-texto: 255 255 255;
-  --cp-lateral-activo-icono: 96 165 250;
-  --cp-lateral-avatar: 0 111 200;
+  --cp-lateral-activo-icono: 56 155 232;
+  --cp-lateral-avatar: 0 100 180;
 
   /* Estado: fondo, texto, borde, punto */
   --cp-ok-fondo: 236 253 245;

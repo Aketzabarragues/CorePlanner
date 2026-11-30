@@ -1052,7 +1052,7 @@ watch(
           type="button"
           @click="submit"
           :disabled="saving"
-          class="rounded bg-primario-fuerte px-3 py-2 text-sm font-medium text-white disabled:opacity-60"
+          class="rounded bg-primario-fuerte px-3 py-2 text-sm font-medium text-sobre-primario disabled:opacity-60"
         >
           {{ saving ? 'Guardando...' : 'Guardar' }}
         </button>

@@ -13,6 +13,15 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
   Actividad, Departamentos (rejilla), Proyectos (tabla por departamento), Mi trabajo y
   Configuracion (accion primaria en la cabecera con `useConfigAccion`) toman su aspecto.
   El directorio de Personas pierde la columna Habilidades, que vive en Competencias.
+- **frontend**: el registro visual pasa al actual (Linear/Vercel/Stripe). Las etiquetas,
+  las cabeceras de tabla y las insignias dejan de ir en versalitas con `tracking`: van en
+  caja normal y la jerarquia la sostienen el peso (`font-semibold`, `font-bold`) y el
+  color. Las cifras (KPI, horas, porcentajes, contadores y semanas) llevan `tabular-nums`.
+  La barra lateral usa el azul de la marca (`#0064B4`) en el item activo, donde antes
+  llevaba un azul de la paleta por defecto de Tailwind: un solo acento en toda la app.
+  El radio base pasa a 8 px (`rounded` toma `--cp-radio-control`) y los fondos de las
+  celdas de capacidad bajan un paso de saturacion: el relleno es el soporte y la senal
+  la llevan la barra, el borde y el triangulo de la sobrecarga.
 
 ### Fixed
 

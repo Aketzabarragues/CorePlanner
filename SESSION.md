@@ -5,8 +5,8 @@
 Tanda de tokens del frontend: llevarla al registro visual actual
 (Linear/Vercel/Stripe): tipografia neutra con `tabular-nums` en las cifras, radio
 pequeno y consistente, bordes finos, un solo acento y sin etiquetas en
-VERSALITAS. Despues, por componentes: la vista de Capacidad, la de Tablero y la
-de Calendario, que se veian sobrecargadas.
+VERSALITAS. Despues, por componentes: la vista de Capacidad, la de Tablero, la de
+Calendario y el Panel, que se veian sobrecargadas.
 
 Commits locales de checkpoint (sin push, sin merge):
 
@@ -28,9 +28,12 @@ Commits locales de checkpoint (sin push, sin merge):
   insignias, avisos en su propia fila, cabecera de semana a una linea y el
   total de equipo quantizado (ya no sale 157.76999999999998).
 - `761af08` tarjeta del tablero a tres filas y a los controles del sistema.
-- `?` calendario: cabecera de dias a una linea, festivo como texto de color en
+- `5466609` calendario: cabecera de dias a una linea, festivo como texto de color en
   su propia linea, "Hoy" marcando la celda, clave ISO al `title`, proyecto en
   la barra solo si ocupa 3+ dias, columna de nombres a 200 px.
+- `?` panel: una sola voz de caja (los 3 bloques manuales pasan a `BaseCard`),
+  "Proyectos por estado" y "Tareas por estado" fusionados, cinco filas de
+  contenido en vez de cinco, y la media del periodo a la nota del primer KPI.
 
 ## 2) Cambios realizados
 
@@ -82,6 +85,10 @@ OK, `npm run build` OK. Sin backend tocado.
   (`CalendarGrid.vue:239-240` mide el primer `th` y divide el ancho entre 7).
   El fichero es documentacion, no codigo. Queda decidir si se borra o si se
   conecta de verdad para que las medidas sean la fuente.
+- **`BaseCard` tiene ya una prop `compacta`** (`p-4` en vez de `p-5`): la usa solo
+  la tabla del desglose del panel. El comportamiento por defecto no cambia, asi
+  que las demas vistas que la usan (Personas, Proyectos, Miembros, Competencias,
+  Politica) no se ven afectadas.
 
 ## 4) Pendientes / siguiente paso inmediato
 
@@ -106,7 +113,6 @@ OK, `npm run build` OK. Sin backend tocado.
     `MyWorkView.vue`, `PanelView.vue`): el tablero reutiliza
     `shortMonthName` de `utils/month.js` en vez de anadir una cuarta.
   - `CALENDAR_METRICS` no lo importa nadie (ver arriba).
-- Siguiente por el mismo camino: el Panel (4 KPIs, grafico por semana, tabla de
-  estado por departamento y lista de incidencias) y, si sigue pidiendo, la vista
-  de proyecto.
+- Siguiente por el mismo camino: la vista de proyecto (`ProjectSummaryView`) y
+  la de Personas, si siguen pidiendo.
 - Opcionales sin pedir: tema oscuro (infra `[data-tema]` lista), `.ics` del Gantt.

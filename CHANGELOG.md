@@ -43,6 +43,13 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
   queda en el `title` de la celda del rango. La barra pinta el nombre del proyecto solo
   si ocupa tres o mas dias, y su nombre accesible lo nombra siempre. La columna de
   nombres pasa a 200 px, como ya decia la metrica del motor.
+- **frontend**: el panel deja de mezclar dos estilos de caja. Los bloques "Personas con
+  sobrecarga", "Proyectos por estado" y "Tareas por estado" eran secciones con la caja y
+  la cabecera hechas a mano; ahora son tarjetas del sistema, y los dos repartos por estado
+  se fusionan en una sola ("Reparto por estado") con dos columnas. El panel pasa de cinco
+  filas de contenido a cuatro: el desglose por equipo baja a dos tercios con las
+  aprobaciones al lado. El primer indicador pierde la insignia "Media 69 %", que competia
+  con la cifra grande: el dato baja a la nota ("Media del periodo: 69 %").
 
 ### Fixed
 

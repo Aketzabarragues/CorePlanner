@@ -232,7 +232,11 @@ describe('PanelView', () => {
 
     expect(wrapper.find('[data-testid="panel-utilization"]').text()).toContain('88 %')
     expect(wrapper.text()).toContain('70 h / 80 h')
-    expect(wrapper.text()).toContain('Media 69 %')
+    // La media del periodo dejo de ser insignia: vive en la nota de la tarjeta
+    // y la insignia "Media 69 %" no vuelve a aparecer.
+    const uso = wrapper.find('[data-testid="panel-card-usage"]').text()
+    expect(uso).toContain('Media del periodo: 69 %')
+    expect(uso).not.toContain('Media 69 %')
   })
 
   it('los cuatro indicadores llevan a la pantalla de origen', async () => {
@@ -293,8 +297,28 @@ describe('PanelView', () => {
   it('cuenta los proyectos y las tareas por estado', async () => {
     const wrapper = await mountView()
 
-    expect(wrapper.find('[data-testid="panel-projects-status"]').text()).toContain('Activo')
-    expect(wrapper.find('[data-testid="panel-tasks-status"]').text()).toContain('En Desarrollo')
+    // Los dos repartos viven fusionados en una sola tarjeta, cada lista en su
+    // columna con encabezado propio.
+    const tarjeta = wrapper.find('[data-testid="panel-status"]')
+    expect(tarjeta.exists()).toBe(true)
+    expect(tarjeta.find('[data-testid="panel-projects-status"]').exists()).toBe(true)
+    expect(tarjeta.find('[data-testid="panel-tasks-status"]').exists()).toBe(true)
+    expect(tarjeta.find('[data-testid="panel-projects-status"]').text()).toContain('Activo')
+    expect(tarjeta.find('[data-testid="panel-tasks-status"]').text()).toContain('En Desarrollo')
+  })
+
+  it('cuenta en la cabecera a quien supera su capacidad', async () => {
+    const wrapper = await mountView()
+
+    // La tarjeta de sobrecarga lleva su contador en el encabezado: el elemento
+    // cuyo texto completo es la cifra, junto al titulo y sin la insignia del
+    // indicador, que se quedo arriba en el KPI.
+    const tarjeta = wrapper.find('[data-testid="panel-overloaded"]')
+    expect(tarjeta.exists()).toBe(true)
+    expect(tarjeta.text()).toContain('Personas con sobrecarga')
+    expect(
+      tarjeta.findAll('span').some((span) => span.text().trim() === '2'),
+    ).toBe(true)
   })
 
   it('desglosa el estado por departamento cuando hay mas de uno', async () => {

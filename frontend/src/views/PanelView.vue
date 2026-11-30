@@ -65,6 +65,21 @@ const pendingIncidents = computed(() => incidents.value.filter((item) => item.st
  */
 const showIncidentBlock = computed(() => pendingIncidents.value.length > 0)
 
+/**
+ * Reparto de la fila del desglose y las aprobaciones.
+ *
+ * Con los dos bloques, la fila va a tres columnas: el desglose ocupa dos
+ * tercios y las aprobaciones un tercio. Si falta uno, la fila va a dos
+ * columnas y el bloque que queda las ocupa enteras: no queda un hueco
+ * vacio al lado.
+ */
+const columnasFilaDesglose = computed(() =>
+  showIncidentBlock.value && byDepartment.value.length > 1 ? 'lg:grid-cols-3' : 'lg:grid-cols-2',
+)
+const columnasAprobaciones = computed(() =>
+  byDepartment.value.length > 1 ? '' : 'lg:col-span-2',
+)
+
 /** Puede resolver: el jefe del departamento de la persona o el gerente. */
 function puedeResolver(incident) {
   const user = scope.value?.user
@@ -156,6 +171,17 @@ const averageUtilization = computed(() => {
   const total = values.reduce((sum, value) => sum + value, 0)
   return Math.round(total / values.length)
 })
+
+/**
+ * Media del periodo, en la linea quieta de la tarjeta de uso.
+ *
+ * Antes era una insignia que competia en el mismo renglon con la cifra de la
+ * semana de referencia. Ahora es una nota: el dato no se pierde y la cifra
+ * grande se lee sola. Sin semanas no hay media, y sin media no hay nota.
+ */
+const notaMediaPeriodo = computed(() =>
+  averageUtilization.value === null ? '' : `Media del periodo: ${averageUtilization.value} %`,
+)
 
 /** Rango del periodo en el slot de contexto: "S48 – S03". */
 const rangoPeriodo = computed(() => {
@@ -308,426 +334,443 @@ useTaskReload(load)
       loading-label="Cargando el panel"
       @retry="reintentar"
     >
-      <div class="mb-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard
-          etiqueta="Uso del equipo"
-          :valor="panel.utilization === null ? 'sin capacidad' : `${panel.utilization} %`"
-          :insignia="{ tono: 'info', texto: `Media ${averageUtilization === null ? '—' : averageUtilization + ' %'}` }"
-          :barra="panel.utilization === null || panel.utilization === 0 ? null : panel.utilization"
-          :detalle="`${formatHours(panel.planned_hours)} / ${formatHours(panel.capacity_hours)}`"
-          to="/capacity"
-          test-id="panel-card-usage"
-        >
-          <template #valor>
-            <span
-              class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
-              :class="panel.utilization === null ? 'text-texto-tenue' : 'text-texto-marca'"
-              data-testid="panel-utilization"
-            >
-              {{ panel.utilization === null ? 'sin capacidad' : `${panel.utilization} %` }}
-            </span>
-          </template>
-        </KpiCard>
-
-        <KpiCard
-          etiqueta="Personas con sobrecarga"
-          :valor="overloadedPeople.length"
-          :insignia="
-            overloaded.length
-              ? { tono: 'peligro', texto: 'Sobrecarga', punto: true }
-              : { tono: 'ok', texto: 'Saludable', punto: true }
-          "
-          :nota="`${plural(overloaded.length, 'celda', 'celdas')} por encima de su capacidad`"
-          to="/capacity"
-          test-id="panel-card-overloaded"
-        >
-          <template #valor>
-            <span
-              class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
-              :class="overloaded.length ? 'text-peligro-texto' : 'text-texto-marca'"
-              data-testid="panel-overloaded-count"
-            >
-              {{ overloadedPeople.length }}
-            </span>
-          </template>
-        </KpiCard>
-
-        <KpiCard
-          etiqueta="Proyectos activos"
-          :valor="activeProjects.length"
-          :insignia="{ tono: 'neutro', texto: `${activeDepartments} depto.` }"
-          :nota="`${plural(activeDepartments, 'departamento', 'departamentos')} implicado${activeDepartments === 1 ? '' : 's'}`"
-          to="/projects"
-          test-id="panel-card-projects"
-        />
-
-        <KpiCard
-          etiqueta="Planificación incompleta"
-          :valor="pending.length"
-          :insignia="
-            pending.length
-              ? { tono: 'aviso', texto: 'Pendiente', punto: true }
-              : { tono: 'ok', texto: 'Al día', punto: true }
-          "
-          :nota="`${pendingByProblem.persona} sin persona · ${pendingByProblem.fechas} sin fechas`"
-          to="/capacity"
-          test-id="panel-card-pending"
-        >
-          <template #valor>
-            <span
-              class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
-              :class="pending.length ? 'text-aviso-texto' : 'text-texto-marca'"
-              data-testid="panel-pending-count"
-            >
-              {{ pending.length }}
-            </span>
-          </template>
-        </KpiCard>
-      </div>
-
-      <BaseCard
-        v-if="byDepartment.length > 1"
-        aria-label="Estado por departamento"
-        title="Estado por departamento"
-        :nota="`Semana ${panel.week ? weekNumber(panel.week) : '—'} de cada equipo por separado`"
-        data-testid="panel-departments"
-      >
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-cp-sm">
-            <thead>
-              <tr class="border-b border-borde text-cp-xs text-texto-tenue">
-                <th scope="col" class="py-2 pr-3 font-medium">Departamento</th>
-                <th scope="col" class="px-3 py-2 font-medium">Proyectos activos</th>
-                <th scope="col" class="px-3 py-2 font-medium">Personas con sobrecarga</th>
-                <th scope="col" class="px-3 py-2 font-medium">Uso del equipo</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="department in byDepartment"
-                :key="department.id"
-                class="border-t border-borde-suave"
-                data-testid="panel-department-row"
-              >
-                <th scope="row" class="py-2 pr-3 font-semibold text-texto">
-                  {{ department.name }}
-                </th>
-                <td class="px-3 py-2 tabular-nums text-texto-suave">
-                  {{ department.active_projects }}
-                </td>
-                <td class="px-3 py-2">
-                  <span
-                    class="rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold tabular-nums"
-                    :class="
-                      department.overloaded_people
-                        ? 'bg-peligro-fondo text-peligro-texto'
-                        : 'bg-neutro-fondo text-neutro-texto'
-                    "
-                  >
-                    {{ department.overloaded_people }}
-                  </span>
-                </td>
-                <td class="px-3 py-2 tabular-nums">
-                  <span
-                    class="font-semibold"
-                    :class="
-                      department.utilization === null
-                        ? 'text-texto-tenue'
-                        : department.utilization >= 100
-                          ? 'text-peligro-texto'
-                          : 'text-texto-marca'
-                    "
-                  >
-                    {{
-                      department.utilization === null
-                        ? 'sin capacidad'
-                        : `${department.utilization} %`
-                    }}
-                  </span>
-                  <span class="ml-2 text-cp-xs text-texto-tenue">
-                    {{ formatHours(department.planned_hours) }} planificadas de
-                    {{ formatHours(department.capacity_hours) }}
-                  </span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </BaseCard>
-
-      <BaseCard
-        v-if="showIncidentBlock"
-        aria-label="Necesitan aprobación"
-        title="Necesitan aprobación"
-        :nota="`${pendingIncidents.length} ${
-          pendingIncidents.length === 1 ? 'incidente' : 'incidentes'
-        } por encima del umbral de aprobación`"
-        data-testid="panel-incidents"
-      >
-        <div role="list" class="flex flex-col">
-          <div
-            v-for="incident in pendingIncidents"
-            :key="incident.id"
-            role="listitem"
-            class="flex flex-wrap items-center gap-3 border-t border-borde-suave py-2 first:border-t-0"
-            :data-testid="`panel-incident-${incident.id}`"
-          >
-            <div class="min-w-0 flex-1">
-              <p class="text-cp-sm font-semibold text-texto">
-                {{ incident.user_name }}
-                <span v-if="incident.department_name" class="font-normal text-texto-tenue">
-                  · {{ incident.department_name }}
-                </span>
-              </p>
-              <p class="text-cp-xs text-texto-tenue">
-                Semana {{ weekNumber(incident.week) }} ·
-                {{ formatHours(incident.hours) }} de
-                {{
-                  incident.capacity === null || incident.capacity === undefined
-                    ? 'capacidad desconocida'
-                    : formatHours(incident.capacity)
-                }}
-                · abierto {{ fechaCortada(incident.created_at) }}
-              </p>
-            </div>
-            <span
-              class="rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold tabular-nums"
-              :class="
-                incident.hours !== null &&
-                incident.capacity !== null &&
-                incident.hours > incident.capacity
-                  ? 'bg-peligro-fondo text-peligro-texto'
-                  : 'bg-aviso-fondo text-aviso-texto'
-              "
-            >
-              umbral de aprobación {{ incident.requires_approval_percent }} %
-            </span>
-            <template v-if="puedeResolver(incident)">
-              <button
-                type="button"
-                class="rounded-control border border-ok-borde bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-ok-texto transition-colors hover:bg-ok-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-                :data-testid="`panel-incident-approve-${incident.id}`"
-                @click="abrirResolucion(incident)"
-              >
-                Aprobar
-              </button>
-              <button
-                type="button"
-                class="rounded-control border border-peligro-borde bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-                :data-testid="`panel-incident-reject-${incident.id}`"
-                @click="abrirResolucion(incident)"
-              >
-                Rechazar
-              </button>
-            </template>
-          </div>
-        </div>
-      </BaseCard>
-
-      <div class="mb-4 grid grid-cols-1 gap-3.5 lg:grid-cols-3">
-        <BaseCard
-          aria-label="Uso del equipo por semana"
-          title="Uso del equipo por semana"
-          nota="La línea discontinua marca el 100 % de la capacidad del equipo"
-          class="lg:col-span-2"
-        >
-          <LoadBars
-            :weeks="weeks"
-            title="Uso del equipo por semana"
-            test-id="panel-bars"
-            :total-personas="panel.total_people"
-          />
-        </BaseCard>
-
-        <section
-          aria-label="Personas con sobrecarga"
-          class="rounded-tarjeta border border-borde bg-tarjeta p-5 shadow-tarjeta"
-        >
-          <div class="mb-3 flex items-center justify-between gap-2">
-            <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">
-              Personas con sobrecarga
-            </h2>
-            <span
-              class="rounded-pastilla bg-neutro-fondo px-2 py-0.5 font-mono text-cp-xs font-bold tabular-nums text-neutro-texto"
-            >
-              {{ overloadedPeople.length }}
-            </span>
-          </div>
-          <div role="list" class="flex flex-col">
-            <div
-              v-for="persona in overloadedPeople"
-              :key="persona.user_id"
-              role="listitem"
-              class="flex items-center gap-3 border-t border-borde-suave py-2 first:border-t-0"
-              data-testid="panel-overloaded-row"
-            >
-              <div class="min-w-0 flex-1">
-                <p class="text-cp-sm font-semibold text-texto">{{ persona.name }}</p>
-                <p class="text-cp-xs text-texto-tenue">{{ semanasTexto(persona.weeks) }}</p>
-              </div>
-              <span
-                class="rounded-pastilla bg-peligro-fondo px-2 py-0.5 text-cp-xs font-semibold tabular-nums text-peligro-texto"
-              >
-                hasta {{ persona.max }} %
-              </span>
-            </div>
-            <div
-              v-if="!overloadedPeople.length"
-              class="rounded-control border border-borde bg-tarjeta-suave px-4 py-4 text-center"
-              data-testid="panel-overloaded-empty"
-            >
-              <span
-                class="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-ok-fondo text-ok-texto"
-              >
-                <span class="inline-flex h-4 w-4">
-                  <AppIcon name="check" />
-                </span>
-              </span>
-              <p class="mt-2 text-cp-sm font-semibold text-texto">Equipo equilibrado</p>
-              <p class="mt-0.5 text-cp-xs text-texto-tenue">
-                Nadie supera su capacidad semanal en el periodo.
-              </p>
-            </div>
-          </div>
-          <RouterLink
+      <!--
+        Una sola caja y una sola cabecera en toda la pantalla: los cinco
+        bloques de abajo son BaseCard y se reparten en filas.
+      -->
+      <div class="grid grid-cols-1 gap-4">
+        <!-- Fila 1: los cuatro indicadores. -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <KpiCard
+            etiqueta="Uso del equipo"
+            :valor="panel.utilization === null ? 'sin capacidad' : `${panel.utilization} %`"
+            :barra="panel.utilization === null || panel.utilization === 0 ? null : panel.utilization"
+            :detalle="`${formatHours(panel.planned_hours)} / ${formatHours(panel.capacity_hours)}`"
+            :nota="notaMediaPeriodo"
             to="/capacity"
-            class="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-            data-testid="panel-go-capacity"
+            test-id="panel-card-usage"
           >
-            Ver en Capacidad
-          </RouterLink>
-        </section>
-      </div>
+            <template #valor>
+              <span
+                class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
+                :class="panel.utilization === null ? 'text-texto-tenue' : 'text-texto-marca'"
+                data-testid="panel-utilization"
+              >
+                {{ panel.utilization === null ? 'sin capacidad' : `${panel.utilization} %` }}
+              </span>
+            </template>
+          </KpiCard>
 
-      <div class="mb-4 grid grid-cols-1 gap-3.5 lg:grid-cols-2">
-        <BaseCard aria-label="Carga por proyecto" title="Proyectos con más carga">
-          <div class="flex flex-col gap-3">
-            <div v-for="project in projects" :key="project.id" data-testid="panel-project-row">
-              <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                <div class="flex min-w-0 items-center gap-2">
-                  <span class="truncate text-cp-sm font-semibold text-texto">
-                    {{ project.name }}
-                  </span>
-                  <span
-                    class="rounded-pastilla px-2 py-0.5 text-cp-micro font-semibold"
-                    :class="estadoProyecto(project.status)"
+          <KpiCard
+            etiqueta="Personas con sobrecarga"
+            :valor="overloadedPeople.length"
+            :insignia="
+              overloaded.length
+                ? { tono: 'peligro', texto: 'Sobrecarga', punto: true }
+                : { tono: 'ok', texto: 'Saludable', punto: true }
+            "
+            :nota="`${plural(overloaded.length, 'celda', 'celdas')} por encima de su capacidad`"
+            to="/capacity"
+            test-id="panel-card-overloaded"
+          >
+            <template #valor>
+              <span
+                class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
+                :class="overloaded.length ? 'text-peligro-texto' : 'text-texto-marca'"
+                data-testid="panel-overloaded-count"
+              >
+                {{ overloadedPeople.length }}
+              </span>
+            </template>
+          </KpiCard>
+
+          <KpiCard
+            etiqueta="Proyectos activos"
+            :valor="activeProjects.length"
+            :insignia="{ tono: 'neutro', texto: `${activeDepartments} depto.` }"
+            :nota="`${plural(activeDepartments, 'departamento', 'departamentos')} implicado${activeDepartments === 1 ? '' : 's'}`"
+            to="/projects"
+            test-id="panel-card-projects"
+          />
+
+          <KpiCard
+            etiqueta="Planificación incompleta"
+            :valor="pending.length"
+            :insignia="
+              pending.length
+                ? { tono: 'aviso', texto: 'Pendiente', punto: true }
+                : { tono: 'ok', texto: 'Al día', punto: true }
+            "
+            :nota="`${pendingByProblem.persona} sin persona · ${pendingByProblem.fechas} sin fechas`"
+            to="/capacity"
+            test-id="panel-card-pending"
+          >
+            <template #valor>
+              <span
+                class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
+                :class="pending.length ? 'text-aviso-texto' : 'text-texto-marca'"
+                data-testid="panel-pending-count"
+              >
+                {{ pending.length }}
+              </span>
+            </template>
+          </KpiCard>
+        </div>
+
+        <!-- Fila 2: el desglose por equipo y las aprobaciones, uno al lado del otro. -->
+        <div
+          v-if="byDepartment.length > 1 || showIncidentBlock"
+          class="grid grid-cols-1 gap-4"
+          :class="columnasFilaDesglose"
+        >
+          <BaseCard
+            v-if="byDepartment.length > 1"
+            class="lg:col-span-2"
+            compacta
+            aria-label="Estado por departamento"
+            title="Estado por departamento"
+            :nota="`Semana ${panel.week ? weekNumber(panel.week) : '—'} de cada equipo por separado`"
+            data-testid="panel-departments"
+          >
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-cp-sm">
+                <thead>
+                  <tr class="border-b border-borde text-cp-xs text-texto-tenue">
+                    <th scope="col" class="py-1.5 pr-2 font-medium">Departamento</th>
+                    <th scope="col" class="px-2 py-1.5 font-medium">Proyectos activos</th>
+                    <th scope="col" class="px-2 py-1.5 font-medium">Personas con sobrecarga</th>
+                    <th scope="col" class="px-2 py-1.5 font-medium">Uso del equipo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr
+                    v-for="department in byDepartment"
+                    :key="department.id"
+                    class="border-t border-borde-suave"
+                    data-testid="panel-department-row"
                   >
-                    {{ projectStatus(project.status).label }}
+                    <th scope="row" class="py-1.5 pr-2 font-semibold text-texto">
+                      {{ department.name }}
+                    </th>
+                    <td class="px-2 py-1.5 tabular-nums text-texto-suave">
+                      {{ department.active_projects }}
+                    </td>
+                    <td class="px-2 py-1.5">
+                      <span
+                        class="rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold tabular-nums"
+                        :class="
+                          department.overloaded_people
+                            ? 'bg-peligro-fondo text-peligro-texto'
+                            : 'bg-neutro-fondo text-neutro-texto'
+                        "
+                      >
+                        {{ department.overloaded_people }}
+                      </span>
+                    </td>
+                    <td class="px-2 py-1.5 tabular-nums">
+                      <span
+                        class="font-semibold"
+                        :class="
+                          department.utilization === null
+                            ? 'text-texto-tenue'
+                            : department.utilization >= 100
+                              ? 'text-peligro-texto'
+                              : 'text-texto-marca'
+                        "
+                      >
+                        {{
+                          department.utilization === null
+                            ? 'sin capacidad'
+                            : `${department.utilization} %`
+                        }}
+                      </span>
+                      <span class="ml-2 text-cp-xs text-texto-tenue">
+                        {{ formatHours(department.planned_hours) }} planificadas de
+                        {{ formatHours(department.capacity_hours) }}
+                      </span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </BaseCard>
+
+          <BaseCard
+            v-if="showIncidentBlock"
+            :class="columnasAprobaciones"
+            aria-label="Necesitan aprobación"
+            title="Necesitan aprobación"
+            :nota="`${pendingIncidents.length} ${
+              pendingIncidents.length === 1 ? 'incidente' : 'incidentes'
+            } por encima del umbral de aprobación`"
+            data-testid="panel-incidents"
+          >
+            <div role="list" class="flex flex-col">
+              <div
+                v-for="incident in pendingIncidents"
+                :key="incident.id"
+                role="listitem"
+                class="flex flex-wrap items-center gap-3 border-t border-borde-suave py-2 first:border-t-0"
+                :data-testid="`panel-incident-${incident.id}`"
+              >
+                <div class="min-w-0 flex-1">
+                  <p class="text-cp-sm font-semibold text-texto">
+                    {{ incident.user_name }}
+                    <span v-if="incident.department_name" class="font-normal text-texto-tenue">
+                      · {{ incident.department_name }}
+                    </span>
+                  </p>
+                  <p class="text-cp-xs text-texto-tenue">
+                    Semana {{ weekNumber(incident.week) }} ·
+                    {{ formatHours(incident.hours) }} de
+                    {{
+                      incident.capacity === null || incident.capacity === undefined
+                        ? 'capacidad desconocida'
+                        : formatHours(incident.capacity)
+                    }}
+                    · abierto {{ fechaCortada(incident.created_at) }}
+                  </p>
+                </div>
+                <span
+                  class="rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold tabular-nums"
+                  :class="
+                    incident.hours !== null &&
+                    incident.capacity !== null &&
+                    incident.hours > incident.capacity
+                      ? 'bg-peligro-fondo text-peligro-texto'
+                      : 'bg-aviso-fondo text-aviso-texto'
+                  "
+                >
+                  umbral de aprobación {{ incident.requires_approval_percent }} %
+                </span>
+                <template v-if="puedeResolver(incident)">
+                  <button
+                    type="button"
+                    class="rounded-control border border-ok-borde bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-ok-texto transition-colors hover:bg-ok-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                    :data-testid="`panel-incident-approve-${incident.id}`"
+                    @click="abrirResolucion(incident)"
+                  >
+                    Aprobar
+                  </button>
+                  <button
+                    type="button"
+                    class="rounded-control border border-peligro-borde bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                    :data-testid="`panel-incident-reject-${incident.id}`"
+                    @click="abrirResolucion(incident)"
+                  >
+                    Rechazar
+                  </button>
+                </template>
+              </div>
+            </div>
+          </BaseCard>
+        </div>
+
+        <!-- Fila 3: el grafico de semanas y quien se pasa de capacidad. -->
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <BaseCard
+            aria-label="Uso del equipo por semana"
+            title="Uso del equipo por semana"
+            nota="La línea discontinua marca el 100 % de la capacidad del equipo"
+            class="lg:col-span-2"
+          >
+            <LoadBars
+              :weeks="weeks"
+              title="Uso del equipo por semana"
+              test-id="panel-bars"
+              :total-personas="panel.total_people"
+            />
+          </BaseCard>
+
+          <BaseCard
+            aria-label="Personas con sobrecarga"
+            title="Personas con sobrecarga"
+            data-testid="panel-overloaded"
+          >
+            <template #header-extra>
+              <span
+                class="rounded-pastilla bg-neutro-fondo px-2 py-0.5 font-mono text-cp-xs font-bold tabular-nums text-neutro-texto"
+              >
+                {{ overloadedPeople.length }}
+              </span>
+            </template>
+            <div role="list" class="flex flex-col">
+              <div
+                v-for="persona in overloadedPeople"
+                :key="persona.user_id"
+                role="listitem"
+                class="flex items-center gap-3 border-t border-borde-suave py-2 first:border-t-0"
+                data-testid="panel-overloaded-row"
+              >
+                <div class="min-w-0 flex-1">
+                  <p class="text-cp-sm font-semibold text-texto">{{ persona.name }}</p>
+                  <p class="text-cp-xs text-texto-tenue">{{ semanasTexto(persona.weeks) }}</p>
+                </div>
+                <span
+                  class="rounded-pastilla bg-peligro-fondo px-2 py-0.5 text-cp-xs font-semibold tabular-nums text-peligro-texto"
+                >
+                  hasta {{ persona.max }} %
+                </span>
+              </div>
+              <div
+                v-if="!overloadedPeople.length"
+                class="rounded-control border border-borde bg-tarjeta-suave px-4 py-4 text-center"
+                data-testid="panel-overloaded-empty"
+              >
+                <span
+                  class="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-ok-fondo text-ok-texto"
+                >
+                  <span class="inline-flex h-4 w-4">
+                    <AppIcon name="check" />
+                  </span>
+                </span>
+                <p class="mt-2 text-cp-sm font-semibold text-texto">Equipo equilibrado</p>
+                <p class="mt-0.5 text-cp-xs text-texto-tenue">
+                  Nadie supera su capacidad semanal en el periodo.
+                </p>
+              </div>
+            </div>
+            <RouterLink
+              to="/capacity"
+              class="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              data-testid="panel-go-capacity"
+            >
+              Ver en Capacidad
+            </RouterLink>
+          </BaseCard>
+        </div>
+
+        <!-- Fila 4: los proyectos que mas cargan y la planificacion que falta. -->
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <BaseCard aria-label="Carga por proyecto" title="Proyectos con más carga">
+            <div class="flex flex-col gap-3">
+              <div v-for="project in projects" :key="project.id" data-testid="panel-project-row">
+                <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex min-w-0 items-center gap-2">
+                    <span class="truncate text-cp-sm font-semibold text-texto">
+                      {{ project.name }}
+                    </span>
+                    <span
+                      class="rounded-pastilla px-2 py-0.5 text-cp-micro font-semibold"
+                      :class="estadoProyecto(project.status)"
+                    >
+                      {{ projectStatus(project.status).label }}
+                    </span>
+                  </div>
+                  <span class="shrink-0 font-mono text-cp-xs tabular-nums text-texto-suave">
+                    {{ formatHours(project.estimated_hours) }} ·
+                    {{ plural(project.people_count, 'persona', 'personas') }}
                   </span>
                 </div>
-                <span class="shrink-0 font-mono text-cp-xs tabular-nums text-texto-suave">
-                  {{ formatHours(project.estimated_hours) }} ·
-                  {{ plural(project.people_count, 'persona', 'personas') }}
+                <span class="block h-2 w-full overflow-hidden rounded-pastilla bg-tarjeta-suave">
+                  <span
+                    class="block h-2 rounded-pastilla bg-primario-medio"
+                    :style="{ width: `${projectBarWidth(project)}%` }"
+                  ></span>
                 </span>
               </div>
-              <span class="block h-2 w-full overflow-hidden rounded-pastilla bg-tarjeta-suave">
+              <p v-if="!projects.length" class="text-cp-sm text-texto-tenue">
+                No hay proyectos visibles.
+              </p>
+            </div>
+          </BaseCard>
+
+          <BaseCard
+            aria-label="Planificación incompleta"
+            title="Planificación incompleta"
+            nota="Estas tareas no cuentan en la matriz hasta que tengan persona y fechas."
+          >
+            <div role="list" class="flex flex-col">
+              <div
+                v-for="task in pending"
+                :key="task.id"
+                role="listitem"
+                class="flex flex-wrap items-center gap-2 border-t border-borde-suave py-2 first:border-t-0"
+                data-testid="panel-pending-row"
+              >
+                <span class="min-w-0 flex-1 basis-48 text-cp-sm font-medium text-texto">
+                  {{ task.title }}
+                </span>
                 <span
-                  class="block h-2 rounded-pastilla bg-primario-medio"
-                  :style="{ width: `${projectBarWidth(project)}%` }"
-                ></span>
-              </span>
+                  class="rounded-control bg-neutro-fondo px-1.5 py-0.5 text-cp-xs font-semibold text-neutro-texto"
+                >
+                  {{ task.project_name }}
+                </span>
+                <span
+                  class="rounded-pastilla bg-aviso-fondo px-2 py-0.5 text-cp-xs font-semibold text-aviso-texto"
+                >
+                  {{ task.problem }}
+                </span>
+                <RouterLink
+                  :to="`/projects/${task.project_id}/kanban`"
+                  class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  data-testid="panel-pending-resolve"
+                >
+                  Resolver
+                </RouterLink>
+              </div>
+              <p
+                v-if="!pending.length"
+                class="py-2 text-cp-sm text-texto-tenue"
+                data-testid="panel-pending-empty"
+              >
+                Toda la planificación tiene persona y fechas.
+              </p>
             </div>
-            <p v-if="!projects.length" class="text-cp-sm text-texto-tenue">
-              No hay proyectos visibles.
-            </p>
-          </div>
-        </BaseCard>
+          </BaseCard>
+        </div>
 
+        <!--
+          Fila 5: el reparto por estado, en una sola tarjeta con dos columnas.
+          Los dos encabezados ("Proyectos" y "Tareas") dicen cual es cual.
+        -->
         <BaseCard
-          aria-label="Planificación incompleta"
-          title="Planificación incompleta"
-          nota="Estas tareas no cuentan en la matriz hasta que tengan persona y fechas."
+          aria-label="Reparto por estado"
+          title="Reparto por estado"
+          data-testid="panel-status"
         >
-          <div role="list" class="flex flex-col">
-            <div
-              v-for="task in pending"
-              :key="task.id"
-              role="listitem"
-              class="flex flex-wrap items-center gap-2 border-t border-borde-suave py-2 first:border-t-0"
-              data-testid="panel-pending-row"
-            >
-              <span class="min-w-0 flex-1 basis-48 text-cp-sm font-medium text-texto">
-                {{ task.title }}
-              </span>
-              <span
-                class="rounded-control bg-neutro-fondo px-1.5 py-0.5 text-cp-xs font-semibold text-neutro-texto"
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div data-testid="panel-projects-status">
+              <h3 class="mb-2 font-titulo text-cp-base font-semibold text-texto">Proyectos</h3>
+              <div
+                v-for="[status, count] in projectStatuses"
+                :key="status"
+                class="flex items-center justify-between py-1.5 text-cp-sm"
               >
-                {{ task.project_name }}
-              </span>
-              <span
-                class="rounded-pastilla bg-aviso-fondo px-2 py-0.5 text-cp-xs font-semibold text-aviso-texto"
-              >
-                {{ task.problem }}
-              </span>
-              <RouterLink
-                :to="`/projects/${task.project_id}/kanban`"
-                class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-                data-testid="panel-pending-resolve"
-              >
-                Resolver
-              </RouterLink>
+                <span class="flex items-center gap-2 font-medium text-texto">
+                  <span class="h-2 w-2 rounded-full" :class="puntoProyecto(status)" aria-hidden="true"></span>
+                  {{ projectStatus(status).label }}
+                </span>
+                <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
+                  {{ count }}
+                </span>
+              </div>
+              <p v-if="!projectStatuses.length" class="py-1.5 text-cp-sm text-texto-tenue">
+                No hay proyectos visibles.
+              </p>
             </div>
-            <p
-              v-if="!pending.length"
-              class="py-2 text-cp-sm text-texto-tenue"
-              data-testid="panel-pending-empty"
-            >
-              Toda la planificación tiene persona y fechas.
-            </p>
+
+            <div data-testid="panel-tasks-status">
+              <h3 class="mb-2 font-titulo text-cp-base font-semibold text-texto">Tareas</h3>
+              <div
+                v-for="[status, count] in taskStatuses"
+                :key="status"
+                class="flex items-center justify-between py-1.5 text-cp-sm"
+              >
+                <span class="flex items-center gap-2 font-medium text-texto">
+                  <span class="h-2 w-2 rounded-full bg-neutro-punto" aria-hidden="true"></span>
+                  {{ etiquetaDe(status) }}
+                </span>
+                <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
+                  {{ count }}
+                </span>
+              </div>
+              <p v-if="!taskStatuses.length" class="py-1.5 text-cp-sm text-texto-tenue">
+                No hay tareas en el período.
+              </p>
+            </div>
           </div>
         </BaseCard>
-      </div>
-
-      <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section
-          class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta"
-          data-testid="panel-projects-status"
-        >
-          <h2 class="mb-3 text-cp-xs font-bold text-texto-tenue">
-            Proyectos por estado
-          </h2>
-          <div
-            v-for="[status, count] in projectStatuses"
-            :key="status"
-            class="flex items-center justify-between py-1.5 text-cp-sm"
-          >
-            <span class="flex items-center gap-2 font-medium text-texto">
-              <span class="h-2 w-2 rounded-full" :class="puntoProyecto(status)" aria-hidden="true"></span>
-              {{ projectStatus(status).label }}
-            </span>
-            <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
-              {{ count }}
-            </span>
-          </div>
-          <div v-if="!projectStatuses.length" class="py-1.5 text-cp-sm text-texto-tenue">
-            No hay proyectos visibles.
-          </div>
-        </section>
-
-        <section
-          class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta"
-          data-testid="panel-tasks-status"
-        >
-          <h2 class="mb-3 text-cp-xs font-bold text-texto-tenue">
-            Tareas por estado
-          </h2>
-          <div
-            v-for="[status, count] in taskStatuses"
-            :key="status"
-            class="flex items-center justify-between py-1.5 text-cp-sm"
-          >
-            <span class="flex items-center gap-2 font-medium text-texto">
-              <span class="h-2 w-2 rounded-full bg-neutro-punto" aria-hidden="true"></span>
-              {{ etiquetaDe(status) }}
-            </span>
-            <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
-              {{ count }}
-            </span>
-          </div>
-          <div v-if="!taskStatuses.length" class="py-1.5 text-cp-sm text-texto-tenue">
-            No hay tareas en el período.
-          </div>
-        </section>
       </div>
     </AsyncState>
 

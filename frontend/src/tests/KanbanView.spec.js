@@ -560,8 +560,15 @@ describe('KanbanView', () => {
     setupFetch()
     const wrapper = await mountKanban()
 
-    expect(wrapper.text()).toContain('Arrastra una tarjeta a otra columna')
-    expect(wrapper.text()).not.toContain('Solo lectura')
+    // El texto de ayuda vive en un tooltip, en un portal: se abre al recibir
+    // el foco el boton de ayuda.
+    await wrapper.get('button[aria-label="Ayuda"]').trigger('focus')
+    await flushPromises()
+
+    const ayuda = document.body.querySelector('[role="tooltip"]')
+    expect(ayuda).not.toBeNull()
+    expect(ayuda.textContent).toContain('Arrastra una tarjeta a otra columna')
+    expect(ayuda.textContent).not.toContain('Solo lectura')
   })
 
   it('sin permiso de escritura la tarjeta no se puede arrastrar', async () => {

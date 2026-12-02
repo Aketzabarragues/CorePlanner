@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import GanttView from '../views/GanttView.vue'
+import { abrirOpciones, elegirOpcion } from './helpers/select.js'
 import { useToastStore } from '../stores/toast'
 import { addDays, diffDays, parseIsoDate, toIsoDate } from '../utils/ganttScale'
 import { localDateKey, monthKey } from '../utils/month'
@@ -285,6 +286,7 @@ describe('GanttView', () => {
 
   afterEach(() => {
     vi.restoreAllMocks()
+    document.body.innerHTML = ''
   })
 
   it('pide el diagrama de toda la organizacion', async () => {
@@ -365,7 +367,7 @@ describe('GanttView', () => {
     const calls = setupFetch()
     const { wrapper, router } = await mountGantt()
 
-    await wrapper.get('[data-testid="gantt-filter-department"]').setValue('2')
+    await elegirOpcion(wrapper, { testid: 'gantt-filter-department', valor: 'Energia' })
     await flushPromises()
     await flushPromises()
 
@@ -397,11 +399,22 @@ describe('GanttView', () => {
 
     const { wrapper } = await mountGantt()
 
-    const departamentos = wrapper.get('[data-testid="gantt-filter-department"]')
-    expect(departamentos.text()).toContain('Alimentacion')
-    expect(departamentos.text()).toContain('Energia')
-    const proyectos = wrapper.get('[data-testid="gantt-filter-project"]')
-    expect(proyectos.text()).toContain('Red de tuberias')
+    // Las opciones viven en un portal de document.body mientras la lista esta
+    // abierta; se abre cada disparador, se leen las opciones y se vuelve a
+    // cerrar.
+    const opcionesDe = async (testid) => {
+      const textos = await abrirOpciones(wrapper, testid)
+      // Se cierra la lista para no dejar el portal abierto.
+      await wrapper.get(`[data-testid="${testid}"]`).trigger('pointerdown')
+      await flushPromises()
+      return textos.map((opcion) => opcion.textContent.trim())
+    }
+
+    const departamentos = await opcionesDe('gantt-filter-department')
+    expect(departamentos).toContain('Alimentacion')
+    expect(departamentos).toContain('Energia')
+    const proyectos = await opcionesDe('gantt-filter-project')
+    expect(proyectos).toContain('Red de tuberias')
   })
 
   it('los filtros usan el formato cuadrado del resto de la app', async () => {
@@ -432,11 +445,16 @@ describe('GanttView', () => {
     }
 
     // En "Agrupar" el prefijo va en el texto de las opciones, como el boceto,
-    // y el select se nombra solo por la opcion elegida.
+    // y el select se nombra solo por la opcion elegida. La lista viaja a un
+    // portal de document.body: se abre el disparador, se leen y se cierra.
     const agrupa = wrapper.get('[data-testid="gantt-group-by"]')
-    const opciones = Array.from(agrupa.element.querySelectorAll('option')).map((opcion) =>
-      opcion.textContent.trim(),
+    await agrupa.trigger('pointerdown')
+    await flushPromises()
+    const opciones = [...document.body.querySelectorAll('[role="option"]')].map(
+      (opcion) => opcion.textContent.trim(),
     )
+    await agrupa.trigger('pointerdown')
+    await flushPromises()
     expect(opciones).toEqual([
       'Agrupar: Proyecto',
       'Agrupar: Departamento',

@@ -7,6 +7,7 @@ import DayDetail from '../components/DayDetail.vue'
 import ModalDialog from '../components/ModalDialog.vue'
 import TaskDetailDialog from '../components/TaskDetailDialog.vue'
 import TaskForm from '../components/TaskForm.vue'
+import { abrirOpciones, elegirOpcion } from './helpers/select.js'
 import CalendarGrid from '../components/calendar/CalendarGrid.vue'
 import CalendarWeek from '../components/calendar/CalendarWeek.vue'
 import CalendarView from '../views/CalendarView.vue'
@@ -1176,15 +1177,22 @@ describe('CalendarView con filtros', () => {
     })
     const { wrapper } = await mountView()
 
-    const opciones = (testid) =>
-      wrapper.find(`[data-testid="${testid}"]`).findAll('option').map((option) => option.text())
+    // Las opciones viven en un portal de document.body mientras la lista esta
+    // abierta; se abre el disparador, se leen y se vuelve a cerrar.
+    const opciones = async (testid) => {
+      const textos = await abrirOpciones(wrapper, testid)
+      // Se cierra la lista para no dejar el portal abierto.
+      await wrapper.find(`[data-testid="${testid}"]`).trigger('pointerdown')
+      await flushPromises()
+      return textos.map((opcion) => opcion.textContent.trim())
+    }
 
-    expect(opciones('filter-department')).toEqual([
+    expect(await opciones('filter-department')).toEqual([
       'Todos los departamentos',
       'Automatizacion & SCADA',
       'Oficina Tecnica / EPLAN',
     ])
-    expect(opciones('filter-project')).toEqual([
+    expect(await opciones('filter-project')).toEqual([
       'Todos los proyectos',
       'Linea Pasteurizadora SIVE',
       'Red de tuberias linea 2',
@@ -1204,11 +1212,11 @@ describe('CalendarView con filtros', () => {
     // el lunes 9.
     expect(wrapper.findAll('[data-testid="week-task"]')).toHaveLength(2)
 
-    await wrapper.find('[data-testid="filter-department"]').setValue('2')
+    await elegirOpcion(wrapper, { testid: 'filter-department', valor: 'Oficina Tecnica / EPLAN' })
     await settle()
     expect(wrapper.findAll('[data-testid="week-task"]')).toHaveLength(1)
 
-    await wrapper.find('[data-testid="filter-department"]').setValue('')
+    await elegirOpcion(wrapper, { testid: 'filter-department', valor: 'Todos los departamentos' })
     await settle()
     expect(wrapper.findAll('[data-testid="week-task"]')).toHaveLength(2)
   })
@@ -1222,11 +1230,11 @@ describe('CalendarView con filtros', () => {
     })
     const { wrapper } = await mountView()
 
-    await wrapper.find('[data-testid="filter-project"]').setValue('2')
+    await elegirOpcion(wrapper, { testid: 'filter-project', valor: 'Red de tuberias linea 2' })
     await settle()
     expect(wrapper.findAll('[data-testid="week-task"]')).toHaveLength(1)
 
-    await wrapper.find('[data-testid="filter-project"]').setValue('')
+    await elegirOpcion(wrapper, { testid: 'filter-project', valor: 'Todos los proyectos' })
     await settle()
     expect(wrapper.findAll('[data-testid="week-task"]')).toHaveLength(2)
   })
@@ -1284,7 +1292,7 @@ describe('CalendarView con filtros', () => {
     })
     const { wrapper, router } = await mountView()
 
-    await wrapper.find('[data-testid="filter-project"]').setValue('2')
+    await elegirOpcion(wrapper, { testid: 'filter-project', valor: 'Red de tuberias linea 2' })
     await settle()
 
     // El proyecto es un filtro: la ruta sigue siendo la global, no la del

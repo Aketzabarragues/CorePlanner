@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import ActivityView from '../views/ActivityView.vue'
+import { abrirOpciones, elegirOpcion } from './helpers/select.js'
 
 const AHORA = new Date(2026, 10, 8, 19, 30)
 
@@ -111,6 +112,8 @@ describe('ActivityView', () => {
 
   afterEach(() => {
     vi.useRealTimers()
+    // Los desplegables montan su lista en un portal de document.body.
+    document.body.innerHTML = ''
   })
 
   it('lista las entradas de la bitacora', async () => {
@@ -309,8 +312,9 @@ describe('ActivityView', () => {
     expect(proyecto.exists()).toBe(true)
     expect(tipo.exists()).toBe(true)
 
-    const opcionesTipo = tipo.findAll('option')
-    expect(opcionesTipo.map((option) => option.text())).toEqual([
+    // Las opciones viven en el portal de document.body, solo con la lista abierta.
+    const opcionesTipo = await abrirOpciones(wrapper, 'filter-type')
+    expect(opcionesTipo.map((option) => option.textContent.trim())).toEqual([
       'Todos los tipos',
       'Alta',
       'Edición',
@@ -324,7 +328,7 @@ describe('ActivityView', () => {
     const calls = setupFetch()
 
     const { wrapper } = await mountView()
-    await wrapper.find('[data-testid="filter-type"]').setValue('task.checklist_item')
+    await elegirOpcion(wrapper, { testid: 'filter-type', valor: 'Checklist' })
     await flushPromises()
 
     const llamadas = calls.filter((call) => call.url.includes('/activity'))
@@ -340,7 +344,7 @@ describe('ActivityView', () => {
     })
 
     const { wrapper } = await mountView()
-    await wrapper.find('[data-testid="filter-person"]').setValue('3')
+    await elegirOpcion(wrapper, { testid: 'filter-person', valor: 'Ana Ruiz' })
     await flushPromises()
 
     const llamadas = calls.filter((call) => call.url.includes('/activity'))
@@ -356,9 +360,9 @@ describe('ActivityView', () => {
 
     const { wrapper, router } = await mountView()
 
-    await wrapper.find('[data-testid="filter-person"]').setValue('3')
+    await elegirOpcion(wrapper, { testid: 'filter-person', valor: 'Ana Ruiz' })
     await flushPromises()
-    await wrapper.find('[data-testid="filter-type"]').setValue('task.moved')
+    await elegirOpcion(wrapper, { testid: 'filter-type', valor: 'Cambio de estado' })
     await flushPromises()
 
     expect(router.currentRoute.value.query.persona).toBe('3')
@@ -369,7 +373,7 @@ describe('ActivityView', () => {
     const { wrapper } = await mountView({ persona: '3' })
     const router = wrapper.vm.$router
 
-    await wrapper.find('[data-testid="filter-person"]').setValue('')
+    await elegirOpcion(wrapper, { testid: 'filter-person', valor: 'Todas las personas' })
     await flushPromises()
 
     expect(router.currentRoute.value.query.persona).toBeUndefined()

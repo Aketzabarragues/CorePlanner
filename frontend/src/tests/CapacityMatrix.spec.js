@@ -1,10 +1,11 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import CapacityMatrix from '../components/CapacityMatrix.vue'
 import CellBreakdown from '../components/CellBreakdown.vue'
+import { elegirOpcion } from './helpers/select.js'
 import { useToastStore } from '../stores/toast'
 import { weeksBetween } from '../utils/weeks'
 import { pildora } from '../utils/statusColor'
@@ -152,8 +153,29 @@ let router
  *
  * El proyecto es un filtro que vive en la URL, de modo que la vista se monta
  * siempre en la misma ruta y lo que cambia es la consulta.
+ *
+ * Se monta pegado al `document.body`: el panel de detalle (Sheet) y los
+ * desplegables de filtro (Select) viajan a un portal de `document.body`, y el
+ * dialogo de reka necesita el contexto del documento para abrirlos. Se
+ * desmonta la instancia anterior para que siempre haya una sola matriz.
  */
+let ultimaMontura = null
+
+function cerrarMontura() {
+  if (ultimaMontura) {
+    const wrapper = ultimaMontura
+    ultimaMontura = null
+    try {
+      wrapper.unmount()
+    } catch {
+      // La prueba la desmonto ella misma: no hay nada que hacer.
+    }
+  }
+  document.body.innerHTML = ''
+}
+
 async function mountMatrix(query = {}) {
+  cerrarMontura()
   router = createRouter({
     history: createMemoryHistory(),
     routes: [
@@ -169,11 +191,72 @@ async function mountMatrix(query = {}) {
   setActivePinia(pinia)
   const wrapper = mount(CapacityMatrix, {
     global: { plugins: [pinia, router] },
+    attachTo: document.body,
   })
+  ultimaMontura = wrapper
   await flushPromises()
   await flushPromises()
   return wrapper
 }
+
+/**
+ * El panel de detalle viaja a un portal de `document.body`. Se ancla al
+ * boton de cierre para no confundirlo con el dialogo modal de editar/crear,
+ * que tambien lleva `role="dialog"`.
+ */
+function panel() {
+  return document.body.querySelector('[data-testid="side-panel-close"]')?.closest('[role="dialog"]')
+}
+
+/** Botones del desglose, dentro del portal del panel. */
+function botonesPanel() {
+  return [...panel().querySelectorAll('button')].map((boton) => ({
+    boton,
+    texto: boton.textContent.trim(),
+  }))
+}
+
+/**
+ * El formulario de alta/edicion vive en el ModalDialog del desglose, que viaja
+ * con el panel al portal: solo existe un formulario y un campo en el cuerpo.
+ */
+function formularioTarea() {
+  return document.body.querySelector('form')
+}
+
+/** Escribe en un input del portal como hace el usuario: valor y evento. */
+function escribir(input, valor) {
+  input.value = valor
+  input.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+/** Lanza un evento nativo en un elemento del portal. */
+function evento(elemento, tipo, opciones = {}) {
+  elemento.dispatchEvent(new Event(tipo, { bubbles: true, cancelable: true, ...opciones }))
+}
+
+/** Arrastra la tarea del desglose: dragstart nativo sobre el portal. */
+function arrastrarTarea() {
+  const tarea = panel().querySelector('[data-testid="breakdown-task"]')
+  const arrastre = new Event('dragstart', { bubbles: true, cancelable: true })
+  arrastre.dataTransfer = { setData: vi.fn() }
+  tarea.dispatchEvent(arrastre)
+}
+
+/** Mayus y flecha sobre la tarea del desglose, en el portal. */
+function moverTarea(tecla) {
+  const tarea = panel().querySelector('[data-testid="breakdown-task"]')
+  const keydown = new Event('keydown', { bubbles: true, cancelable: true })
+  keydown.key = tecla
+  keydown.shiftKey = true
+  tarea.dispatchEvent(keydown)
+}
+
+// Los portales de reka montan el contenido en document.body; se desmonta la
+// matriz y se limpia el cuerpo entre tests para que no se acumulen.
+afterEach(() => {
+  cerrarMontura()
+})
 
 /** Peticiones que bajaron al informe de capacidad. */
 function capacityCalls(calls) {
@@ -517,8 +600,8 @@ describe('CapacityMatrix', () => {
     await celda.trigger('click')
     await flushPromises()
 
-    expect(wrapper.text()).toContain('Sebastian en 2026-W46')
-    expect(wrapper.text()).toContain('Puesta en marcha')
+    expect(panel().textContent).toContain('Sebastian en 2026-W46')
+    expect(panel().textContent).toContain('Puesta en marcha')
   })
 
   it('el desglose permite editar una tarea', async () => {
@@ -529,14 +612,15 @@ describe('CapacityMatrix', () => {
     await celda.trigger('click')
     await flushPromises()
 
-    const editar = wrapper.findAll('button').find((b) => b.text() === 'Editar')
-    await editar.trigger('click')
+    const editar = botonesPanel().find((b) => b.texto === 'Editar').boton
+    editar.dispatchEvent(new Event('click', { bubbles: true }))
     await flushPromises()
 
-    expect(wrapper.text()).toContain('Editar tarea')
+    expect(panel().textContent).toContain('Editar tarea')
 
-    await wrapper.find('input[type="number"]').setValue('6')
-    await wrapper.find('form').trigger('submit')
+    escribir(formularioTarea().querySelector('input[type="number"]'), '6')
+    await flushPromises()
+    evento(formularioTarea(), 'submit')
     await flushPromises()
 
     const patch = calls.find((c) => c.method === 'PATCH')
@@ -552,14 +636,14 @@ describe('CapacityMatrix', () => {
     await celda.trigger('click')
     await flushPromises()
 
-    const reasignar = wrapper.findAll('button').find((b) => b.text() === 'Reasignar')
-    await reasignar.trigger('click')
+    const reasignar = botonesPanel().find((b) => b.texto === 'Reasignar').boton
+    reasignar.dispatchEvent(new Event('click', { bubbles: true }))
     await flushPromises()
 
     // Un solo selector abierto, no uno por tarea.
-    const selects = wrapper.findAll('[role="dialog"] select')
+    const selects = panel().querySelectorAll('select')
     expect(selects).toHaveLength(1)
-    expect(wrapper.findAll('button').filter((b) => b.text() === 'Mover')).toHaveLength(1)
+    expect(botonesPanel().filter((b) => b.texto === 'Mover')).toHaveLength(1)
   })
 
   it('el desglose permite reasignar una tarea a otra persona', async () => {
@@ -570,17 +654,17 @@ describe('CapacityMatrix', () => {
     await celda.trigger('click')
     await flushPromises()
 
-    const reasignar = wrapper.findAll('button').find((b) => b.text() === 'Reasignar')
-    await reasignar.trigger('click')
+    const reasignar = botonesPanel().find((b) => b.texto === 'Reasignar').boton
+    reasignar.dispatchEvent(new Event('click', { bubbles: true }))
     await flushPromises()
 
     // Se abre un selector con el resto de miembros del proyecto.
-    const select = wrapper.findAll('[role="dialog"] select').at(-1)
-    expect(select.exists()).toBe(true)
-    expect(select.findAll('option').map((o) => o.text())).toContain('Ana')
+    const select = panel().querySelectorAll('select').item(0)
+    expect(select).toBeTruthy()
+    expect([...select.querySelectorAll('option')].map((o) => o.textContent.trim())).toContain('Ana')
 
-    const mover = wrapper.findAll('button').find((b) => b.text() === 'Mover')
-    await mover.trigger('click')
+    const mover = botonesPanel().find((b) => b.texto === 'Mover').boton
+    mover.dispatchEvent(new Event('click', { bubbles: true }))
     await flushPromises()
 
     const patch = calls.find((c) => c.method === 'PATCH')
@@ -600,8 +684,8 @@ describe('CapacityMatrix', () => {
     await celda.trigger('click')
     await flushPromises()
 
-    const eliminar = wrapper.findAll('button').find((b) => b.text() === 'Eliminar')
-    await eliminar.trigger('click')
+    const eliminar = botonesPanel().find((b) => b.texto === 'Eliminar').boton
+    eliminar.dispatchEvent(new Event('click', { bubbles: true }))
     await flushPromises()
 
     const del = calls.find((c) => c.method === 'DELETE')
@@ -631,7 +715,15 @@ describe('CapacityMatrix', () => {
     const urls = capacityCalls(calls)
     expect(urls.some((url) => url.includes('/api/capacity?'))).toBe(true)
     expect(urls.some((url) => url.includes('project_id='))).toBe(false)
-    expect(wrapper.text()).toContain('Reparto semanal de horas de todos los proyectos visibles')
+
+    // El texto de ayuda vive en un tooltip, en un portal: se abre al recibir
+    // el foco el boton de ayuda.
+    await wrapper.get('button[aria-label="Ayuda"]').trigger('focus')
+    await flushPromises()
+
+    const ayuda = document.body.querySelector('[role="tooltip"]')
+    expect(ayuda).not.toBeNull()
+    expect(ayuda.textContent).toContain('Reparto semanal de horas de todos los proyectos visibles')
   })
 
   it('el filtro de proyecto de la URL limita la capacidad', async () => {
@@ -660,8 +752,10 @@ describe('CapacityMatrix', () => {
     const calls = setupFetch()
     const wrapper = await mountMatrix()
 
-    const filtro = wrapper.find('[data-testid="capacity-filter-department"]')
-    await filtro.setValue('2')
+    await elegirOpcion(wrapper, {
+      testid: 'capacity-filter-department',
+      valor: 'Oficina Técnica / EPLAN',
+    })
     await flushPromises()
 
     const urls = capacityCalls(calls)
@@ -672,10 +766,16 @@ describe('CapacityMatrix', () => {
     setupFetch()
     const wrapper = await mountMatrix()
 
-    const opciones = wrapper
-      .get('[data-testid="capacity-filter-project"]')
-      .findAll('option')
-      .map((option) => option.text())
+    // Las opciones viven en un portal de document.body mientras la lista esta
+    // abierta; se abre el disparador, se leen y se vuelve a cerrar.
+    const disparador = wrapper.get('[data-testid="capacity-filter-project"]')
+    await disparador.trigger('pointerdown')
+    await flushPromises()
+    const opciones = [...document.body.querySelectorAll('[role="option"]')].map(
+      (option) => option.textContent.trim(),
+    )
+    await disparador.trigger('pointerdown')
+    await flushPromises()
     expect(opciones).toEqual([
       'Todos los proyectos',
       'Linea Pasteurizadora SIVE',
@@ -728,8 +828,7 @@ describe('CapacityMatrix', () => {
     const calls = setupFetch()
     const wrapper = await mountMatrix()
 
-    const filtro = wrapper.get('[data-testid="capacity-filter-project"]')
-    await filtro.setValue('2')
+    await elegirOpcion(wrapper, { testid: 'capacity-filter-project', valor: 'Ampliacion linea 2' })
     await flushPromises()
 
     const urls = capacityCalls(calls)
@@ -858,8 +957,17 @@ describe('CapacityMatrix', () => {
 
     const wrapper = await mountMatrix()
 
-    const filtro = wrapper.get('[data-testid="capacity-filter-department"]')
-    expect(filtro.findAll('option').map((option) => option.text())).toEqual([
+    // Las opciones viven en un portal de document.body mientras la lista esta
+    // abierta; se abre el disparador, se leen y se vuelve a cerrar.
+    const disparador = wrapper.get('[data-testid="capacity-filter-department"]')
+    await disparador.trigger('pointerdown')
+    await flushPromises()
+    const opciones = [...document.body.querySelectorAll('[role="option"]')].map(
+      (option) => option.textContent.trim(),
+    )
+    await disparador.trigger('pointerdown')
+    await flushPromises()
+    expect(opciones).toEqual([
       'Todos los departamentos',
       'Automatización & SCADA',
       'Oficina Técnica / EPLAN',
@@ -985,7 +1093,7 @@ describe('CapacityMatrix', () => {
     await flushPromises()
 
     expect(calls.some((call) => call.url.includes('/api/tasks?week='))).toBe(true)
-    expect(wrapper.text()).toContain('Puesta en marcha')
+    expect(panel().textContent).toContain('Puesta en marcha')
   })
 
   it('la matriz no pide los miembros de cada proyecto', async () => {
@@ -1141,7 +1249,7 @@ describe('CapacityMatrix', () => {
     setupFetch()
     const wrapper = await mountMatrix({ cell: '2-2026-W46' })
 
-    expect(wrapper.text()).toContain('Sebastian en 2026-W46')
+    expect(panel().textContent).toContain('Sebastian en 2026-W46')
   })
 
   it('cerrar el detalle quita la celda de la URL', async () => {
@@ -1151,7 +1259,8 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper.get('[data-testid="side-panel-close"]').trigger('click')
+    const cerrar = document.body.querySelector('[data-testid="side-panel-close"]')
+    cerrar.dispatchEvent(new Event('click', { bubbles: true }))
     await flushPromises()
 
     expect(router.currentRoute.value.query.cell).toBeUndefined()
@@ -1165,9 +1274,10 @@ describe('CapacityMatrix', () => {
     await flushPromises()
 
     // 48 h de 40 h: sobrecarga alta al 120 %.
-    expect(wrapper.text()).toContain('48 h')
-    expect(wrapper.get('[data-testid="cell-state"]').text()).toContain('Sobrecarga alta')
-    expect(wrapper.get('[data-testid="cell-state"]').text()).toContain('120 %')
+    expect(panel().textContent).toContain('48 h')
+    const estado = panel().querySelector('[data-testid="cell-state"]')
+    expect(estado.textContent).toContain('Sobrecarga alta')
+    expect(estado.textContent).toContain('120 %')
   })
 
   it('el desglose lleva las horas registradas de la celda con su diferencia', async () => {
@@ -1178,7 +1288,7 @@ describe('CapacityMatrix', () => {
     await flushPromises()
 
     // 30 h registradas contra 48 h planificadas: -18 h.
-    const real = wrapper.get('[data-testid="cell-real"]').text()
+    const real = panel().querySelector('[data-testid="cell-real"]').textContent
     expect(real).toContain('registrado 30 h')
     expect(real).toContain('plan 48 h')
     expect(real).toContain('-18 h')
@@ -1192,8 +1302,10 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-1-2026-W45"]').trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('[data-testid="cell-real"]').text()).toBe('sin imputar')
-    expect(wrapper.text()).not.toContain('registrado 0')
+    expect(panel().querySelector('[data-testid="cell-real"]').textContent.trim()).toBe(
+      'sin imputar',
+    )
+    expect(panel().textContent).not.toContain('registrado 0')
   })
 
   it('el panel avisa de los dias no laborables de la semana', async () => {
@@ -1217,7 +1329,9 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    expect(wrapper.get('[data-testid="cell-notes"]').text()).toContain('Fiesta local')
+    expect(panel().querySelector('[data-testid="cell-notes"]').textContent).toContain(
+      'Fiesta local',
+    )
   })
 
   it('una celda sin tareas dice que la semana esta libre', async () => {
@@ -1229,7 +1343,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    expect(wrapper.text()).toContain('Semana libre')
+    expect(panel().textContent).toContain('Semana libre')
   })
 
   it('arrastrar una tarea enseña en el origen lo que quedaria sin ella', async () => {
@@ -1239,9 +1353,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('dragstart', { dataTransfer: { setData: vi.fn() } })
+    arrastrarTarea()
     await flushPromises()
 
     // La tarea aporta 12 h de las 48 de la celda: quedarian 36 h.
@@ -1258,9 +1370,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('dragstart', { dataTransfer: { setData: vi.fn() } })
+    arrastrarTarea()
     await flushPromises()
 
     // Ana tiene 0 h y 40 h de capacidad: con 12 h de la tarea pasa al 30 %.
@@ -1278,9 +1388,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('dragstart', { dataTransfer: { setData: vi.fn() } })
+    arrastrarTarea()
     await flushPromises()
 
     const ajeno = wrapper.get('[data-testid="cell-3-2026-W46"]')
@@ -1295,9 +1403,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('dragstart', { dataTransfer: { setData: vi.fn() } })
+    arrastrarTarea()
     await flushPromises()
 
     await wrapper.get('[data-testid="cell-1-2026-W46"]').trigger('drop')
@@ -1321,9 +1427,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('dragstart', { dataTransfer: { setData: vi.fn() } })
+    arrastrarTarea()
     await flushPromises()
 
     await wrapper.get('[data-testid="cell-1-2026-W46"]').trigger('drop')
@@ -1346,9 +1450,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('dragstart', { dataTransfer: { setData: vi.fn() } })
+    arrastrarTarea()
     await flushPromises()
 
     await wrapper.get('[data-testid="cell-1-2026-W46"]').trigger('drop')
@@ -1375,9 +1477,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('keydown', { key: 'ArrowUp', shiftKey: true })
+    moverTarea('ArrowUp')
     await flushPromises()
 
     const patch = calls.find((c) => c.method === 'PATCH')
@@ -1392,9 +1492,7 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper
-      .get('[data-testid="breakdown-task"]')
-      .trigger('keydown', { key: 'ArrowDown', shiftKey: true })
+    moverTarea('ArrowDown')
     await flushPromises()
 
     expect(wrapper.get('[data-testid="capacity-warning"]').text()).toContain(
@@ -1406,13 +1504,15 @@ describe('CapacityMatrix', () => {
     setupFetch()
     const global = await mountMatrix()
     expect(global.find('[data-testid="cell-new-task"]').exists()).toBe(false)
-    global.unmount()
+    cerrarMontura()
 
     const proyecto = await mountMatrix({ project: '1' })
     await proyecto.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    expect(proyecto.find('[data-testid="cell-new-task"]').exists()).toBe(true)
+    expect(
+      document.body.querySelector('[data-testid="cell-new-task"]') !== null,
+    ).toBe(true)
   })
 
   it('crea una tarea en la semana abierta', async () => {
@@ -1422,12 +1522,14 @@ describe('CapacityMatrix', () => {
     await wrapper.get('[data-testid="cell-2-2026-W46"]').trigger('click')
     await flushPromises()
 
-    await wrapper.get('[data-testid="cell-new-task"]').trigger('click')
+    const nueva = document.body.querySelector('[data-testid="cell-new-task"]')
+    nueva.dispatchEvent(new Event('click', { bubbles: true }))
     await flushPromises()
 
-    await wrapper.find('input[type="text"]').setValue('Tarea nueva')
-    await wrapper.find('input[type="number"]').setValue('8')
-    await wrapper.find('form').trigger('submit')
+    escribir(formularioTarea().querySelector('input[type="text"]'), 'Tarea nueva')
+    escribir(formularioTarea().querySelector('input[type="number"]'), '8')
+    await flushPromises()
+    evento(formularioTarea(), 'submit')
     await flushPromises()
 
     const post = calls.find((c) => c.method === 'POST' && c.url.includes('/tasks'))

@@ -1,6 +1,7 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 
+import { elegirOpcion, valorSeleccionado } from './helpers/select'
 import FilterField from '../components/common/FilterField.vue'
 
 const OPCIONES = [
@@ -10,7 +11,7 @@ const OPCIONES = [
 ]
 
 function montar(overrides = {}) {
-  return mount(FilterField, {
+  const wrapper = mount(FilterField, {
     props: {
       label: 'Departamento',
       options: OPCIONES,
@@ -19,39 +20,59 @@ function montar(overrides = {}) {
       ...overrides,
     },
   })
+  return wrapper
 }
 
+/** El disparador del desplegable. */
+function disparador(wrapper) {
+  return wrapper.get('[data-testid="capacity-filter-department"]')
+}
+
+afterEach(() => {
+  document.body.innerHTML = ''
+})
+
 describe('FilterField', () => {
-  it('el select lleva el valor del modelValue y su testid', () => {
+  it('el disparador lleva el valor del modelValue y su testid', async () => {
     const wrapper = montar()
 
-    const select = wrapper.get('select')
-    expect(select.attributes('value')).toBe('')
-    expect(select.attributes('data-testid')).toBe('capacity-filter-department')
-    expect(select.findAll('option').map((opcion) => opcion.text())).toEqual([
-      'Todos',
-      'Alimentacion',
-      'Energia',
-    ])
+    expect(disparador(wrapper).attributes('data-testid')).toBe('capacity-filter-department')
+    // Con la opcion vacia seleccionada, el disparador muestra su etiqueta.
+    expect(valorSeleccionado(wrapper, 'capacity-filter-department')).toBe('Todos')
 
     const actualizado = montar({ modelValue: '2' })
-    expect(actualizado.get('select').attributes('value')).toBe('2')
+    await flushPromises()
+    expect(valorSeleccionado(actualizado, 'capacity-filter-department')).toBe('Energia')
   })
 
-  it('el label envuelve al select y nombra el campo', () => {
+  it('la etiqueta nombra el campo y el disparador la apunta', () => {
     const wrapper = montar()
 
+    // El `label` envuelve al disparador.
     const label = wrapper.get('label')
-    expect(label.text()).toContain('Departamento')
-    expect(label.element.querySelector('select')).toBe(wrapper.get('select').element)
+    expect(label.classes()).toContain('inline-flex')
+    expect(label.element.contains(disparador(wrapper).element)).toBe(true)
+
+    // El nombre accesible del campo es el de la etiqueta.
+    const etiqueta = wrapper.get('label span')
+    expect(disparador(wrapper).attributes('aria-labelledby')).toBe(etiqueta.attributes('id'))
+    expect(etiqueta.text()).toBe('Departamento')
   })
 
-  it('al cambiar el select emite update:modelValue con el valor nuevo', async () => {
+  it('al elegir una opcion emite update:modelValue con el valor nuevo', async () => {
     const wrapper = montar()
 
-    await wrapper.get('select').setValue('2')
+    await elegirOpcion(wrapper, { testid: 'capacity-filter-department', valor: 'Energia' })
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['2']])
+  })
+
+  it('la opcion vacia vuelve a cadena vacia', async () => {
+    const wrapper = montar({ modelValue: '2' })
+
+    await elegirOpcion(wrapper, { testid: 'capacity-filter-department', valor: 'Todos' })
+
+    expect(wrapper.emitted('update:modelValue')).toEqual([['']])
   })
 
   it('sin etiquetaVisible la etiqueta es para el lector de pantalla', () => {
@@ -77,14 +98,14 @@ describe('FilterField', () => {
   it('el desplegable lleva el ancho pasado por prop y el title con el valor', () => {
     const wrapper = montar({ ancho: 'max-w-[160px]', modelValue: '2' })
 
-    const select = wrapper.get('select')
-    expect(select.classes()).toContain('max-w-[160px]')
-    expect(select.attributes('title')).toBe('Departamento: Energia')
+    const control = disparador(wrapper)
+    expect(control.classes()).toContain('max-w-[160px]')
+    expect(control.attributes('title')).toBe('Departamento: Energia')
   })
 
   it('sin prop de ancho el desplegable queda en el maximo por defecto', () => {
     const wrapper = montar()
 
-    expect(wrapper.get('select').classes()).toContain('max-w-[176px]')
+    expect(disparador(wrapper).classes()).toContain('max-w-[176px]')
   })
 })

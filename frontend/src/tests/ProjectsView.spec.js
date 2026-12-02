@@ -1,9 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import ProjectsView from '../views/ProjectsView.vue'
+import { elegirOpcion } from './helpers/select.js'
 
 const projects = [
   {
@@ -143,6 +144,11 @@ describe('ProjectsView', () => {
     setupFetch()
   })
 
+  // Los desplegables montan su lista en un portal de document.body.
+  afterEach(() => {
+    document.body.innerHTML = ''
+  })
+
   it('lista los proyectos agrupados por su departamento', async () => {
     const wrapper = await mountView()
 
@@ -258,7 +264,7 @@ describe('ProjectsView', () => {
   it('elegir un departamento deja solo esa seccion', async () => {
     const wrapper = await mountView()
 
-    await wrapper.find('[data-testid="filter-department"]').setValue('2')
+    await elegirOpcion(wrapper, { testid: 'filter-department', valor: 'Oficina Técnica / EPLAN' })
     await flushPromises()
 
     const grupos = wrapper.findAll('[data-testid="projects-group"]')
@@ -270,7 +276,7 @@ describe('ProjectsView', () => {
   it('elegir un estado deja solo los proyectos con ese estado', async () => {
     const wrapper = await mountView()
 
-    await wrapper.find('[data-testid="filter-status"]').setValue('planning')
+    await elegirOpcion(wrapper, { testid: 'filter-status', valor: 'Planificación' })
     await flushPromises()
 
     expect(nombres(wrapper)).toEqual(['Ampliación linea 2'])
@@ -280,8 +286,8 @@ describe('ProjectsView', () => {
     const wrapper = await mountView()
 
     await wrapper.find('[data-testid="filter-search"]').setValue('linea')
-    await wrapper.find('[data-testid="filter-department"]').setValue('1')
-    await wrapper.find('[data-testid="filter-status"]').setValue('active')
+    await elegirOpcion(wrapper, { testid: 'filter-department', valor: 'Automatización & SCADA' })
+    await elegirOpcion(wrapper, { testid: 'filter-status', valor: 'Activo' })
     await flushPromises()
 
     expect(nombres(wrapper)).toEqual(['Línea Pasteurizadora SIVE'])

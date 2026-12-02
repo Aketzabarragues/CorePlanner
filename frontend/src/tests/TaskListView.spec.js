@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import TaskDetailDialog from '../components/TaskDetailDialog.vue'
 import TaskListView from '../views/TaskListView.vue'
+import { elegirOpcion } from './helpers/select.js'
 
 const tareas = [
   {
@@ -201,7 +202,7 @@ describe('TaskListView', () => {
     setupFetch()
     const wrapper = await mountList()
 
-    await wrapper.find('[data-testid="filter-status"]').setValue('in_progress')
+    await elegirOpcion(wrapper, { testid: 'filter-status', valor: 'En Desarrollo' })
     await flushPromises()
 
     expect(titulos(wrapper)).toEqual(['Programación SCADA WinCC'])
@@ -212,7 +213,7 @@ describe('TaskListView', () => {
     setupFetch()
     const wrapper = await mountList()
 
-    await wrapper.find('[data-testid="filter-person"]').setValue('1')
+    await elegirOpcion(wrapper, { testid: 'filter-person', valor: 'Ana' })
     await flushPromises()
 
     expect(titulos(wrapper)).toEqual(['Esquemas EPLAN'])
@@ -222,9 +223,9 @@ describe('TaskListView', () => {
     setupFetch()
     const wrapper = await mountList()
 
-    await wrapper.find('[data-testid="filter-status"]').setValue('in_progress')
+    await elegirOpcion(wrapper, { testid: 'filter-status', valor: 'En Desarrollo' })
     await flushPromises()
-    await wrapper.find('[data-testid="filter-status"]').setValue('')
+    await elegirOpcion(wrapper, { testid: 'filter-status', valor: 'Todos los estados' })
     await flushPromises()
 
     expect(wrapper.findAll('[data-testid="task-row"]')).toHaveLength(3)

@@ -1,7 +1,12 @@
-import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { flushPromises, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
 
 import PageHeader from '../components/common/PageHeader.vue'
+
+// El panel de ayuda se monta en un portal, al final del cuerpo.
+afterEach(() => {
+  document.body.innerHTML = ''
+})
 
 function grupos(wrapper) {
   const raiz = wrapper.get('[data-testid="vista-cabecera"]')
@@ -16,15 +21,24 @@ describe('PageHeader', () => {
     expect(wrapper.find('h1').text()).toBe('Panel')
   })
 
-  it('el texto de ayuda va en el boton de ayuda', () => {
+  it('el texto de ayuda va en el boton de ayuda', async () => {
     const wrapper = mount(PageHeader, {
       props: { title: 'Panel', ayuda: 'Estado de la organización.' },
     })
 
-    expect(wrapper.find('button[aria-label="Ayuda"]').exists()).toBe(true)
-    expect(wrapper.find('[role="tooltip"]').text()).toContain(
-      'Estado de la organización.',
-    )
+    const boton = wrapper.get('button[aria-label="Ayuda"]')
+
+    // El texto de ayuda sale al recibir el foco el boton: vive en un tooltip
+    // aparte, en un portal al final del cuerpo.
+    await boton.trigger('focus')
+    await flushPromises()
+
+    const tooltip = document.body.querySelector('[role="tooltip"]')
+    expect(tooltip).not.toBeNull()
+    expect(tooltip.textContent).toContain('Estado de la organización.')
+
+    // El boton apunta al texto con aria-describedby.
+    expect(boton.attributes('aria-describedby')).toBe(tooltip.id)
   })
 
   it('el grupo izquierdo lleva el titulo, y las acciones van en su grupo derecho', () => {

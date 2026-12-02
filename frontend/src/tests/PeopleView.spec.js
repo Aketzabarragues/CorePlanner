@@ -1,9 +1,10 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useToastStore } from '../stores/toast'
 import PeopleView from '../views/PeopleView.vue'
+import { abrirOpciones, elegirOpcion } from './helpers/select.js'
 
 const people = [
   {
@@ -138,6 +139,11 @@ describe('PeopleView', () => {
   beforeEach(() => {
     localStorage.clear()
     setupFetch()
+  })
+
+  // Los desplegables montan su lista en un portal de document.body.
+  afterEach(() => {
+    document.body.innerHTML = ''
   })
 
   it('muestra el titulo y las dos pestanas', async () => {
@@ -306,10 +312,15 @@ describe('PeopleView', () => {
 
     const filtro = wrapper.find('[data-testid="filter-department"]')
     expect(filtro.exists()).toBe(true)
-    expect(filtro.findAll('option')).toHaveLength(3)
+    // Las opciones viven en el portal de document.body, solo con la lista abierta.
+    const opciones = await abrirOpciones(wrapper, 'filter-department')
+    expect(opciones).toHaveLength(3)
     expect(wrapper.findAll('[data-testid="person-row"]')).toHaveLength(3)
 
-    await filtro.setValue('2')
+    await elegirOpcion(wrapper, {
+      testid: 'filter-department',
+      valor: 'Oficina Técnica / EPLAN',
+    })
     await flushPromises()
 
     const filas = wrapper.findAll('[data-testid="person-row"]')
@@ -357,7 +368,7 @@ describe('PeopleView', () => {
     const wrapper = await mountView()
     await wrapper.find('[data-testid="filter-search"]').setValue('ingeniero')
     await flushPromises()
-    await wrapper.find('[data-testid="filter-department"]').setValue('2')
+    await elegirOpcion(wrapper, { testid: 'filter-department', valor: 'Oficina Técnica / EPLAN' })
     await flushPromises()
 
     const filas = wrapper.findAll('[data-testid="person-row"]')

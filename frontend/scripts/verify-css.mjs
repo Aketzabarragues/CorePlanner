@@ -26,9 +26,21 @@ function collectFiles(dir, extensions) {
   return found
 }
 
-/** Escapa una clase de Tailwind como lo hace el generador de CSS. */
+/**
+ * Escapa una clase de Tailwind como lo hace el generador de CSS.
+ *
+ * Ojo con `^` y `=`: dentro de un selector de atributo (`data-[motion^=from-]`)
+ * el generador los escapa DOS veces (`\^\=`), porque van como valor del
+ * atributo. Fuera de los corchetes, una vez.
+ */
 function escapeClassName(name) {
   let escaped = name.replace(/[.,:/[\]()%&#!@'"~>+=$^|<>?*\\]/g, (char) => `\\${char}`)
+  // El valor de un selector de atributo va con los signos de comparacion
+  // escapados: `data-[motion^=from-]` -> `data-\[motion\^\=from-\]`.
+  escaped = escaped.replace(/\\\[([^\\\]]*)\\\]/g, (__, valor) => {
+    const interno = valor.replace(/\\(\^|=)/g, '\\\\$1')
+    return `\\[${interno}\\]`
+  })
   // El dígito inicial de un identificador CSS se escapa como código hex: `2xl:px-3` -> `\32xl\:px-3`.
   if (/^\d/.test(escaped)) {
     escaped = `\\${escaped[0].charCodeAt(0).toString(16).toUpperCase()}` + escaped.slice(1)

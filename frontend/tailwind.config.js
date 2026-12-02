@@ -127,6 +127,16 @@ export default {
         border: 'rgb(var(--cp-borde) / <alpha-value>)',
         input: 'rgb(var(--cp-borde) / <alpha-value>)',
         ring: 'rgb(var(--cp-foco) / <alpha-value>)',
+        sidebar: {
+          DEFAULT: 'rgb(var(--cp-lateral-fondo) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-lateral-texto) / <alpha-value>)',
+          primary: 'rgb(var(--cp-primario) / <alpha-value>)',
+          'primary-foreground': 'rgb(var(--cp-sobre-primario) / <alpha-value>)',
+          accent: 'rgb(var(--cp-lateral-activo-fondo) / <alpha-value>)',
+          'accent-foreground': 'rgb(var(--cp-lateral-activo-texto) / <alpha-value>)',
+          border: 'rgb(var(--cp-lateral-borde) / <alpha-value>)',
+          ring: 'rgb(var(--cp-foco) / <alpha-value>)',
+        },
       },
       fontFamily: {
         sans: ['var(--cp-fuente-sans)', ...defaultTheme.fontFamily.sans],

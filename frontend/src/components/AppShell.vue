@@ -13,8 +13,23 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { meApi, tasksApi } from '../api/client'
 import AppIcon from './AppIcon.vue'
 import ModalDialog from './ModalDialog.vue'
+import SidebarMobileTrigger from './SidebarMobileTrigger.vue'
+import SidebarRouteWatcher from './SidebarRouteWatcher.vue'
 import TaskForm from './TaskForm.vue'
 import AlertBanner from './common/AlertBanner.vue'
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+} from './ui/sidebar'
 import { useAuthStore } from '../stores/auth'
 import { useProjectsStore } from '../stores/projects'
 import { useToastStore } from '../stores/toast'
@@ -37,8 +52,6 @@ const saving = ref(false)
  * La carga del contexto no avisa aqui: lo avisa la vista abierta.
  */
 const error = ref(null)
-/** Cajon del menu en movil: por debajo de 640 px el menu lateral se esconde. */
-const menuAbierto = ref(false)
 /** Ambito de la persona que entra: rol, departamento y proyectos editables. */
 const scope = ref(null)
 
@@ -136,30 +149,20 @@ const initials = computed(() => {
   return (words[0][0] + words[words.length - 1][0]).toUpperCase()
 })
 
-function toggleSidebar() {
-  collapsed.value = !collapsed.value
-  localStorage.setItem(SIDEBAR_KEY, collapsed.value ? '1' : '0')
+/**
+ * Colapsa o expande el lateral.
+ *
+ * El estado vive en `localStorage` con la misma clave y el mismo formato que
+ * antes: `1` es colapsado, `0` es expandido.
+ */
+function setCollapsed(value) {
+  collapsed.value = value
+  localStorage.setItem(SIDEBAR_KEY, value ? '1' : '0')
 }
 
-/**
- * Como se pinta el menu lateral.
- *
- * En pantallas anchas es una columna que se puede colapsar. En las estrechas
- * se esconde y, cuando el menu esta abierto, sale como un cajon encima de la
- * pagina.
- */
-const sideClasses = computed(() => {
-  if (menuAbierto.value) return 'fixed inset-y-0 left-0 z-50 w-60 shadow-xl'
-  return collapsed.value ? 'max-sm:hidden sm:w-16' : 'max-sm:hidden sm:w-60'
-})
-
-/**
- * El menu se colapsa solo en pantallas anchas.
- *
- * El cajon del movil va siempre desplegado: ocultar sus entradas dejaria el
- * menu sin contenidos.
- */
-const menuCompacto = computed(() => collapsed.value && !menuAbierto.value)
+function toggleSidebar() {
+  setCollapsed(!collapsed.value)
+}
 
 /**
  * Destino de un enlace del menu.
@@ -244,35 +247,34 @@ watch(
   },
   { immediate: true },
 )
-
-/** Al cambiar de vista, el cajon del menu se cierra. */
-watch(() => route.fullPath, () => {
-  menuAbierto.value = false
-})
 </script>
 
 <template>
-  <div class="flex h-screen overflow-hidden bg-lienzo">
-    <div
-      v-if="menuAbierto"
-      class="fixed inset-0 z-40 bg-overlay/50 sm:hidden"
-      data-testid="menu-overlay"
-      @click="menuAbierto = false"
-    ></div>
-    <aside
-      class="flex shrink-0 flex-col bg-lateral-fondo text-lateral-texto transition-all duration-200"
-      :class="sideClasses"
-    >
-      <div
-        class="flex items-center gap-2 px-4"
-        :class="menuCompacto ? 'flex-col gap-2 px-2 h-auto' : 'h-14'"
+  <SidebarProvider
+    class="h-screen overflow-hidden bg-lienzo"
+    :open="!collapsed"
+    @update:open="(v) => setCollapsed(!v)"
+  >
+    <!--
+      El cajon del movil lo lleva el `Sidebar` por su cuenta: es un `Sheet`
+      que se abre con el estado del provider. Aqui solo se avisa del cambio de
+      vista, que lo cierra.
+    -->
+    <SidebarRouteWatcher />
+    <Sidebar collapsible="icon" data-testid="sidebar">
+      <!--
+        `group-data-[collapsible=icon]:*` apunta al ancestro con
+        `data-collapsible`: el atributo no esta en este elemento.
+      -->
+      <SidebarHeader
+        class="flex-row items-center gap-2 px-4 py-0 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:px-2"
       >
         <span
           class="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-primario text-cp-xs font-bold text-sobre-primario"
         >
           CP
         </span>
-        <span v-if="!menuCompacto" class="min-w-0 flex-1">
+        <span class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
           <span class="block truncate text-cp-base font-semibold tracking-tight text-texto-inverso">CorePlanner</span>
           <span class="block font-mono text-cp-xs leading-tight text-lateral-texto-tenue">v0.1</span>
         </span>
@@ -287,17 +289,28 @@ watch(() => route.fullPath, () => {
             <AppIcon :name="collapsed ? 'chevronRight' : 'chevronLeft'" />
           </span>
         </button>
-      </div>
+      </SidebarHeader>
 
-      <div class="px-3 py-3" data-testid="sidebar-context">
+      <!--
+        Tarjeta de contexto: que espacio se esta viendo. Colapsado se queda la
+        pastilla con su borde y su fondo, pero su texto no cabe en el riel de
+        64 px: se oculta, y no se trunca a "T...".
+      -->
+      <div class="px-3 py-3 group-data-[collapsible=icon]:px-2" data-testid="sidebar-context">
         <div class="rounded-xl border border-lateral-borde bg-lateral-hover/40 px-2.5 py-2">
-          <p class="text-cp-micro font-semibold text-lateral-titulo-seccion">
+          <p
+            class="text-cp-micro font-semibold text-lateral-titulo-seccion group-data-[collapsible=icon]:hidden"
+          >
             {{ enProyecto ? 'Proyecto' : 'Espacio Global' }}
           </p>
-          <p class="mt-0.5 truncate text-cp-sm font-medium text-texto-inverso">
+          <p
+            class="mt-0.5 truncate text-cp-sm font-medium text-texto-inverso group-data-[collapsible=icon]:hidden"
+          >
             {{ currentProject?.name ?? 'Toda la organización' }}
           </p>
-          <p class="truncate text-cp-xs text-lateral-texto-tenue">
+          <p
+            class="truncate text-cp-xs text-lateral-texto-tenue group-data-[collapsible=icon]:hidden"
+          >
             {{
               enProyecto
                 ? (department?.name ?? 'Sin departamento')
@@ -307,65 +320,90 @@ watch(() => route.fullPath, () => {
         </div>
       </div>
 
-      <nav class="flex-1 overflow-y-auto px-3 py-3">
-        <div class="space-y-5">
-          <div v-for="section in sections" :key="section.title">
-            <p
-              v-if="!menuCompacto && sections.length > 1"
-              class="px-2.5 mb-1.5 text-cp-micro font-semibold text-lateral-titulo-seccion"
+      <SidebarContent class="px-3 py-3">
+        <nav class="space-y-5">
+          <SidebarGroup
+            v-for="section in sections"
+            :key="section.title"
+            class="p-0"
+          >
+            <SidebarGroupLabel
+              v-if="sections.length > 1"
+              class="mb-1.5 h-auto px-2.5 text-cp-micro font-semibold text-lateral-titulo-seccion"
             >
               {{ section.title }}
-            </p>
-            <div class="space-y-0.5">
-              <RouterLink
-                v-for="item in section.items"
-                :key="item.name"
-                :to="linkFor(item)"
-                class="flex w-full items-center gap-2.5 rounded-control border px-2.5 py-2 text-cp-sm leading-4 font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-                :class="
-                  activeView === item.name
-                    ? 'border-lateral-activo-borde/30 bg-lateral-activo-fondo/20 font-semibold text-lateral-activo-texto'
-                    : 'border-transparent text-lateral-texto transition-colors hover:bg-lateral-hover/60 hover:text-texto-inverso'
-                "
-                :title="menuCompacto ? item.label : undefined"
-              >
-                <span
-                  class="inline-flex h-4 w-4 shrink-0"
-                  :class="
-                    activeView === item.name
-                      ? 'text-lateral-activo-icono'
-                      : 'text-lateral-texto-tenue'
-                  "
-                >
-                  <AppIcon :name="item.icon" />
-                </span>
-                <span v-if="!menuCompacto" class="flex-1 truncate">{{ item.label }}</span>
-              </RouterLink>
-            </div>
-          </div>
+            </SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu class="gap-0.5">
+                <SidebarMenuItem v-for="item in section.items" :key="item.name">
+                  <SidebarMenuButton
+                    as-child
+                    :is-active="activeView === item.name"
+                    :tooltip="item.label"
+                    class="h-auto border border-transparent px-2.5 py-2 text-cp-sm font-medium text-lateral-texto hover:bg-lateral-hover/60 hover:text-texto-inverso active:bg-lateral-hover/60 active:text-lateral-texto data-[state=open]:hover:bg-lateral-hover/60 data-[active=true]:border-lateral-activo-borde/30 data-[active=true]:bg-lateral-activo-fondo/20 data-[active=true]:font-semibold data-[active=true]:text-lateral-activo-texto"
+                  >
+                    <RouterLink :to="linkFor(item)">
+                      <span
+                        class="inline-flex h-4 w-4 shrink-0"
+                        :class="
+                          activeView === item.name
+                            ? 'text-lateral-activo-icono'
+                            : 'text-lateral-texto-tenue'
+                        "
+                      >
+                        <AppIcon :name="item.icon" />
+                      </span>
+                      <span class="flex-1 truncate group-data-[collapsible=icon]:hidden">
+                        {{ item.label }}
+                      </span>
+                    </RouterLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
 
-          <RouterLink
-            v-if="enProyecto"
-            :to="globalTarget"
-            class="flex w-full items-center gap-2.5 rounded-control border border-transparent px-2.5 py-2 text-cp-sm leading-4 font-medium text-lateral-texto transition-colors hover:bg-lateral-hover hover:text-texto-inverso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-            data-testid="volver-global"
-          >
-            <span class="inline-flex h-4 w-4 shrink-0 text-lateral-texto-tenue">
-              <AppIcon name="arrowLeft" />
-            </span>
-            <span v-if="!menuCompacto" class="flex-1 truncate">Volver a vista global</span>
-          </RouterLink>
-        </div>
-      </nav>
+          <SidebarGroup v-if="enProyecto" class="p-0">
+            <SidebarGroupContent>
+              <SidebarMenu class="gap-0.5">
+                <SidebarMenuItem>
+                  <SidebarMenuButton
+                    as-child
+                    tooltip="Volver a vista global"
+                    class="h-auto border border-transparent px-2.5 py-2 text-cp-sm font-medium text-lateral-texto hover:bg-lateral-hover/60 hover:text-texto-inverso active:bg-lateral-hover/60 active:text-lateral-texto data-[state=open]:hover:bg-lateral-hover/60"
+                  >
+                    <RouterLink :to="globalTarget" data-testid="volver-global">
+                      <span class="inline-flex h-4 w-4 shrink-0 text-lateral-texto-tenue">
+                        <AppIcon name="arrowLeft" />
+                      </span>
+                      <span class="flex-1 truncate group-data-[collapsible=icon]:hidden">
+                        Volver a vista global
+                      </span>
+                    </RouterLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </nav>
+      </SidebarContent>
 
-      <div class="flex items-center gap-2 border-t border-lateral-borde p-3">
+      <!--
+        Pie: avatar, nombre con su rol y el boton de salir. Colapsado se
+        quedan el avatar y el icono de salir, apilados en el riel de 64 px: el
+        texto no cabe. El boton de salir no se oculta, porque es la unica
+        via para cerrar la sesion y no hay otra en el lateral.
+      -->
+      <SidebarFooter
+        class="flex-row items-center gap-2 border-t border-lateral-borde p-3 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:p-2"
+      >
         <span
           data-testid="user-avatar"
           class="flex h-8 w-8 shrink-0 items-center justify-center rounded-avatar bg-lateral-avatar text-cp-xs font-bold text-texto-inverso"
         >
           {{ initials }}
         </span>
-        <span v-if="!menuCompacto" class="min-w-0 flex-1">
+        <span class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
           <span class="block truncate text-cp-sm font-semibold text-texto-inverso">
             {{ auth.user?.name }}
           </span>
@@ -374,9 +412,8 @@ watch(() => route.fullPath, () => {
           </span>
         </span>
         <button
-          v-if="!menuCompacto"
-          type="button"
           class="p-1.5 rounded-control text-lateral-texto-tenue transition-colors hover:bg-lateral-hover hover:text-texto-inverso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          type="button"
           title="Cerrar sesión"
           data-testid="logout"
           @click="logout"
@@ -385,8 +422,8 @@ watch(() => route.fullPath, () => {
             <AppIcon name="logout" />
           </span>
         </button>
-      </div>
-    </aside>
+      </SidebarFooter>
+    </Sidebar>
 
     <!--
       La columna se puede encoger por debajo de su contenido (`min-h-0`). Sin
@@ -401,27 +438,17 @@ watch(() => route.fullPath, () => {
         el boton de menu (movil), el hueco donde entra lo publicado y sus
         acciones propias (estado del proyecto y "Nueva Tarea").
 
-        `relative z-30`: el lateral no tiene z-index, asi que la barra se pinta
-        encima de el; el cajon del movil (`z-50`) y el velo (`z-40`) siguen por
-        encima. El tooltip de la ayuda va dentro de esta barra, asi que no puede
+        `relative z-30`: el panel fijo del lateral (`z-10`) se queda por
+        debajo de la barra, asi que la barra se pinta encima de el; el cajon
+        del movil y su velo (`z-50`, los dos del `Sheet`) siguen por encima.
+        El tooltip de la ayuda va dentro de esta barra, asi que no puede
         salirse de su contexto de apilamiento.
       -->
       <header
         class="relative z-30 flex flex-wrap items-center gap-3 border-b border-borde bg-cabecera px-5 py-3"
       >
         <!-- Boton de menu: solo en movil, 44x44 -->
-        <button
-          type="button"
-          class="flex h-11 w-11 flex-none items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta text-texto-suave transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco sm:hidden"
-          aria-label="Abrir el menú"
-          :aria-expanded="menuAbierto"
-          data-testid="menu-toggle"
-          @click="menuAbierto = true"
-        >
-          <span class="inline-flex h-5 w-5">
-            <AppIcon name="menu" />
-          </span>
-        </button>
+        <SidebarMobileTrigger />
 
         <!--
           Destino del Teleport de la cabecera de la vista. Es `flex-1 min-w-0`:
@@ -525,5 +552,5 @@ watch(() => route.fullPath, () => {
         </button>
       </template>
     </ModalDialog>
-  </div>
+  </SidebarProvider>
 </template>

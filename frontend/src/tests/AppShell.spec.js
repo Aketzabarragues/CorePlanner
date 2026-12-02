@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { beforeEach, afterEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import AppShell from '../components/AppShell.vue'
@@ -117,12 +117,39 @@ function buildRouter() {
   })
 }
 
-async function mountShell(path = '/capacity') {
+/**
+ * Simula `window.matchMedia` para los tests del movil.
+ *
+ * jsdom no implementa `matchMedia`, asi que `useMediaQuery` de `SidebarProvider`
+ * no veria ningun media query y montaria siempre la rama de escritorio. El mock
+ * responde `matches: true` solo al corte del movil (`max-width: 639px`) y
+ * `false` a todo lo demas. Expone los dos pares de registro de eventos
+ * (`addEventListener`/`addListener`) porque `@vueuse/core` usa el primero y el
+ * segundo queda por compatibilidad; ambos son no-ops, aqui nadie cambia de
+ * estado en caliente.
+ */
+function mockMediaQuery() {
+  window.matchMedia = (query) => ({
+    matches: query.includes('max-width: 639px'),
+    media: query,
+    onchange: null,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    dispatchEvent() {
+      return false
+    },
+  })
+}
+
+async function mountShell(path = '/capacity', options = {}) {
   const pinia = createPinia()
   setActivePinia(pinia)
   const router = buildRouter()
   await router.push(path)
   await router.isReady()
+  if (options.mobile) mockMediaQuery()
   const wrapper = mount(AppShell, { global: { plugins: [pinia, router] } })
   await flushPromises()
   await flushPromises()
@@ -130,14 +157,36 @@ async function mountShell(path = '/capacity') {
   return { wrapper, router }
 }
 
+/**
+ * El lateral, en escritorio y en movil: es el elemento con
+ * `data-sidebar="sidebar"` del `Sidebar` de shadcn-vue. En escritorio vive
+ * dentro del `wrapper`; en movil es el contenido del `Sheet`, que va por
+ * portal en `document.body`.
+ */
+function lateralDe(wrapper) {
+  return wrapper.find('[data-sidebar="sidebar"]')
+}
+
 function linkTo(wrapper, label) {
   return wrapper.findAll('a').find((link) => link.text().includes(label))
 }
 
 describe('AppShell', () => {
+  let matchMediaOriginal
+
   beforeEach(() => {
     localStorage.clear()
     setupFetch()
+    matchMediaOriginal = window.matchMedia
+  })
+
+  afterEach(() => {
+    // Devuelve el entorno a como estaba: `matchMedia` al estado previo (que
+    // en jsdom es ausencia) y el DOM de los portales de reka-ui (el `Sheet`
+    // del cajon vive en `document.body`, fuera del `wrapper`).
+    if (matchMediaOriginal === undefined) delete window.matchMedia
+    else window.matchMedia = matchMediaOriginal
+    document.body.innerHTML = ''
   })
 
   it('muestra el nombre de la aplicacion y su version', async () => {
@@ -150,7 +199,7 @@ describe('AppShell', () => {
   it('el menu global agrupa las vistas en cuatro grupos', async () => {
     const { wrapper } = await mountShell('/panel')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).toContain('Mi espacio')
     expect(menu).toContain('Planificación')
     expect(menu).toContain('Organización')
@@ -160,7 +209,7 @@ describe('AppShell', () => {
   it('el menu global tiene las vistas de planificacion y de organizacion', async () => {
     const { wrapper } = await mountShell('/panel')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).toContain('Panel')
     expect(menu).toContain('Mi trabajo')
     expect(menu).toContain('Capacidad')
@@ -175,7 +224,7 @@ describe('AppShell', () => {
   it('el menu global no tiene las vistas del proyecto', async () => {
     const { wrapper } = await mountShell('/panel')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).not.toContain('Resumen')
     expect(menu).not.toContain('Tablero')
     expect(menu).not.toContain('Miembros')
@@ -185,7 +234,7 @@ describe('AppShell', () => {
   it('con un proyecto en la ruta se ve el menu del proyecto', async () => {
     const { wrapper } = await mountShell('/projects/1/kanban')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).toContain('Resumen')
     expect(menu).toContain('Capacidad')
     expect(menu).toContain('Gantt')
@@ -198,7 +247,7 @@ describe('AppShell', () => {
   it('con el filtro de la url se sigue viendo el menu global', async () => {
     const { wrapper } = await mountShell('/capacity?project=1')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).toContain('Panel')
     expect(menu).toContain('Personas y Competencias')
     expect(menu).not.toContain('Tablero')
@@ -207,7 +256,7 @@ describe('AppShell', () => {
   it('el menu del proyecto no tiene las vistas de la organizacion', async () => {
     const { wrapper } = await mountShell('/projects/1/kanban')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).not.toContain('Mi trabajo')
     expect(menu).not.toContain('Proyectos')
     expect(menu).not.toContain('Configuración')
@@ -241,7 +290,7 @@ describe('AppShell', () => {
   it('la actividad con el filtro de la url sigue en el espacio global', async () => {
     const { wrapper } = await mountShell('/activity?project=1')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).toContain('Panel')
     expect(menu).not.toContain('Tablero')
     const barra = wrapper.find('header').text()
@@ -307,7 +356,7 @@ describe('AppShell', () => {
 
     const { wrapper } = await mountShell()
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).not.toContain('Administración')
     expect(linkTo(wrapper, 'Configuración')).toBeUndefined()
   })
@@ -315,7 +364,7 @@ describe('AppShell', () => {
   it('en un proyecto la cabecera muestra su nombre y su departamento', async () => {
     const { wrapper } = await mountShell('/projects/1/kanban')
 
-    const cabecera = wrapper.find('aside').text()
+    const cabecera = lateralDe(wrapper).text()
     expect(cabecera).toContain('Proyecto')
     expect(cabecera).toContain('Linea Pasteurizadora SIVE')
     expect(cabecera).toContain('Automatización & SCADA')
@@ -357,17 +406,23 @@ describe('AppShell', () => {
     const { wrapper } = await mountShell('/capacity')
 
     const activo = linkTo(wrapper, 'Capacidad')
-    expect(activo.classes()).toContain('bg-lateral-activo-fondo/20')
-    expect(activo.classes()).toContain('border-lateral-activo-borde/30')
+    expect(activo.attributes('data-active')).toBe('true')
 
     const inactivo = linkTo(wrapper, 'Gantt')
-    expect(inactivo.classes()).toContain('border-transparent')
+    expect(inactivo.attributes('data-active')).toBe('false')
+
+    // El hover y el activo no comparten clases: el hover es suyo y el activo
+    // se aplica con la variante `data-[active=true]`. Si un dia el activo
+    // heredara la clase del hover, la distincion visual se pierde.
+    expect(activo.classes()).toContain('hover:bg-lateral-hover/60')
+    expect(activo.classes()).toContain('data-[active=true]:bg-lateral-activo-fondo/20')
+    expect(activo.classes()).not.toContain('bg-lateral-activo-fondo/20')
   })
 
   it('en el tablero se marca la entrada Tablero del menu', async () => {
     const { wrapper } = await mountShell('/projects/1/kanban')
 
-    const marcados = wrapper.findAll('aside a.border-lateral-activo-borde\\/30')
+    const marcados = lateralDe(wrapper).findAll('a[data-active="true"]')
     expect(marcados).toHaveLength(1)
     expect(marcados[0].text()).toContain('Tablero')
   })
@@ -375,7 +430,7 @@ describe('AppShell', () => {
   it('en la lista se marca la entrada Lista del menu', async () => {
     const { wrapper } = await mountShell('/projects/1/tasks')
 
-    const marcados = wrapper.findAll('aside a.border-lateral-activo-borde\\/30')
+    const marcados = lateralDe(wrapper).findAll('a[data-active="true"]')
     expect(marcados).toHaveLength(1)
     expect(marcados[0].text()).toContain('Lista')
   })
@@ -383,7 +438,7 @@ describe('AppShell', () => {
   it('en el resumen se marca la entrada Resumen del menu', async () => {
     const { wrapper } = await mountShell('/projects/1')
 
-    const marcados = wrapper.findAll('aside a.border-lateral-activo-borde\\/30')
+    const marcados = lateralDe(wrapper).findAll('a[data-active="true"]')
     expect(marcados).toHaveLength(1)
     expect(marcados[0].text()).toContain('Resumen')
   })
@@ -391,10 +446,11 @@ describe('AppShell', () => {
   it('con la pestana del calendario abierta se marca la configuracion', async () => {
     const { wrapper } = await mountShell('/configuration?tab=calendar')
 
-    const enlaces = wrapper.findAll('aside a')
-    const configuracion = enlaces.find((link) => link.text().includes('Configuración'))
+    const configuracion = lateralDe(wrapper)
+      .findAll('a')
+      .find((link) => link.text().includes('Configuración'))
 
-    expect(configuracion.classes()).toContain('border-lateral-activo-borde/30')
+    expect(configuracion.attributes('data-active')).toBe('true')
   })
 
   it('la barra no lleva migas de pan: el contexto queda en el lateral', async () => {
@@ -432,7 +488,7 @@ describe('AppShell', () => {
   it('el filtro de la url no cambia el armazon global', async () => {
     const { wrapper } = await mountShell('/capacity?project=2')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).toContain('Panel')
     expect(menu).toContain('Configuración')
     expect(menu).not.toContain('Tablero')
@@ -443,7 +499,7 @@ describe('AppShell', () => {
   it('en la vista de proyecto el armazon es del proyecto', async () => {
     const { wrapper } = await mountShell('/projects/2/capacity')
 
-    const menu = wrapper.find('aside').text()
+    const menu = lateralDe(wrapper).text()
     expect(menu).toContain('Resumen')
     expect(menu).toContain('Tablero')
     expect(menu).not.toContain('Configuración')
@@ -482,45 +538,79 @@ describe('AppShell', () => {
   it('el boton de colapsar reduce el menu lateral', async () => {
     const { wrapper } = await mountShell()
 
-    expect(wrapper.find('aside').classes()).toContain('sm:w-60')
+    const contenedor = wrapper.find('[data-variant="sidebar"]')
+    expect(contenedor.attributes('data-state')).toBe('expanded')
 
     const colapsar = wrapper
       .findAll('button')
       .find((button) => button.attributes('title') === 'Colapsar el menú')
     await colapsar.trigger('click')
 
-    expect(wrapper.find('aside').classes()).toContain('sm:w-16')
+    expect(wrapper.find('[data-variant="sidebar"]').attributes('data-state')).toBe('collapsed')
     expect(localStorage.getItem('coreplanner_sidebar')).toBe('1')
   })
 
   it('el boton del menu abre el cajon en el movil', async () => {
-    const { wrapper } = await mountShell()
+    const { wrapper } = await mountShell('/capacity', { mobile: true })
 
     const boton = wrapper.find('[data-testid="menu-toggle"]')
     expect(boton.exists()).toBe(true)
     expect(boton.attributes('aria-expanded')).toBe('false')
+    expect(document.body.querySelector('[data-mobile="true"]')).toBeNull()
 
     await boton.trigger('click')
+    await flushPromises()
 
     expect(wrapper.find('[data-testid="menu-toggle"]').attributes('aria-expanded')).toBe('true')
-    expect(wrapper.find('[data-testid="menu-overlay"]').exists()).toBe(true)
-    expect(wrapper.find('aside').classes()).toContain('z-50')
+    // El cajon es el `Sheet` del `Sidebar`: va por portal en `document.body`,
+    // fuera del `wrapper`, asi que se comprueba alli.
+    const cajon = document.body.querySelector('[data-mobile="true"]')
+    expect(cajon).not.toBeNull()
+    expect(cajon.textContent).toContain('Panel')
+    expect(cajon.querySelector('a[data-active="true"]')?.textContent).toContain('Capacidad')
   })
 
   it('el cajon se cierra al pulsar fuera', async () => {
-    const { wrapper } = await mountShell()
+    const { wrapper } = await mountShell('/capacity', { mobile: true })
 
     await wrapper.find('[data-testid="menu-toggle"]').trigger('click')
-    await wrapper.find('[data-testid="menu-overlay"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-testid="menu-toggle"]').attributes('aria-expanded')).toBe('true')
 
-    expect(wrapper.find('[data-testid="menu-overlay"]').exists()).toBe(false)
-    expect(wrapper.find('aside').classes()).toContain('max-sm:hidden')
+    // El `Sheet` modal de reka-ui cierra al `pointerdown` fuera del contenido,
+    // no con un `click`: jsdom no dispara secuencias de puntero de verdad,
+    // asi que se despacha el `pointerdown` que reka escucha en el
+    // `document` y que el velo recibe como `target`.
+    document.body.dispatchEvent(
+      new window.MouseEvent('pointerdown', { bubbles: true, cancelable: true }),
+    )
+    await flushPromises()
+
+    expect(wrapper.find('[data-testid="menu-toggle"]').attributes('aria-expanded')).toBe('false')
+    expect(document.body.querySelector('[data-mobile="true"]')).toBeNull()
+  })
+
+  it('el cajon se cierra al cambiar de vista', async () => {
+    const { wrapper, router } = await mountShell('/panel', { mobile: true })
+
+    await wrapper.find('[data-testid="menu-toggle"]').trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[data-testid="menu-toggle"]').attributes('aria-expanded')).toBe('true')
+
+    // `SidebarRouteWatcher` cierra el cajon cuando cambia `route.fullPath`:
+    // en el movil, navegar no debe dejar el menu abierto encima de la vista.
+    await router.push('/capacity')
+    await flushPromises()
+    await flushPromises()
+
+    expect(wrapper.find('[data-testid="menu-toggle"]').attributes('aria-expanded')).toBe('false')
+    expect(document.body.querySelector('[data-mobile="true"]')).toBeNull()
   })
 
   it('el pie muestra las iniciales y el nombre', async () => {
     const { wrapper } = await mountShell()
 
-    const pie = wrapper.find('aside').text()
+    const pie = lateralDe(wrapper).text()
     expect(wrapper.find('[data-testid=user-avatar]').text()).toBe('S')
     expect(pie).toContain('Sebastián')
     expect(pie).toContain('Gerente')
@@ -681,6 +771,6 @@ describe('AppShell', () => {
     })
     const { wrapper } = await mountShell()
 
-    expect(wrapper.find('aside').text()).toContain('Sebastián')
+    expect(lateralDe(wrapper).text()).toContain('Sebastián')
   })
 })

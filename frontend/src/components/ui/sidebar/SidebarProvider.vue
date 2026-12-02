@@ -33,7 +33,9 @@ const props = defineProps({
 
 const emits = defineEmits(["update:open"]);
 
-const isMobile = useMediaQuery("(max-width: 767px)");
+/* El corte de movil del proyecto es de 640 px, no de 768 px: por debajo de
+   640 px el lateral es un cajon. */
+const isMobile = useMediaQuery("(max-width: 639px)");
 const openMobile = ref(false);
 
 const open = useVModel(props, "open", emits, {

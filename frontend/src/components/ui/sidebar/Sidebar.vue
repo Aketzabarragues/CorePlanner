@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { cn } from "@/lib/utils";
-import { Sheet, SheetContent } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { SIDEBAR_WIDTH_MOBILE, useSidebar } from "./utils";
 
 defineOptions({ inheritAttrs: false });
@@ -32,7 +32,7 @@ const gapClass = computed(() =>
 
 const panelClass = computed(() =>
   cn(
-    'duration-200 fixed inset-y-0 z-10 hidden h-svh w-[var(--sidebar-width)] transition-[left,right,width] ease-linear md:flex',
+    'duration-200 fixed inset-y-0 z-10 hidden h-svh w-[var(--sidebar-width)] transition-[left,right,width] ease-linear sm:flex',
     props.side === 'left'
       ? 'left-0 group-data-[collapsible=offcanvas]:left-[calc(var(--sidebar-width)*-1)]'
       : 'right-0 group-data-[collapsible=offcanvas]:right-[calc(var(--sidebar-width)*-1)]',
@@ -61,6 +61,7 @@ const panelClass = computed(() =>
   <Sheet
     v-else-if="isMobile"
     :open="openMobile"
+    modal
     v-bind="$attrs"
     @update:open="setOpenMobile"
   >
@@ -71,6 +72,12 @@ const panelClass = computed(() =>
       class="w-[var(--sidebar-width)] bg-sidebar p-0 text-sidebar-foreground [&>button]:hidden"
       :style="{ '--sidebar-width': SIDEBAR_WIDTH_MOBILE }"
     >
+      <!-- reka-ui avisa por consola si el dialogo no tiene titulo ni
+           descripcion: se ponen ocultos, no visibles. -->
+      <SheetTitle class="sr-only">Menú de navegación</SheetTitle>
+      <SheetDescription class="sr-only">
+        Secciones y vistas disponibles en este espacio.
+      </SheetDescription>
       <div class="flex h-full w-full flex-col">
         <slot />
       </div>
@@ -79,7 +86,7 @@ const panelClass = computed(() =>
 
   <div
     v-else
-    class="group peer hidden md:block"
+    class="group peer hidden sm:block"
     :data-state="state"
     :data-collapsible="state === 'collapsed' ? collapsible : ''"
     :data-variant="variant"

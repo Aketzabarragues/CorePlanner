@@ -10,9 +10,15 @@
  * Es decorativo (`aria-hidden`): el nombre ya va al lado en texto. Raiz de un
  * solo elemento: hereda `class` desde fuera (por ejemplo el `ring` de los
  * apilados) y el resto de atributos (`title`, `data-testid`).
+ *
+ * Monta `Avatar` + `AvatarFallback` de `ui/avatar`. La raiz lleva el `style`
+ * de `pildora` (fondo y color del texto) y el radio `rounded-avatar`; el
+ * fallback, hijo, es transparente y solo aporta las iniciales. No se usan las
+ * variantes de tamano del primitivo: el proyecto tiene 4 tamanos propios.
  */
 import { computed } from 'vue'
 
+import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { initials } from '../../utils/people'
 import { pildora } from '../../utils/statusColor'
 
@@ -38,12 +44,14 @@ const estilo = computed(() => pildora(props.color || null))
 </script>
 
 <template>
-  <span
+  <Avatar
     class="flex shrink-0 items-center justify-center rounded-avatar font-semibold"
     :class="claseTamano"
     :style="estilo"
     aria-hidden="true"
   >
-    {{ initials(nombre) }}
-  </span>
+    <AvatarFallback class="bg-transparent">
+      {{ initials(nombre) }}
+    </AvatarFallback>
+  </Avatar>
 </template>

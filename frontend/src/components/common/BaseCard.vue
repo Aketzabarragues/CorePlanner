@@ -8,7 +8,13 @@
  *
  * La prop `compacta` aprieta el relleno para las cajas de dato denso (una
  * tabla, dos listas en paralelo). Por defecto la caja es la de siempre.
+ *
+ * Monta las primitivas `ui/card`: `Card` con `as="section"`, `CardTitle`
+ * con `as="h2"` y `CardContent` para el cuerpo. El aspecto es el del
+ * proyecto: radio, borde, sombra, relleno y tipografia por token.
  */
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+
 defineProps({
   title: { type: String, default: '' },
   nota: { type: String, default: '' },
@@ -17,18 +23,23 @@ defineProps({
 </script>
 
 <template>
-  <section
+  <Card
+    as="section"
     class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta"
     :class="compacta ? 'p-4' : 'p-5'"
   >
-    <div
+    <CardHeader
       v-if="title || nota || $slots['header-extra']"
-      class="mb-3 flex flex-wrap items-start justify-between gap-x-2 gap-y-1"
+      class="mb-3 flex flex-row flex-wrap items-start justify-between gap-x-2 gap-y-1 p-0"
     >
       <div class="min-w-0">
-        <h2 v-if="title" class="font-titulo text-cp-titulo font-bold text-texto-marca">
+        <CardTitle
+          v-if="title"
+          as="h2"
+          class="font-titulo text-cp-titulo font-bold text-texto-marca"
+        >
           {{ title }}
-        </h2>
+        </CardTitle>
         <p v-if="nota" class="mt-0.5 text-cp-xs text-texto-tenue">{{ nota }}</p>
       </div>
       <div
@@ -37,7 +48,9 @@ defineProps({
       >
         <slot name="header-extra" />
       </div>
-    </div>
-    <slot />
-  </section>
+    </CardHeader>
+    <CardContent class="p-0">
+      <slot />
+    </CardContent>
+  </Card>
 </template>

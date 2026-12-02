@@ -10,9 +10,14 @@
  * Sigue al puntero como el del Gantt: posicion `fixed` en pixeles del
  * viewport. Si a la derecha o abajo no cabe, se coloca al otro lado, para que
  * no se salga de la ventana.
+ *
+ * Monta `Card` de `ui/card` para la caja, pero el posicionamiento NO lo
+ * lleva reka: el globo sigue al puntero del calendario, y su posicion la
+ * calculan las coordenadas del puntero, no un motor de colisiones.
  */
 import { computed } from 'vue'
 
+import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { shortMonthName } from '../../utils/month'
 import { parseIsoDate } from '../../utils/ganttScale'
 
@@ -53,37 +58,41 @@ const estilo = computed(() => {
 </script>
 
 <template>
-  <div
+  <Card
     v-if="datos"
     class="pointer-events-none fixed z-50 w-64 rounded-control bg-lateral-fondo p-3 text-cp-xs text-lateral-texto shadow-flotante"
     :style="estilo"
     aria-hidden="true"
     data-testid="calendar-tooltip"
   >
-    <p class="text-cp-micro font-semibold text-lateral-texto-tenue">Tarea</p>
-    <p class="text-cp-sm font-semibold leading-tight text-lateral-activo-texto">{{ datos.titulo }}</p>
+    <CardHeader class="gap-y-0 p-0">
+      <p class="text-cp-micro font-semibold text-lateral-texto-tenue">Tarea</p>
+      <p class="text-cp-sm font-semibold leading-tight text-lateral-activo-texto">{{ datos.titulo }}</p>
+    </CardHeader>
 
-    <dl class="mt-1.5 space-y-0.5 text-cp-xs leading-tight">
-      <div class="flex gap-1.5">
-        <dt class="w-16 shrink-0 text-lateral-texto-tenue">Proyecto</dt>
-        <dd class="text-lateral-texto">{{ datos.proyecto }}</dd>
-      </div>
-      <div v-if="datos.persona" class="flex gap-1.5">
-        <dt class="w-16 shrink-0 text-lateral-texto-tenue">Persona</dt>
-        <dd class="text-lateral-texto">{{ datos.persona }}</dd>
-      </div>
-      <div class="flex gap-1.5">
-        <dt class="w-16 shrink-0 text-lateral-texto-tenue">Rango</dt>
-        <dd class="text-lateral-texto">Del {{ fecha(datos.inicio) }} al {{ fecha(datos.fin) }}</dd>
-      </div>
-      <div v-if="datos.estado" class="flex gap-1.5">
-        <dt class="w-16 shrink-0 text-lateral-texto-tenue">Estado</dt>
-        <dd class="text-lateral-texto">{{ datos.estado }}</dd>
-      </div>
-      <div v-if="datos.avance > 0" class="flex gap-1.5">
-        <dt class="w-16 shrink-0 text-lateral-texto-tenue">Avance</dt>
-        <dd class="text-lateral-texto tabular-nums">{{ datos.avance }} %</dd>
-      </div>
-    </dl>
-  </div>
+    <CardContent class="p-0">
+      <dl class="mt-1.5 space-y-0.5 text-cp-xs leading-tight">
+        <div class="flex gap-1.5">
+          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Proyecto</dt>
+          <dd class="text-lateral-texto">{{ datos.proyecto }}</dd>
+        </div>
+        <div v-if="datos.persona" class="flex gap-1.5">
+          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Persona</dt>
+          <dd class="text-lateral-texto">{{ datos.persona }}</dd>
+        </div>
+        <div class="flex gap-1.5">
+          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Rango</dt>
+          <dd class="text-lateral-texto">Del {{ fecha(datos.inicio) }} al {{ fecha(datos.fin) }}</dd>
+        </div>
+        <div v-if="datos.estado" class="flex gap-1.5">
+          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Estado</dt>
+          <dd class="text-lateral-texto">{{ datos.estado }}</dd>
+        </div>
+        <div v-if="datos.avance > 0" class="flex gap-1.5">
+          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Avance</dt>
+          <dd class="text-lateral-texto tabular-nums">{{ datos.avance }} %</dd>
+        </div>
+      </dl>
+    </CardContent>
+  </Card>
 </template>

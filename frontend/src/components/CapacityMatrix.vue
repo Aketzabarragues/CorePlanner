@@ -1740,7 +1740,13 @@ watch(
         </p>
       </template>
 
+      <!--
+        El desglose solo se monta con celda: al cerrar el panel, `breakdown`
+        pasa a null antes de que el portal se desmonte, y el desglose necesita
+        la celda para pintar las horas.
+      -->
       <CellBreakdown
+        v-if="breakdown"
         :cell="breakdown"
         :tasks="breakdownTasks"
         :members="people"

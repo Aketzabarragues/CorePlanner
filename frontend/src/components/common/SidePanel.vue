@@ -4,12 +4,20 @@
  *
  * Entra desde la derecha sobre la pantalla, sin quitar el contenido de
  * fondo: sirve para ver el detalle de algo sin perder de vista la pantalla
- * que lo ha producido. Es un dialogo, asi que se cierra con Esc y el foco no
- * se sale de el.
+ * que lo ha producido. Es un dialogo, asi que se cierra con Esc.
+ *
+ * Monta `Sheet` de `ui/sheet`, que sobre el dialogo de reka. El panel no
+ * modal se pone al lado: el fondo se sigue viendo y se puede seguir usando,
+ * que es lo que necesita la matriz de capacidad para que las celdas de al
+ * lado reciban el arrastre de una tarea.
  */
-import { ref } from 'vue'
-
-import { useDialog } from '../../composables/useDialog'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -28,38 +36,31 @@ const props = defineProps({
 
 const emit = defineEmits(['close'])
 
-const panel = ref(null)
-
-useDialog(
-  () => props.open,
-  panel,
-  () => emit('close'),
-  { modal: props.modal },
-)
+/** Reka pide el cierre (Esc, clic en el velo, boton de cierre). */
+function alCerrar() {
+  emit('close')
+}
 </script>
 
 <template>
-  <div
-    v-if="open"
-    class="fixed inset-0 z-50 flex justify-end"
-    :class="modal ? 'bg-overlay/40' : 'pointer-events-none bg-transparent'"
-    @click.self="emit('close')"
-  >
-    <div
-      ref="panel"
-      role="dialog"
-      :aria-modal="modal ? 'true' : 'false'"
-      :aria-label="title"
-      tabindex="-1"
-      class="pointer-events-auto flex h-full w-full max-w-md flex-col overflow-y-auto bg-tarjeta shadow-flotante"
+  <Sheet :open="open" :modal="modal" @update:open="alCerrar">
+    <SheetContent
+      side="right"
+      class="flex w-full max-w-md flex-col gap-0 overflow-y-auto bg-tarjeta p-0 shadow-flotante [&>button]:hidden"
     >
-      <div class="flex items-start justify-between gap-4 border-b border-borde p-4">
+      <SheetHeader class="flex items-start justify-between gap-4 border-b border-borde p-4">
         <div class="min-w-0">
-          <h2 class="text-base font-semibold text-primario-fuerte">{{ title }}</h2>
+          <SheetTitle class="text-base font-semibold text-primario-fuerte">
+            {{ title }}
+          </SheetTitle>
           <slot name="subtitle">
-            <p v-if="subtitle" class="mt-1 text-sm text-texto-tenue" data-testid="side-panel-subtitle">
+            <SheetDescription
+              v-if="subtitle"
+              class="mt-1 text-sm font-normal text-texto-tenue"
+              data-testid="side-panel-subtitle"
+            >
               {{ subtitle }}
-            </p>
+            </SheetDescription>
           </slot>
         </div>
         <button
@@ -70,11 +71,11 @@ useDialog(
         >
           Cerrar
         </button>
-      </div>
+      </SheetHeader>
 
       <div class="flex-1 p-4">
         <slot />
       </div>
-    </div>
-  </div>
+    </SheetContent>
+  </Sheet>
 </template>

@@ -10,9 +10,16 @@
  * El slot `valor` sustituye la cifra si la vista la lleva con test id propio
  * o con un color que no sale de la plantilla; el prop `valor` sigue mandando
  * el caso "sin capacidad" (atenuado y sin barra).
+ *
+ * Monta `Card` de `ui/card` con `as`: la raiz es el `RouterLink` (o el `div`)
+ * con `to`, `href` y `data-testid` en el mismo elemento; la barra es
+ * `Progress` de `ui/progress` (role progressbar con aria-valuenow).
  */
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+
+import { Card } from '@/components/ui/card'
+import { Progress } from '@/components/ui/progress'
 
 const props = defineProps({
   etiqueta: { type: String, required: true },
@@ -52,14 +59,18 @@ const claseInsignia = computed(() =>
 const puntoInsignia = computed(() =>
   props.insignia?.punto ? PUNTOS[props.insignia.tono] ?? PUNTOS.neutro : '',
 )
+const conBarra = computed(
+  () =>
+    props.barra !== null && props.barra !== undefined && !sinCapacidad.value,
+)
 </script>
 
 <template>
-  <component
-    :is="to ? RouterLink : 'div'"
+  <Card
+    :as="to ? RouterLink : 'div'"
     :to="to || undefined"
-    class="group block rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta transition-colors hover:border-primario/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
     :data-testid="testId || undefined"
+    class="group block rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta transition-colors hover:border-primario/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
   >
     <div class="flex items-start justify-between gap-2">
       <span class="text-cp-micro font-semibold text-texto-tenue">
@@ -92,13 +103,13 @@ const puntoInsignia = computed(() =>
       <span v-if="detalle" class="truncate font-mono text-cp-sm text-texto-tenue" :title="detalle">{{ detalle }}</span>
     </div>
 
-    <div
-      v-if="barra !== null && barra !== undefined && !sinCapacidad"
-      class="mt-3 h-1.5 w-full overflow-hidden rounded-pastilla bg-tarjeta-suave"
-    >
-      <div class="h-full rounded-pastilla bg-primario" :style="{ width: `${barra}%` }"></div>
-    </div>
+    <Progress
+      v-if="conBarra"
+      :model-value="barra"
+      :max="100"
+      class="mt-3 h-1.5 w-full rounded-pastilla bg-tarjeta-suave"
+    />
 
     <p v-if="nota" class="mt-2.5 text-cp-xs text-texto-tenue">{{ nota }}</p>
-  </component>
+  </Card>
 </template>

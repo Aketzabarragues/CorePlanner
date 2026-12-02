@@ -5,7 +5,41 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+### Added
+
+- **frontend**: shadcn-vue como base de los componentes de UI. Se instalan `reka-ui`,
+  `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-vue-next` y el plugin
+  `tailwindcss-animate`. Los primitivos viven en `frontend/src/components/ui/` (button,
+  badge, card, select, popover, sheet, table, progress, tooltip, avatar), generados con
+  el CLI de shadcn-vue y adaptados al armazon del proyecto. El helper de clases es
+  `frontend/src/lib/utils.js`, con `cn()`: extiende `tailwind-merge` con los grupos
+  propios (`font-size` `cp-*`, `rounded` y `shadow`), porque con `twMerge` a secas
+  `text-cp-sm` se clasifica como color y `cn('text-cp-sm', 'text-texto')` perderia una de
+  las dos clases.
+- **frontend**: `frontend/components.json` (configuracion del CLI) y `frontend/jsconfig.json`
+  (resolucion del alias `@` para el editor). El color y el radio NO se duplican: shadcn-vue
+  se mapea a las variables `--cp-*` de `frontend/src/assets/tokens.css`.
+
 ### Changed
+
+- **frontend**: los componentes propios que hacian el mismo trabajo que un primitivo se
+  reescriben por dentro como envoltorios finos, sin cambiar su API publica ni los sitios
+  de uso: `BaseCard` (`ui/card`), `PersonAvatar` (`ui/avatar`), `KpiCard` (`ui/card` +
+  `ui/progress`, con la barra como `role="progressbar"`), `HelpTip` (`ui/tooltip`),
+  `SidePanel` (`ui/sheet`, con el modo no modal que usa la matriz de capacidad) y
+  `FilterField` (`ui/select`). Los globos de datos del Gantt y del calendario adoptan la
+  caja de `ui/card`, pero conservan su propio posicionamiento por coordenadas del
+  puntero: el motor de colisiones de reka no aplica a un globo decorativo que sigue al
+  raton sobre el lienzo.
+- **frontend**: `tailwind.config.js` gana las claves de color que shadcn-vue espera
+  (`background`, `foreground`, `card`, `popover`, `primary`, `secondary`, `muted`,
+  `accent`, `destructive`, `border`, `input`, `ring`), apuntando a los tokens `--cp-*`
+  existentes, y los radios `lg`/`md`/`sm` pasan a valer `--cp-radio-control` y sus
+  restas. Ningun color `cp-*` existente se toca.
+- **frontend**: `lucide-vue-next` entra como dependencia de los primitivos de `ui/` (el
+  chevron del desplegable, la cruz del panel) y convive con `AppIcon.vue`, que no se
+  toca: unificar los dos sistemas de iconos es decision para otra tanda.
+
 
 - **frontend**: rediseno de todas las vistas segun el boceto `docs/diseno_nuevo.html`.
   Un unico `PersonAvatar` sustituye a ocho avatares escritos a mano; Gantt (barras

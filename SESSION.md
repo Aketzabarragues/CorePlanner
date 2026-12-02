@@ -1,118 +1,100 @@
-# Estado de la sesion
+# SESSION.md
+
+Estado de la sesion: **integracion de shadcn-vue como base de los componentes de UI**.
 
 ## 1) Objetivo actual
 
-Tanda de tokens del frontend: llevarla al registro visual actual
-(Linear/Vercel/Stripe): tipografia neutra con `tabular-nums` en las cifras, radio
-pequeno y consistente, bordes finos, un solo acento y sin etiquetas en
-VERSALITAS. Despues, por componentes: la vista de Capacidad, la de Tablero, la de
-Calendario y el Panel, que se veian sobrecargadas.
+Que shadcn-vue sea la base de los componentes de UI del frontend, en lugar de
+mantener a mano controles paralelos. El sistema de tokens (`--cp-*` en
+`frontend/src/assets/tokens.css`) manda: shadcn-vue se mapea a el, nunca al
+reves. Alcance de esta tanda: la instalacion y la migracion de los componentes
+propios que hacian el mismo trabajo que un primitivo.
 
-Commits locales de checkpoint (sin push, sin merge):
-
-- `c4e0c42` radio base: `borderRadius.DEFAULT` apunta a `--cp-radio-control`
-  (8 px). Solo afecta a la clase `rounded` a secas.
-- `d3a6155` acento unico: los tokens del item activo del lateral
-  (`lateral-activo-fondo/-borde/-icono`, `lateral-avatar`) pasan a la familia
-  del azul de marca (hue ~207). De paso, `text-white` -> `text-sobre-primario`
-  en el boton Guardar del Calendario.
-- `384b7cc` barrido de versalitas: fuera las 39 ocurrencias de `uppercase` de
-  las plantillas (30 ficheros) y su tracking. La jerarquia la sostienen el peso
-  y el color; `tabular-nums` en las cifras que faltaban. Los 4 tests que
-  afirmaban las clases de versalita comprueban ahora lo contrario y el peso.
-- `39b98f6` celdas de capacidad mas claras: cada estado baja un paso en su
-  rampa; texto, barra y borde intactos.
-- `fc2be5e` entrada del CHANGELOG.
-- `cb3d7d9` matriz de capacidad como rejilla: la celda sin caja ni borde de
-  estado, sin linea "libre X h" (baja al detalle de celda), leyenda en
-  insignias, avisos en su propia fila, cabecera de semana a una linea y el
-  total de equipo quantizado (ya no sale 157.76999999999998).
-- `761af08` tarjeta del tablero a tres filas y a los controles del sistema.
-- `5466609` calendario: cabecera de dias a una linea, festivo como texto de color en
-  su propia linea, "Hoy" marcando la celda, clave ISO al `title`, proyecto en
-  la barra solo si ocupa 3+ dias, columna de nombres a 200 px.
-- `?` panel: una sola voz de caja (los 3 bloques manuales pasan a `BaseCard`),
-  "Proyectos por estado" y "Tareas por estado" fusionados, cinco filas de
-  contenido en vez de cinco, y la media del periodo a la nota del primer KPI.
+Fuera de alcance, por decision expresa: unificar `AppIcon.vue` con
+`lucide-vue-next` (documentada la convivencia, no migrado).
 
 ## 2) Cambios realizados
 
-- `frontend/tailwind.config.js`: `borderRadius.DEFAULT` -> `var(--cp-radio-control)`.
-- `frontend/src/assets/tokens.css`: 4 tokens del lateral al azul de marca; 5
-  tokens `-fondo` de la escala de carga un paso mas claros.
-- `frontend/src/components/` (22) y `frontend/src/views/` (8): sin `uppercase`
-  ni `tracking`; `font-medium`/`font-semibold` donde la versalita sostenia la
-  jerarquia; `tabular-nums` en KPI, horas, porcentajes, contadores y semanas.
-- `frontend/src/tests/` (4): `SettingsView`, `ProjectSettingsView`,
-  `ActivityView` y `DepartmentsView`.
-- `docs/especificaciones.md` (seccion 19 y la cabecera compartida de la 36) y
-  `CHANGELOG.md`.
+### Instalacion y configuracion
 
-Validacion: `npm test` 59 ficheros / 1167 tests en verde, `npm run verify:css`
-OK, `npm run build` OK. Sin backend tocado.
+- Dependencias nuevas: `reka-ui`, `class-variance-authority`, `clsx`,
+  `tailwind-merge`, `lucide-vue-next` (runtime) y `tailwindcss-animate` (dev).
+- `frontend/components.json` (config del CLI de shadcn-vue, `new-york`, sin
+  TypeScript) y `frontend/jsconfig.json` (alias `@` -> `src`).
+- `frontend/src/lib/utils.js` con `cn()`: `clsx` + `twMerge` extendido con los
+  grupos propios del proyecto. Sin la extension, `text-cp-sm` se clasifica como
+  color y `cn('text-cp-sm', 'text-texto')` pierde una de las dos clases.
+- `frontend/tailwind.config.js`: claves de color que espera shadcn-vue
+  (`background`, `foreground`, `card`, `popover`, `primary`, `secondary`,
+  `muted`, `accent`, `destructive`, `border`, `input`, `ring`) apuntando a los
+  tokens `--cp-*`; radios `lg`/`md`/`sm` a `--cp-radio-control` y sus restas;
+  plugin `tailwindcss-animate`. Ningun color `cp-*` tocado.
+
+### Primitivos
+
+- 57 ficheros en `frontend/src/components/ui/`: button, badge, card, select,
+  popover, sheet, table, progress, tooltip, avatar. Generados con el CLI y
+  adaptados: `card` acepta `as` (el proyecto usa `<section>` y `<h2>`), `sheet`
+  acepta `modal` con su contexto (`SheetContext.js`), overlay con token
+  (`bg-overlay/40`), sintaxis de Tailwind v3 en `SelectContent`.
+
+### Componentes migrados (envoltorios finos, API publica sin cambios)
+
+| Componente | Primitivo |
+| --- | --- |
+| `BaseCard.vue` | `ui/card` (`Card as="section"`, `CardTitle as="h2"`) |
+| `PersonAvatar.vue` | `ui/avatar` (`Avatar` + `AvatarFallback`) |
+| `KpiCard.vue` | `ui/card` + `ui/progress` (`role="progressbar"`) |
+| `HelpTip.vue` | `ui/tooltip` (abre al foco y al pasar el raton) |
+| `SidePanel.vue` | `ui/sheet` (modo no modal sin velo ni cierre por clic fuera) |
+| `FilterField.vue` | `ui/select` (centinela para la opcion vacia) |
+| `GanttTooltip.vue` / `CalendarTooltip.vue` | `ui/card` para la caja; el posicionamiento sigue siendo propio |
+
+### Tests
+
+- Nuevos: `cn.spec.js`, `ui.spec.js` (humo de los primitivos), `setup.js`
+  (polyfills de jsdom), `helpers/select.js` (elegir opcion en un `ui/select`).
+- Adaptados al DOM con portal: `pageHeader`, `sidePanel`, `filterField`,
+  `KanbanView`, `CapacityMatrix`, `ActivityView`, `CalendarView`, `GanttView`,
+  `PeopleView`, `ProjectsView`, `TaskListView`. Ninguna asercion se debilito:
+  cambia el acceso al DOM, no lo que se afirma.
+- `CapacityMatrix.vue`: el desglose ya no se monta sin celda (`v-if="breakdown"`),
+  porque al cerrar el panel `breakdown` pasa a null antes de que el portal se
+  desmonte y el render fallaba.
 
 ## 3) Decisiones tecnicas
 
-- **No hay CDN de fuentes**: Inter ya estaba en el repo (`Inter Variable` en
-  `src/assets/fonts/`, expuesta por `--cp-fuente-sans`). Anadir Google Fonts
-  duplicaba la descarga y contradecia la decision vigente.
-- **El acento no se cambia, se unifica**: la marca es `#0064B4`; el lateral
-  activo llevaba literales de la paleta de Tailwind (hue 217-221). Ahora todo el
-  lateral habla la familia de la marca.
-- **No se toca la clase de las plantillas**: los nombres `bg-carga-*-fondo` no
-  cambian; el suavizado son los valores del token. Por eso `load.spec.js` no
-  cambia.
-- **La version alta de la escalera es el peso**: en las cabeceras de tabla el
-  peso lo declara cada `th`; no se anade `font-medium` al `thead` cuando sus
-  celdas ya traen peso.
-- **Un agente local a la vez**: `explorer`, `fixer` y `deep-context` comparten la
-  unica GPU local.
-- **La capacidad se lee en el detalle de celda, no en la celda**: quitar la linea
-  "libre X h" de la matriz no es cosmetico, cambia lo que dice la pantalla; el
-  contrato esta en `docs/especificaciones.md` (seccion 54) y en el cerebro
-  privado.
-- **La celda de capacidad no es una ficha**: el estado lo dice el relleno y la
-  barra, y el filete lo pone la tabla (`border-separate border-spacing-0`).
-  El borde de estado sigue existiendo como token, pero solo lo usan la muestra
-  de la leyenda y la previsualizacion de arrastre.
-- **El tablero se toca solo en `KanbanView.vue`**: `utils/kanban.js` y
-  `utils/statusColor.js` los usan unas 10 vistas (My Work, resumen, detalle de
-  tarea, Gantt, calendario...), asi que las pastillas de estado se pintan con
-  estilos en linea y no se tocan.
-- **El orden de los `<select>` de la tarjeta es contrato**: responsable y luego
-  estado; lo indexan varios tests.
-- **`CALENDAR_METRICS` no lo importa nadie**: la geometria real se mide del DOM
-  (`CalendarGrid.vue:239-240` mide el primer `th` y divide el ancho entre 7).
-  El fichero es documentacion, no codigo. Queda decidir si se borra o si se
-  conecta de verdad para que las medidas sean la fuente.
-- **`BaseCard` tiene ya una prop `compacta`** (`p-4` en vez de `p-5`): la usa solo
-  la tabla del desglose del panel. El comportamiento por defecto no cambia, asi
-  que las demas vistas que la usan (Personas, Proyectos, Miembros, Competencias,
-  Politica) no se ven afectadas.
+- **El CLI de shadcn-vue es la via fiable**: respeta `components.json`, genera
+  JS, y no toca `tokens.css` ni `tailwind.config.js` al anadir componentes. No
+  acepta `framework` en `components.json` (es de shadcn para React) y exige
+  `jsconfig.json`.
+- **`HelpTip` usa `Tooltip`, no `Popover`**: `PopoverContent` impone
+  `role="dialog"` despues de fusionar los atributos, y el patron del proyecto
+  es "boton de ayuda con tooltip". `Tooltip` da `role="tooltip"` y
+  `aria-describedby`, y abre al recibir el foco.
+- **Los globos del Gantt y del calendario no usan el posicionamiento de reka**:
+  son decorativos (`aria-hidden`, `pointer-events-none`) y siguen al puntero en
+  coordenadas del viewport; el motor de colisiones de Floating UI no aplica.
+  Adoptan la caja de `ui/card` y conservan el posicionamiento propio.
+- **No se polifila `ResizeObserver`**: `GanttChart.spec.js` afirma que sigue
+  ausente en jsdom y `GanttChart.vue` depende de esa ausencia. Solo se polifila
+  la captura de puntero, que reka si necesita.
+- `border` (ancho) y `border-borde` (color) estan en el mismo grupo de
+  `tailwind-merge`: hay que declarar `border border-borde` para que el borde
+  no se pierda.
+- `lucide-vue-next` entra como dependencia de los primitivos (chevron del
+  desplegable, cruz del panel) y convive con `AppIcon.vue`, sin tocarlo.
 
 ## 4) Pendientes / siguiente paso inmediato
 
-- Revision visual del usuario. El lateral, el radio base, la matriz de
-  capacidad, el tablero y el calendario no se han visto renderizados.
-- **Sin push de la tanda de tokens**: los commits de `c4e0c42` a `fc2be5e` estan
-  en local; `origin/Main` esta en `3e21619`.
-- La cabecera de semana en una linea ensancha la columna (~128 px): a 1440 px la
-  tabla ya no cabe entera y hace scroll horizontal. A 1920 px si cabe. Si molesta,
-  el ajuste minimo es `px-1` en la cabecera o el rango a `text-[9px]`.
-- Sin tocar, anotado para cuando se quiera:
-  - `--cp-lateral-hover-opacidad`, `--cp-lateral-activo-fondo-opacidad` y
-    `--cp-lateral-activo-borde-opacidad` no los consume nadie (las clases
-    llevan el opaco a pelo): tokens muertos.
-  - `carga-media-fondo` y `carga-capacidad-desconocida-fondo` comparten relleno
-    (slate-100); se separan por el borde, la barra y el texto. Si el relleno
-    tiene que seguir portando senal, la salida es de borde
-    (`--cp-carga-capacidad-desconocida-borde` a slate-400), no de fondo.
-  - Quedan clases `white` de Tailwind en `DayDetail.vue` (`bg-white/20`,
-    `bg-white/10`, `border-white/40`): velos alfa, no colores de estado.
-  - Hay tres "fecha corta" distintas en el frontend (`ganttColumns.js`,
-    `MyWorkView.vue`, `PanelView.vue`): el tablero reutiliza
-    `shortMonthName` de `utils/month.js` en vez de anadir una cuarta.
-  - `CALENDAR_METRICS` no lo importa nadie (ver arriba).
-- Siguiente por el mismo camino: la vista de proyecto (`ProjectSummaryView`) y
-  la de Personas, si siguen pidiendo.
-- Opcionales sin pedir: tema oscuro (infra `[data-tema]` lista), `.ics` del Gantt.
+- Revisar las capturas de `frontend/docs/capturas/` (generadas con
+  `frontend/scripts/capturar.mjs`) y decidir si el aspecto de los desplegables y
+  del panel lateral es el que se quiere.
+- Commit local de la tanda (sin push), si el usuario lo pide.
+- Unificar `AppIcon.vue` con `lucide-vue-next`, si se decide en otra tanda.
+- Sin tocar: los 3 tests de `SettingsView.spec.js` que fallan por un fixture
+  caducado por fecha (el festivo esta fijado en `2026-11-02` y la vista
+  muestra el mes en curso). Preexistentes, no de esta tanda.
+- Anotado: `borderRadius.sm/md/lg` de Tailwind ahora valen
+  `--cp-radio-control` y sus restas. Afecta a los 5 usos de `rounded-sm` del
+  proyecto (leyenda de `LaborMonthGrid` y los fantasmas de arrastre).

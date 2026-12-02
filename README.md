@@ -120,6 +120,8 @@ de demostracion) esta mas abajo, en [Puesta en marcha](#puesta-en-marcha).
   referencia, con sus licencias.
 - [Analisis de interfaces](docs/analisis-interfaces.md): el ciclo de vida de la
   aplicacion, con el indice de capturas.
+- [Componentes de UI](docs/componentes-ui.md): el catalogo de los componentes
+  de UI disponibles en `frontend/src/components/ui/`.
 
 Lo que viene a continuacion es la documentacion tecnica: stack, control de
 acceso, motor de capacidad, estructura, modelo de datos, puesta en marcha,

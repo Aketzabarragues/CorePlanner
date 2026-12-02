@@ -7,6 +7,12 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
 
 ### Added
 
+- **frontend**: el catalogo completo de shadcn-vue en `frontend/src/components/ui/`: los 48
+  primitivos que faltaban, junto a los 10 que ya habia (58 carpetas, 379 ficheros), para
+  poder maquetar demos sin instalar primitivos bajo demanda. Traen ocho dependencias
+  nuevas: `embla-carousel-vue` (carousel), `@unovis/vue` y `@unovis/ts` (chart),
+  `vaul-vue` (drawer), `vee-validate`, `@vee-validate/zod` y `zod` (form), y
+  `vue-sonner` (sonner). El catalogo de referencia esta en `docs/componentes-ui.md`.
 - **frontend**: shadcn-vue como base de los componentes de UI. Se instalan `reka-ui`,
   `class-variance-authority`, `clsx`, `tailwind-merge`, `lucide-vue-next` y el plugin
   `tailwindcss-animate`. Los primitivos viven en `frontend/src/components/ui/` (button,
@@ -36,6 +42,14 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
   `accent`, `destructive`, `border`, `input`, `ring`), apuntando a los tokens `--cp-*`
   existentes, y los radios `lg`/`md`/`sm` pasan a valer `--cp-radio-control` y sus
   restas. Ningun color `cp-*` existente se toca.
+- **frontend**: las claves `sidebar-*` del `tailwind.config.js` apuntan a los tokens
+  `--cp-lateral-*` que ya tenia el lateral de la app (`sidebar` -> `--cp-lateral-fondo`,
+  `sidebar-foreground` -> `--cp-lateral-texto`, `sidebar-accent` ->
+  `--cp-lateral-activo-fondo`, `sidebar-border` -> `--cp-lateral-borde`), sin variables
+  nuevas.
+- **frontend**: `verify:css` escapa `^` y `=` dos veces dentro de un selector de atributo,
+  como hace el generador de CSS. Antes daba por ausentes cuatro clases
+  `data-[motion^=...]`, que en realidad si llegaban al bundle.
 - **frontend**: `lucide-vue-next` entra como dependencia de los primitivos de `ui/` (el
   chevron del desplegable, la cruz del panel) y convive con `AppIcon.vue`, que no se
   toca: unificar los dos sistemas de iconos es decision para otra tanda.

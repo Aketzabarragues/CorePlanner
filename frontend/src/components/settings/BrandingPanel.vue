@@ -128,100 +128,113 @@ async function quitarLogo(slot, etiqueta) {
       {{ error }}
     </AlertBanner>
 
-    <div class="space-y-6 p-4">
-      <!-- Aplicacion -->
-      <div>
-        <h2 class="text-cp-sm font-semibold text-texto">Aplicación</h2>
-        <div class="mt-3 flex items-start gap-4">
+    <div class="p-4">
+      <!--
+        Las dos secciones se reparten igual: una columna fija de la marca (el
+        logo o la maqueta) y una columna con los controles. La columna de la
+        marca mide lo que la maqueta del acceso (`max-w-sm`), asi las dos se
+        leen como dos bloques hermanos.
+      -->
+      <div class="grid items-start gap-x-6 gap-y-4 lg:grid-cols-[24rem_minmax(0,1fr)]">
+        <h2 class="text-cp-sm font-semibold text-texto lg:col-span-2">Aplicación</h2>
+
+        <!-- Columna de la marca: el logo de la aplicacion. -->
+        <div class="space-y-3">
           <img
             :src="branding.logoUrl ?? branding.faviconPorDefecto"
             alt="Vista previa del logo de la aplicacion"
-            class="h-16 w-16 shrink-0 rounded-control border border-borde object-contain bg-lienzo"
+            class="h-16 w-16 rounded-control border border-borde object-contain bg-lienzo"
             data-testid="logo-preview"
           />
-          <div class="min-w-0 flex-1 space-y-3">
-            <div>
-              <label for="branding-nombre" class="block text-cp-sm font-medium text-texto">
-                Nombre de la aplicación
-              </label>
-              <Input
-                id="branding-nombre"
-                v-model="nombre"
-                class="mt-1"
-                placeholder="CorePlanner"
-                data-testid="branding-nombre"
+          <p class="text-cp-xs font-medium text-texto-suave">Logo de la aplicación</p>
+          <p class="text-cp-xs text-texto-tenue">
+            PNG, JPEG, WebP o SVG. 512 KB y 1024 x 1024 px como máximo.
+          </p>
+        </div>
+
+        <!-- Columna de los controles. -->
+        <div class="min-w-0 space-y-3">
+          <div>
+            <label for="branding-nombre" class="block text-cp-sm font-medium text-texto">
+              Nombre de la aplicación
+            </label>
+            <Input
+              id="branding-nombre"
+              v-model="nombre"
+              class="mt-1 max-w-md"
+              placeholder="CorePlanner"
+              data-testid="branding-nombre"
+            />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <Button
+              :disabled="guardando"
+              class="h-9 bg-primario-fuerte text-sobre-primario"
+              data-testid="branding-guardar-nombre"
+              @click="guardarNombre"
+            >
+              Guardar nombre
+            </Button>
+            <Button
+              v-if="branding.logoUrl"
+              :disabled="guardando"
+              variant="outline"
+              class="h-9"
+              data-testid="branding-quitar-logo"
+              @click="quitarLogo('app', 'Logo de la aplicacion quitado.')"
+            >
+              Quitar logo
+            </Button>
+            <label
+              class="inline-flex cursor-pointer items-center gap-2 rounded-control border border-dashed border-borde-fuerte px-3 py-1.5 text-cp-sm font-medium text-texto-suave transition-colors hover:bg-tarjeta-suave"
+              data-testid="branding-logo-label"
+            >
+              Subir logo
+              <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp,image/svg+xml"
+                class="hidden"
+                data-testid="branding-logo-file"
+                @change="subirLogo($event, 'app', limpiarFichero)"
               />
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <Button
-                :disabled="guardando"
-                class="h-9 bg-primario-fuerte text-sobre-primario"
-                data-testid="branding-guardar-nombre"
-                @click="guardarNombre"
-              >
-                Guardar nombre
-              </Button>
-              <Button
-                v-if="branding.logoUrl"
-                :disabled="guardando"
-                variant="outline"
-                class="h-9"
-                data-testid="branding-quitar-logo"
-                @click="quitarLogo('app', 'Logo de la aplicacion quitado.')"
-              >
-                Quitar logo
-              </Button>
-            </div>
+            </label>
           </div>
         </div>
-        <label
-          class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-control border border-dashed border-borde-fuerte px-3 py-1.5 text-cp-sm font-medium text-texto-suave transition-colors hover:bg-tarjeta-suave"
-          data-testid="branding-logo-label"
-        >
-          Subir logo
-          <input
-            type="file"
-            accept="image/png,image/jpeg,image/webp,image/svg+xml"
-            class="hidden"
-            data-testid="branding-logo-file"
-            @change="subirLogo($event, 'app', limpiarFichero)"
-          />
-        </label>
-        <p class="mt-2 text-cp-xs text-texto-tenue">
-          PNG, JPEG, WebP o SVG. 512 KB y 1024 x 1024 px como máximo.
-        </p>
       </div>
 
-      <!-- Pantalla de acceso -->
-      <div>
-        <h2 class="text-cp-sm font-semibold text-texto">Pantalla de acceso</h2>
+      <!--
+        La pantalla de acceso repite el mismo reparto: su maqueta en la
+        columna de la marca y sus controles en la columna de al lado. La
+        maqueta reproduce la tarjeta real del login (misma anchura maxima
+        `max-w-sm` y mismo fondo) para que se juzgue el resultado y no una
+        maqueta mas ancha que la que se vera.
+      -->
+      <div class="mt-6 grid items-start gap-x-6 gap-y-4 border-t border-borde-suave pt-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
+        <h2 class="text-cp-sm font-semibold text-texto lg:col-span-2">
+          Pantalla de acceso
+        </h2>
 
-        <!--
-          Vista previa del acceso. Reproduce la tarjeta real del login: misma
-          anchura maxima (`max-w-sm`) y mismo fondo, para que se juzgue el
-          resultado y no una maqueta mas ancha que la que se vera.
-        -->
-        <div class="mt-3 flex justify-center">
-          <div
-            class="w-full max-w-sm space-y-4 rounded-tarjeta border border-borde bg-tarjeta px-6 py-6 shadow-tarjeta"
-            data-testid="login-preview"
-          >
-            <div class="flex flex-col items-center text-center">
-              <img
-                :src="branding.loginLogoUrl ?? branding.faviconPorDefecto"
-                alt="Vista previa del logo de la pantalla de acceso"
-                class="h-16 w-16 object-contain"
-                data-testid="login-logo-preview"
-              />
-              <h3 class="mt-4 text-cp-titulo font-semibold text-primario-fuerte">
-                {{ branding.appName }}
-              </h3>
-              <p class="mt-1 text-cp-sm text-texto-tenue">{{ branding.loginMessage }}</p>
-            </div>
+        <!-- Columna de la marca: la maqueta de la tarjeta de acceso. -->
+        <div
+          class="w-full max-w-sm space-y-4 rounded-tarjeta border border-borde bg-tarjeta px-6 py-6 shadow-tarjeta"
+          data-testid="login-preview"
+        >
+          <div class="flex flex-col items-center text-center">
+            <img
+              :src="branding.loginLogoUrl ?? branding.faviconPorDefecto"
+              alt="Vista previa del logo de la pantalla de acceso"
+              class="h-16 w-16 object-contain"
+              data-testid="login-logo-preview"
+            />
+            <h3 class="mt-4 text-cp-titulo font-semibold text-primario-fuerte">
+              {{ branding.appName }}
+            </h3>
+            <p class="mt-1 text-cp-sm text-texto-tenue">{{ branding.loginMessage }}</p>
           </div>
         </div>
 
-        <div class="mt-3 space-y-3">
+        <!-- Columna de los controles. -->
+        <div class="min-w-0 space-y-3">
           <div>
             <label for="branding-mensaje" class="block text-cp-sm font-medium text-texto">
               Mensaje de la pantalla de acceso
@@ -229,7 +242,7 @@ async function quitarLogo(slot, etiqueta) {
             <Textarea
               id="branding-mensaje"
               v-model="mensaje"
-              class="mt-1"
+              class="mt-1 max-w-md"
               placeholder="Acceso al gestor de capacidad."
               data-testid="branding-mensaje"
             />

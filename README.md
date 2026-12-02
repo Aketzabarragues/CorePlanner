@@ -78,6 +78,17 @@ o cambiando su estado, y un clic abre el detalle de la tarea.
 Lo que tiene asignado cada persona y cuanto pesa cada semana, con el aviso de
 la semana que se pasa de su capacidad.
 
+### Marca: la de la empresa, sin recompilar
+
+![La pantalla de acceso con el logo y el nombre de la empresa](docs/capturas/marca/login-logo-propio.png)
+
+El gerente sustituye el nombre y el logo desde Configuracion > Marca: la pantalla
+de acceso, el lateral y la pestana del navegador cambian de golpe. Por defecto se
+ve "CorePlanner" y una marca abstracta, pero el cliente pone la suya. El logo de
+la pantalla de acceso y su mensaje de bienvenida se configuran aparte.
+
+![La pestana Marca de la configuracion: el logo de la aplicacion y el mensaje de la pantalla de acceso](docs/capturas/marca/panel-ajustes.png)
+
 ## Arranque rapido
 
 ```bash

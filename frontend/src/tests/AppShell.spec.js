@@ -324,23 +324,6 @@ describe('AppShell', () => {
     expect(wrapper.find('[data-testid="volver-global"]').exists()).toBe(false)
   })
 
-  it('la cabecera del menu dice el espacio global', async () => {
-    const { wrapper } = await mountShell('/panel')
-
-    const contexto = wrapper.find('[data-testid="sidebar-context"]').text()
-    expect(contexto).toContain('Espacio Global')
-    expect(contexto).toContain('Toda la organización')
-  })
-
-  it('la cabecera del menu dice el proyecto y su departamento', async () => {
-    const { wrapper } = await mountShell('/projects/1/kanban')
-
-    const contexto = wrapper.find('[data-testid="sidebar-context"]').text()
-    expect(contexto).toContain('Proyecto')
-    expect(contexto).toContain('Linea Pasteurizadora SIVE')
-    expect(contexto).toContain('Automatización & SCADA')
-  })
-
   it('cada entrada del menu lleva a su vista', async () => {
     const { wrapper } = await mountShell()
 
@@ -359,15 +342,6 @@ describe('AppShell', () => {
     const menu = lateralDe(wrapper).text()
     expect(menu).not.toContain('Administración')
     expect(linkTo(wrapper, 'Configuración')).toBeUndefined()
-  })
-
-  it('en un proyecto la cabecera muestra su nombre y su departamento', async () => {
-    const { wrapper } = await mountShell('/projects/1/kanban')
-
-    const cabecera = lateralDe(wrapper).text()
-    expect(cabecera).toContain('Proyecto')
-    expect(cabecera).toContain('Linea Pasteurizadora SIVE')
-    expect(cabecera).toContain('Automatización & SCADA')
   })
 
   it('el rol de empresa aparece en la tarjeta de usuario', async () => {
@@ -453,16 +427,12 @@ describe('AppShell', () => {
     expect(configuracion.attributes('data-active')).toBe('true')
   })
 
-  it('la barra no lleva migas de pan: el contexto queda en el lateral', async () => {
+  it('la barra no lleva migas de pan', async () => {
     const { wrapper } = await mountShell('/projects/1/kanban')
 
     expect(wrapper.find('header nav').exists()).toBe(false)
     const barra = wrapper.find('header').text()
     expect(barra).not.toContain('Tablero')
-
-    const lateral = wrapper.find('[data-testid="sidebar-context"]').text()
-    expect(lateral).toContain('Automatización & SCADA')
-    expect(lateral).toContain('Linea Pasteurizadora SIVE')
   })
 
   it('sin proyecto la barra no lleva el nombre de proyecto', async () => {
@@ -503,9 +473,6 @@ describe('AppShell', () => {
     expect(menu).toContain('Resumen')
     expect(menu).toContain('Tablero')
     expect(menu).not.toContain('Configuración')
-
-    const contexto = wrapper.find('[data-testid="sidebar-context"]').text()
-    expect(contexto).toContain('Red de tuberias linea 2')
   })
 
   it('volver a vista global desde la capacidad lleva sin filtro', async () => {

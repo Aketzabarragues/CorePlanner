@@ -71,11 +71,6 @@ const currentProject = computed(
     store.projects.find((project) => String(project.id) === String(projectId.value)) ?? null,
 )
 
-const department = computed(
-  () =>
-    store.departments.find((item) => item.id === currentProject.value?.department_id) ?? null,
-)
-
 const userDepartment = computed(
   () => store.departments.find((item) => item.id === auth.user?.department_id) ?? null,
 )
@@ -265,9 +260,20 @@ watch(
       <!--
         `group-data-[collapsible=icon]:*` apunta al ancestro con
         `data-collapsible`: el atributo no esta en este elemento.
+
+        El alto va fijo en los dos estados: expandido la cabecera es una fila
+        y colapsado una columna con el boton debajo de la marca, asi que sin
+        un alto fijo la cabecera saltaria al colapsar y el menu de abajo daria
+        un bote. El alto es el que ocupa la columna (marca 32 px + separacion
+        8 px + boton 24 px + aire 2 x 12 px), que es el mayor de los dos
+        estados.
+
+        `items-start` alinea la marca al borde superior en los dos estados: en
+        columna el centro dejaria el logo a media altura y el boton debajo
+        descentrado, y la marca cambiaria de sitio al colapsar.
       -->
       <SidebarHeader
-        class="flex-row items-center gap-2 px-4 py-0 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:px-2"
+        class="h-[88px] flex-row items-start gap-2 px-4 py-3 group-data-[collapsible=icon]:h-[88px] group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:py-3"
       >
         <span
           class="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-primario text-cp-xs font-bold text-sobre-primario"
@@ -290,35 +296,6 @@ watch(
           </span>
         </button>
       </SidebarHeader>
-
-      <!--
-        Tarjeta de contexto: que espacio se esta viendo. Colapsado se queda la
-        pastilla con su borde y su fondo, pero su texto no cabe en el riel de
-        64 px: se oculta, y no se trunca a "T...".
-      -->
-      <div class="px-3 py-3 group-data-[collapsible=icon]:px-2" data-testid="sidebar-context">
-        <div class="rounded-xl border border-lateral-borde bg-lateral-hover/40 px-2.5 py-2">
-          <p
-            class="text-cp-micro font-semibold text-lateral-titulo-seccion group-data-[collapsible=icon]:hidden"
-          >
-            {{ enProyecto ? 'Proyecto' : 'Espacio Global' }}
-          </p>
-          <p
-            class="mt-0.5 truncate text-cp-sm font-medium text-texto-inverso group-data-[collapsible=icon]:hidden"
-          >
-            {{ currentProject?.name ?? 'Toda la organización' }}
-          </p>
-          <p
-            class="truncate text-cp-xs text-lateral-texto-tenue group-data-[collapsible=icon]:hidden"
-          >
-            {{
-              enProyecto
-                ? (department?.name ?? 'Sin departamento')
-                : 'Consolidado de todos los proyectos'
-            }}
-          </p>
-        </div>
-      </div>
 
       <SidebarContent class="px-3 py-3">
         <nav class="space-y-5">

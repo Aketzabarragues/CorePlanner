@@ -1,4 +1,5 @@
 import defaultTheme from 'tailwindcss/defaultTheme'
+import tailwindcssAnimate from 'tailwindcss-animate'
 
 /** @type {import('tailwindcss').Config} */
 export default {
@@ -91,6 +92,41 @@ export default {
         'carga-sobrecarga-alta-texto': 'rgb(var(--cp-carga-sobrecarga-alta-texto) / <alpha-value>)',
         'carga-sobrecarga-alta-barra': 'rgb(var(--cp-carga-sobrecarga-alta-barra) / <alpha-value>)',
         'carga-sobrecarga-alta-borde': 'rgb(var(--cp-carga-sobrecarga-alta-borde) / <alpha-value>)',
+        /* shadcn-vue: nombres en ingles que espera el CLI. Apuntan a los mismos
+           tokens --cp-*; no duplican ni renombran la paleta existente. */
+        background: 'rgb(var(--cp-lienzo) / <alpha-value>)',
+        foreground: 'rgb(var(--cp-texto) / <alpha-value>)',
+        card: {
+          DEFAULT: 'rgb(var(--cp-tarjeta) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-texto) / <alpha-value>)',
+        },
+        popover: {
+          DEFAULT: 'rgb(var(--cp-tarjeta) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-texto) / <alpha-value>)',
+        },
+        primary: {
+          DEFAULT: 'rgb(var(--cp-primario) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-sobre-primario) / <alpha-value>)',
+        },
+        secondary: {
+          DEFAULT: 'rgb(var(--cp-tarjeta-suave) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-texto) / <alpha-value>)',
+        },
+        muted: {
+          DEFAULT: 'rgb(var(--cp-tarjeta-suave) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-texto-suave) / <alpha-value>)',
+        },
+        accent: {
+          DEFAULT: 'rgb(var(--cp-primario-suave) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-texto-marca) / <alpha-value>)',
+        },
+        destructive: {
+          DEFAULT: 'rgb(var(--cp-peligro-punto) / <alpha-value>)',
+          foreground: 'rgb(var(--cp-sobre-primario) / <alpha-value>)',
+        },
+        border: 'rgb(var(--cp-borde) / <alpha-value>)',
+        input: 'rgb(var(--cp-borde) / <alpha-value>)',
+        ring: 'rgb(var(--cp-foco) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['var(--cp-fuente-sans)', ...defaultTheme.fontFamily.sans],
@@ -113,6 +149,10 @@ export default {
         control: 'var(--cp-radio-control)',
         pastilla: 'var(--cp-radio-pastilla)',
         avatar: 'var(--cp-radio-avatar)',
+        /* shadcn-vue: lg/md/sm en el mismo radio de control. */
+        lg: 'var(--cp-radio-control)',
+        md: 'calc(var(--cp-radio-control) - 2px)',
+        sm: 'calc(var(--cp-radio-control) - 4px)',
       },
       boxShadow: {
         tarjeta: 'var(--cp-sombra-tarjeta)',
@@ -123,5 +163,5 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [tailwindcssAnimate],
 }

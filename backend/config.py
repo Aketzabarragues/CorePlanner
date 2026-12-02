@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     app_name: str = "CorePlanner"
     api_prefix: str = "/api"
 
+    # Raiz de los ficheros subidos; los logos de marca van en uploads/branding/.
+    uploads_dir: Path = BACKEND_DIR / "uploads"
+
     # sqlite+aiosqlite en desarrollo, postgresql+asyncpg en produccion.
     # La ruta por defecto es absoluta para que el servidor y el seed
     # apunten al mismo fichero con independencia del directorio actual.

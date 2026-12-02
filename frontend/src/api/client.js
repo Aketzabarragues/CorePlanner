@@ -31,7 +31,11 @@ function extractErrorDetail(payload, status) {
  * calendario iCal del proyecto.
  */
 async function fetchApi(path, { token, ...options } = {}) {
-  const headers = { 'Content-Type': 'application/json', ...(options.headers ?? {}) }
+  // Sin `Content-Type` fijo en multipart: el navegador pone el boundary.
+  const headers = {
+    ...(options.body instanceof FormData ? {} : { 'Content-Type': 'application/json' }),
+    ...(options.headers ?? {}),
+  }
   if (token) headers.Authorization = `Bearer ${token}`
 
   const response = await fetch(`${API_BASE}${path}`, { ...options, headers })
@@ -409,4 +413,23 @@ export const tasksApi = {
     remove: (token, taskId, itemId) =>
       apiFetch(`/tasks/${taskId}/checklist/${itemId}`, { method: 'DELETE', token }),
   },
+}
+
+/**
+ * Marca configurable: nombre, logo de aplicacion y pantalla de acceso.
+ *
+ * La lectura es publica, sin token: la marca se ve antes de entrar. Las
+ * escrituras son del gerente; la subida de logo va en multipart, campo `file`.
+ */
+export const brandingApi = {
+  get: () => apiFetch('/branding'),
+  update: (token, payload) =>
+    apiFetch('/branding', { method: 'PATCH', token, body: JSON.stringify(payload) }),
+  uploadLogo: (token, file, slot = 'app') => {
+    const form = new FormData()
+    form.append('file', file)
+    return apiFetch(`/branding/logo?slot=${slot}`, { method: 'POST', token, body: form })
+  },
+  removeLogo: (token, slot = 'app') =>
+    apiFetch(`/branding/logo?slot=${slot}`, { method: 'DELETE', token }),
 }

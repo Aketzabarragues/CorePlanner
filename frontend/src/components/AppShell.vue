@@ -31,11 +31,13 @@ import {
   SidebarProvider,
 } from './ui/sidebar'
 import { useAuthStore } from '../stores/auth'
+import { useBrandingStore } from '../stores/branding'
 import { useProjectsStore } from '../stores/projects'
 import { useToastStore } from '../stores/toast'
 import { GLOBAL_SECTIONS, PROJECT_SECTIONS, projectStatus } from '../utils/navigation'
 
 const auth = useAuthStore()
+const branding = useBrandingStore()
 const store = useProjectsStore()
 const toast = useToastStore()
 const route = useRoute()
@@ -275,13 +277,38 @@ watch(
       <SidebarHeader
         class="h-[88px] flex-row items-start gap-2 px-4 py-3 group-data-[collapsible=icon]:h-[88px] group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:px-2 group-data-[collapsible=icon]:py-3"
       >
+        <!--
+          Marca de la aplicacion: logo propio si lo hay, badge con la
+          inicial si solo hay nombre, y la marca por defecto
+          (`public/favicon.svg`) si no hay ninguna de las dos.
+
+          `shrink-0` mantiene la marca en su tamano de 32 px en la fila del
+          estado expandido; `object-contain` impide que se deforme si el
+          navegador la escala. Al colapsar el riel el texto se oculta y la
+          marca se queda sola, en el mismo sitio: no desborda ni se descentra.
+
+          El `alt` va vacio a proposito: la marca ya tiene su texto al lado.
+        -->
+        <img
+          v-if="branding.logoUrl"
+          :src="branding.logoUrl"
+          alt=""
+          class="h-8 w-8 shrink-0 object-contain"
+        />
         <span
+          v-else-if="branding.nombrePropio"
           class="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-primario text-cp-xs font-bold text-sobre-primario"
+          aria-hidden="true"
+          >{{ branding.inicial }}</span
         >
-          CP
-        </span>
+        <img
+          v-else
+          src="/favicon.svg"
+          alt=""
+          class="h-8 w-8 shrink-0 object-contain"
+        />
         <span class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-          <span class="block truncate text-cp-base font-semibold tracking-tight text-texto-inverso">CorePlanner</span>
+          <span class="block truncate text-cp-base font-semibold tracking-tight text-texto-inverso">{{ branding.appName }}</span>
           <span class="block font-mono text-cp-xs leading-tight text-lateral-texto-tenue">v0.1</span>
         </span>
         <button

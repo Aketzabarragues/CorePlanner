@@ -2814,3 +2814,34 @@ El calendario deja de ser un par de componentes que pintan una tabla y pasa a se
 - **El calendario por persona**: el color de la tarea ya dice quien la lleva.
 - **Arrastre tactil**: la primera entrega es de escritorio.
 - **El backend**: no cambia. El calendario sigue leyendo el feed del Gantt y los dias no laborables.
+
+## 63. Marca configurable de la organizacion
+
+El nombre y la marca de la aplicacion son de la empresa, no del producto: el gerente los sustituye desde Configuracion > Marca, sin recompilar. Por defecto se ve "CorePlanner" y una marca grafica abstracta; el distintivo "CP" se retira del producto por ambiguedad.
+
+### Que entra
+
+- `OrganizationBranding` (nuevo): una fila unica de la marca, con `id` siempre 1. Guarde el nombre de la aplicacion, el fichero del logo, el fichero del logo de la pantalla de acceso y el mensaje de acceso. Un campo a `NULL` significa "usa el valor por defecto".
+- `GET /api/branding`: **la unica ruta publica que expone datos de la organizacion**, porque la pantalla de acceso la necesita antes de autenticar. Devuelve exactamente cuatro campos (`app_name`, `logo_url`, `login_logo_url`, `login_message`) y nada mas: cualquier otro dato de la organizacion que se colara ahi seria publico. (El catalogo de competencias y los dias no laborables tambien se leen sin token, pero no dicen quien es quien ni dan acceso a nada.)
+- `PATCH /api/branding`, `POST /api/branding/logo` y `DELETE /api/branding/logo`: del gerente. El PATCH es parcial (lo ausente no se toca; el vacio y el null explicito limpian). El logo va en `slot=app` o `slot=login`.
+- `backend/services/branding.py`: la validacion pura. El tipo se decide por los **primeros bytes** del fichero, nunca por la extension ni por el `Content-Type` que envia el cliente: los dos los puede falsificar quien sube. Sin Pillow y sin dependencias nuevas: las dimensiones se leen de la cabecera.
+- Limites del logo: **512 KB** y **1024 x 1024 px**. El SVG solo tiene limite de peso, y se rechazan los que declaran `<!DOCTYPE` o `<!ENTITY`.
+- `backend/uploads/branding/`, fuera del control de versiones: escritura atomica, nombre fijo por ranura (`logo.<ext>`, `login.<ext>`) y sin ficheros huerfanos al cambiar de extension. La URL lleva el `mtime` como cache-busting.
+- `frontend/src/stores/branding.js`: la marca del cliente. Se carga sin token y sin bloquear el primer pintado; si la peticion falla, se conservan los valores por defecto.
+- `frontend/src/components/settings/BrandingPanel.vue` y la pestana "Marca" de Configuracion (solo del gerente): nombre, logo de la aplicacion, logo y mensaje de la pantalla de acceso.
+- `frontend/public/favicon.svg`: la marca por defecto, un glifo abstracto de carga por semana, sin letras.
+
+### Decisiones tomadas
+
+1. **El tipo del fichero se decide por los bytes, no por lo que dice el cliente.** La extension y el `Content-Type` los puede escribir cualquiera: un ejecutable renombrado a `.png` con `Content-Type: image/png` se rechaza. El motivo del rechazo va en el `detail` del 422, en espanol.
+2. **La marca se decide en un solo sitio y en un solo orden**: logo propio, si no badge con la inicial del nombre, si no la marca por defecto. Los tres sitios (lateral, pantalla de acceso y pestana del navegador) aplican la misma regla.
+3. **El GET publico expone cuatro campos y nada mas.** Es la unica ruta sin token que expone datos de la organizacion: ampliar su respuesta es ampliar lo que se ve sin entrar.
+4. **La pantalla de acceso tiene su propio logo y su propio mensaje.** El logo de acceso cae al de la aplicacion cuando no hay uno propio. Los colores, fondos y plantillas del login quedan fuera: la personalizacion es de la marca, no del tema.
+5. **Los ficheros servidos desde `/uploads` llevan `Content-Security-Policy: sandbox` y `nosniff`.** Un SVG servido desde el propio origen podria ejecutar scripts si se abriera directamente: con la cabecera, no.
+6. **El nombre y el mensaje se limpian con el vacio explicito.** El vacio y el `null` explicito borran el texto; lo ausente no toca nada.
+
+### Que no entra
+
+- **Multi-organizacion**: la marca es de la empresa, y hay una sola fila.
+- **Colores, tipografias o fondos propios del login**: es una personalizacion del tema, no de la marca.
+- **Registro en la bitacora de actividad**: la marca no se audita.

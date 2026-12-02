@@ -7,6 +7,27 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
 
 ### Added
 
+- **marca**: nombre, logo de la aplicacion y logo y mensaje de la pantalla de acceso
+  configurables por el gerente desde Configuracion > Marca, sin recompilar. El backend
+  gana `OrganizationBranding` (fila unica, id=1; un campo a `NULL` significa "usa el
+  valor por defecto"), el servicio puro `backend/services/branding.py` y el router
+  `backend/api/branding.py`. `GET /api/branding` es **la unica ruta sin token que expone
+  datos de la organizacion**:
+  la pantalla de acceso la necesita antes de autenticar, asi que devuelve exactamente
+  cuatro campos y nada mas. El tipo del logo se decide por los **primeros bytes** del
+  fichero, nunca por la extension ni por el `Content-Type` del cliente (los dos los
+  puede falsificar quien sube): sin Pillow y sin dependencias nuevas, las dimensiones se
+  leen de la cabecera. Limites de 512 KB y 1024 x 1024 px. Los ficheros van en
+  `backend/uploads/branding/`, con escritura atomica y nombre fijo por ranura, y se
+  sirven desde `/uploads` con `Content-Security-Policy: sandbox` y `nosniff`, para que
+  un SVG same-origin no pueda ejecutar scripts. En el frontend: `stores/branding.js`
+  (carga sin token, sin bloquear el primer pintado y con los valores por defecto si
+  falla), `brandingApi`, la pestana "Marca" de Configuracion con su panel, y la regla
+  unica de pintado en el lateral y en el acceso (logo propio, si no badge con la
+  inicial del nombre, si no la marca por defecto).
+- **frontend**: `frontend/public/favicon.svg`, la marca por defecto: un glifo abstracto
+  de carga por semana, sin letras. El distintivo "CP" se retira del producto por
+  ambiguedad.
 - **frontend**: el catalogo completo de shadcn-vue en `frontend/src/components/ui/`: los 48
   primitivos que faltaban, junto a los 10 que ya habia (58 carpetas, 379 ficheros), para
   poder maquetar demos sin instalar primitivos bajo demanda. Traen ocho dependencias

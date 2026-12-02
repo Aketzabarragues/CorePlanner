@@ -9,6 +9,7 @@ import router from './router'
 // Gantt, que se compilan con su propio codigo.
 import './assets/gantt.css'
 import { useAuthStore } from './stores/auth'
+import { useBrandingStore } from './stores/branding'
 
 const app = createApp(App).use(createPinia()).use(router)
 
@@ -17,3 +18,8 @@ const app = createApp(App).use(createPinia()).use(router)
 setSessionRefresher(() => useAuthStore().refresh())
 
 app.mount('#app')
+
+// La marca carga sin bloquear el primer pintado y sin esperar: mientras
+// llega, se ven el nombre y el favicon por defecto. El store aplica el
+// titulo y el favicon al documento cuando cambian (ver branding.js).
+useBrandingStore().load()

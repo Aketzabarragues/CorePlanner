@@ -5,6 +5,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import LoginView from '../views/LoginView.vue'
 import { useAuthStore } from '../stores/auth'
+import { useBrandingStore } from '../stores/branding'
 
 const Empty = { render: () => null }
 
@@ -41,7 +42,7 @@ async function mountLogin(path = '/login') {
   await router.isReady()
   const wrapper = mount(LoginView, { global: { plugins: [pinia, router] } })
   await flushPromises()
-  return { wrapper, router }
+  return { wrapper, router, pinia }
 }
 
 describe('LoginView', () => {
@@ -140,5 +141,42 @@ describe('LoginView', () => {
     await flushPromises()
 
     expect(wrapper.text()).toContain('Credenciales invalidas')
+  })
+
+  it('sin marca propia pinta la marca por defecto y el texto por defecto', async () => {
+    const { wrapper } = await mountLogin()
+
+    expect(wrapper.find('img').attributes('src')).toBe('/favicon.svg')
+    expect(wrapper.find('h1').text()).toBe('CorePlanner')
+    expect(wrapper.text()).toContain('Acceso al gestor de capacidad.')
+  })
+
+  it('con logo propio de acceso pinta ese logo', async () => {
+    const { wrapper, pinia } = await mountLogin()
+    useBrandingStore(pinia).loginLogoUrlProp = '/uploads/branding/login.webp?v=7'
+    await flushPromises()
+
+    expect(wrapper.find('img').attributes('src')).toBe('/uploads/branding/login.webp?v=7')
+  })
+
+  it('con nombre propio y sin logo pinta la inicial en un badge', async () => {
+    const { wrapper, pinia } = await mountLogin()
+    useBrandingStore(pinia).appNameProp = 'Planta Norte'
+    await flushPromises()
+
+    expect(wrapper.find('img').exists()).toBe(false)
+    expect(wrapper.find('h1').text()).toBe('Planta Norte')
+    // El badge lleva solo la inicial del nombre, no el nombre entero.
+    expect(wrapper.find('span.rounded-control').text()).toBe('P')
+  })
+
+  it('con nombre propio pinta el mensaje de acceso configurado', async () => {
+    const { wrapper, pinia } = await mountLogin()
+    const branding = useBrandingStore(pinia)
+    branding.appNameProp = 'Planta Norte'
+    branding.loginMessageProp = 'Acceso al planificador de planta.'
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Acceso al planificador de planta.')
   })
 })

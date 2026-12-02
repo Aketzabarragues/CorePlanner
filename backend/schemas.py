@@ -1240,3 +1240,27 @@ class LaborCalendarOut(BaseModel):
 
     days: list[LaborDayOut] = []
     impact: list[CapacityImpactOut] = []
+
+
+class BrandingOut(BaseModel):
+    """Marca de la organizacion, publica.
+
+    Solo los cuatro campos que la pantalla de acceso y el armazon pintan;
+    las URLs de logo salen de la base de datos y el fichero en disco.
+    """
+
+    app_name: str | None
+    logo_url: str | None
+    login_logo_url: str | None
+    login_message: str | None
+
+
+class BrandingUpdate(BaseModel):
+    """Cambios parciales de la marca.
+
+    Solo se aplica lo que viene en el body: lo ausente no se toca, y el vacio
+    explicito limpia el texto.
+    """
+
+    app_name: str | None = Field(default=None, max_length=60)
+    login_message: str | None = Field(default=None, max_length=200)

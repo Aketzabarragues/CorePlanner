@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!--
+    Marca por defecto: glifo abstracto de planificacion de capacidad.
+    Tres barras horizontales de longitudes distintas (carga por semana) sobre un
+    cuadrado de esquinas redondeadas en el azul de marca (#0064B4).
+
+    Sin letras ni iniciales: el distintivo "CP" se retira del producto.
+
+    Legibilidad: el fondo es opaco y ocupa todo el lienzo, asi que el glifo se
+    lee sobre cualquier fondo (el lateral oscuro, la tarjeta clara). Las barras
+    miden 4.5 unidades de alto (2.25 px a escala 16) y los huecos 1.5 unidades,
+    con trazo grueso y contraste alto para que se lean a 16 px y a 32 px.
+  -->
+  <rect x="0" y="0" width="32" height="32" rx="7" fill="#0064B4"/>
+  <g fill="#ffffff">
+    <rect x="6" y="8" width="20" height="4.5" rx="1.5"/>
+    <rect x="6" y="14" width="13" height="4.5" rx="1.5"/>
+    <rect x="6" y="20" width="7" height="4.5" rx="1.5"/>
+  </g>
+</svg>

@@ -5,6 +5,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import AppShell from '../components/AppShell.vue'
 import { useAuthStore } from '../stores/auth'
+import { useBrandingStore } from '../stores/branding'
 import { useToastStore } from '../stores/toast'
 
 const Empty = { render: () => null }
@@ -154,7 +155,7 @@ async function mountShell(path = '/capacity', options = {}) {
   await flushPromises()
   await flushPromises()
   await flushPromises()
-  return { wrapper, router }
+  return { wrapper, router, pinia }
 }
 
 /**
@@ -194,6 +195,35 @@ describe('AppShell', () => {
 
     expect(wrapper.text()).toContain('CorePlanner')
     expect(wrapper.text()).toContain('v0.1')
+  })
+
+  it('sin marca propia pinta la marca por defecto', async () => {
+    const { wrapper } = await mountShell()
+
+    const imagen = lateralDe(wrapper).find('img')
+    expect(imagen.exists()).toBe(true)
+    expect(imagen.attributes('src')).toBe('/favicon.svg')
+  })
+
+  it('con logo propio pinta el logo de la aplicacion', async () => {
+    const { wrapper, pinia } = await mountShell()
+    useBrandingStore(pinia).logoUrl = '/uploads/branding/logo.svg?v=3'
+    await flushPromises()
+
+    const imagen = lateralDe(wrapper).find('img')
+    expect(imagen.attributes('src')).toBe('/uploads/branding/logo.svg?v=3')
+  })
+
+  it('con nombre propio y sin logo pinta la inicial en un badge', async () => {
+    const { wrapper, pinia } = await mountShell()
+    useBrandingStore(pinia).appNameProp = 'Planta Norte'
+    await flushPromises()
+
+    const lateral = lateralDe(wrapper)
+    expect(lateral.text()).toContain('Planta Norte')
+    expect(lateral.find('img').exists()).toBe(false)
+    // El badge lleva solo la inicial del nombre, no el nombre entero.
+    expect(lateral.find('span.rounded-control').text()).toBe('P')
   })
 
   it('el menu global agrupa las vistas en cuatro grupos', async () => {

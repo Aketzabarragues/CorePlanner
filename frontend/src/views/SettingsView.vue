@@ -25,6 +25,7 @@ import {
   skillsApi,
 } from '../api/client'
 import AsyncState from '../components/common/AsyncState.vue'
+import BrandingPanel from '../components/settings/BrandingPanel.vue'
 import CapacityPolicyPanel from '../components/settings/CapacityPolicyPanel.vue'
 import DepartmentsPanel from '../components/settings/DepartmentsPanel.vue'
 import LaborCalendarPanel from '../components/settings/LaborCalendarPanel.vue'
@@ -46,6 +47,7 @@ const TABS = [
   { name: 'roles', label: 'Roles' },
   { name: 'skills', label: 'Competencias' },
   { name: 'policies', label: 'Política de capacidad' },
+  { name: 'branding', label: 'Marca' },
 ]
 
 /** El calendario laboral se lee desde cualquier rol; el resto es del gerente. */
@@ -266,6 +268,7 @@ watch(
         :people="people"
         @saved="load"
       />
+      <BrandingPanel v-else-if="currentTab.name === 'branding'" />
     </AsyncState>
   </div>
 </template>

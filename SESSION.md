@@ -1,83 +1,92 @@
 # SESSION.md
 
-Estado de la sesion: **catalogo completo de shadcn-vue** (58 primitivos instalados).
+Estado de la sesion: **marca configurable de la organizacion** (nombre, logo de la
+aplicacion y logo/mensaje de la pantalla de acceso).
 
-Tanda anterior, ya publicada: la integracion de shadcn-vue como base de los
-componentes de UI y la migracion de los 7 componentes propios a envoltorios.
+Tanda anterior, ya publicada: el catalogo completo de shadcn-vue (58 primitivos
+instalados) y la migracion de los 7 componentes propios a envoltorios.
 
 ## 1) Objetivo actual
 
-Tener el catalogo completo de primitivos de shadcn-vue en
-`frontend/src/components/ui/`, para poder maquetar demos de vistas sin instalar
-cada primitivo bajo demanda. No es una tanda de migracion: los componentes
-propios que quedan por migrar (`ModalDialog`, `ToastHost`, `ContextMenu`,
-`SegmentedControl`, `AppShell`) son otra tanda.
+Que el nombre y la marca de la aplicacion sean de la empresa y los sustituya el
+gerente desde Configuracion > Marca, sin recompilar. Por defecto "CorePlanner" y
+una marca grafica abstracta: **el distintivo "CP" se retira del producto** por
+ambiguedad.
 
-Fuera de alcance: unificar `AppIcon.vue` con `lucide-vue-next`.
+Fuera de alcance: colores, tipografias o fondos propios de la pantalla de acceso
+(eso es personalizacion del tema, no de la marca).
 
 ## 2) Cambios realizados
 
-### Los 48 primitivos que faltaban
+### Backend
 
-El catalogo vigente son 68 entradas en el registro de shadcn-vue, de las que 58
-tienen implementacion y 10 devuelven 404. Con los 10 que ya habia, `ui/` queda
-con 58 carpetas y 379 ficheros.
+- `backend/models.py`: `OrganizationBranding`, fila unica con `id` siempre 1
+  (`CheckConstraint("id = 1")`). Campos: `app_name`, `logo_filename`,
+  `login_logo_filename`, `login_message`. A `NULL` = valor por defecto.
+- `backend/services/branding.py` (nuevo): validacion pura. El tipo se decide por
+  los **primeros bytes**, nunca por la extension ni por el `Content-Type` del
+  cliente. Sin Pillow: las dimensiones se leen de la cabecera (IHDR del PNG, SOF
+  del JPEG, VP8X/VP8/VP8L del WebP). El SVG se parsea y se rechazan los que
+  declaran `<!DOCTYPE` o `<!ENTITY`. Limites: `LOGO_PESO_MAX = 512 KB`,
+  `LOGO_LADO_MAX = 1024 px`.
+- `backend/services/branding_repository.py` (nuevo): la fila, los textos por
+  partes y los ficheros. Escritura atomica (temporal + `os.replace`), nombre fijo
+  por ranura (`logo.<ext>`, `login.<ext>`), sin huerfanos al cambiar de extension y
+  retirada del fichero si el commit falla. URL con el `mtime` como cache-busting.
+- `backend/api/branding.py` (nuevo): `GET` **publico** (la unica ruta sin token que
+  expone datos de la organizacion, con cuatro campos exactos), `PATCH`, `POST /logo` y
+  `DELETE /logo` con `require_manager()` y `slot=app|login`.
+- `backend/main.py`: `StaticFilesSeguridad` sirve `/uploads` con
+  `Content-Security-Policy: sandbox` y `nosniff` (para que un SVG same-origin no
+  ejecute scripts). El directorio se crea antes del mount, que lo exige.
+- `backend/config.py`: `uploads_dir` (`COREPLANNER_UPLOADS_DIR`).
+- `backend/tests/test_branding.py` (nuevo): 12 pruebas.
 
-Instalados con el CLI (`npx shadcn-vue@latest add ... --yes --overwrite`), que
-respeta `components.json` y genera JavaScript. Adaptationes dentro de `ui/`:
-sintaxis de Tailwind v3 en vez de v4, `shadow-xs` -> `shadow-sm`, `text-md` ->
-`text-base`, grupos nombrados y `@container` fuera (no existen en v3.4), y las
-animaciones de `collapsible` adaptadas a las que trae `tailwindcss-animate`.
+### Frontend
 
-### Dependencias nuevas (8)
-
-`embla-carousel-vue` (carousel), `@unovis/vue` + `@unovis/ts` (chart),
-`vaul-vue` (drawer), `vee-validate` + `@vee-validate/zod` + `zod` (form) y
-`vue-sonner` (sonner). El resto solo usa `reka-ui` y `@vueuse/core`, que ya
-estaban.
-
-### Configuracion
-
-- `frontend/tailwind.config.js`: claves `sidebar`, `sidebar-foreground`,
-  `sidebar-primary/-foreground`, `sidebar-accent/-foreground`, `sidebar-border` y
-  `sidebar-ring`, apuntando a los tokens `--cp-lateral-*` que ya tenia el lateral
-  de la app. Sin variables nuevas.
-- `frontend/scripts/verify-css.mjs`: `escapeClassName` escapa `^` y `=` dos veces
-  dentro de un selector de atributo, como hace el generador de CSS. Antes daba
-  por ausentes cuatro clases `data-[motion^=...]`.
-
-### Documentacion
-
-- `docs/componentes-ui.md`: la chuleta del catalogo, con una linea por
-  componente y las dependencias nuevas. Referenciado desde el README.
-- `.operator/specs/shadcn-vue.md`: el catalogo completo, lo que no tiene
-  implementacion, los limites de reka y la laguna del guard.
-- `CHANGELOG.md` y `SESSION.md` actualizados.
+- `frontend/src/stores/branding.js` (nuevo): la marca del cliente. `load()` va
+  sin token y no bloquea el primer pintado; si falla, se conservan los valores por
+  defecto. `aplicarADocumento()` fija el titulo de la pestana y el favicon.
+- `frontend/src/api/client.js`: `brandingApi` y, en `fetchApi`, no se fija
+  `Content-Type` cuando el cuerpo es `FormData` (el navegador pone el boundary).
+- `frontend/src/components/settings/BrandingPanel.vue` (nuevo) y la pestana
+  "Marca" de Configuracion (solo del gerente): nombre, logo, logo y mensaje del
+  acceso.
+- `frontend/public/favicon.svg` (nuevo): la marca por defecto, glifo abstracto de
+  carga por semana, sin letras.
+- `frontend/src/components/AppShell.vue` y `frontend/src/views/LoginView.vue`:
+  consumen el store con una sola regla de pintado (logo propio, si no badge con
+  la inicial del nombre, si no la marca por defecto).
+- `frontend/vite.config.js`: proxy de `/uploads` al backend.
+- `frontend/src/tests/branding.spec.js` y `brandingPanel.spec.js` (nuevos), mas
+  ajustes en `AppShell.spec.js` y `LoginView.spec.js`.
 
 ## 3) Decisiones tecnicas
 
-- **El catalogo se consulta por el registro** (`shadcn-vue.com/r/index.json`):
-  `shadcn-vue` no admite `--dry-run`, asi que la unica forma fiable de saber
-  que instala cada componente es leer su JSON.
-- **`sidebar` se mapea a los tokens del lateral** que ya existen
-  (`--cp-lateral-*`), en vez de inventar una familia de color nueva.
-- **Las clases `bg-*-foreground` no son un problema**: con la clave anidada
-  (`primary: { DEFAULT, foreground }`), Tailwind las genera cuando una
-  plantilla usa la clase. No hacen falta claves de primer nivel.
-- **La correccion del guard es real y acotada**: comprobada inyectando una
-  clase inexistente en una plantilla (la reporta) y restaurandola (vuelve a
-  OK). El problema es solo el escape, no el alcance.
+1. **El tipo del fichero se decide por los bytes.** La extension y el
+   `Content-Type` los falsifica quien sube.
+2. **Los limites viven en una sola constante** (`backend/services/branding.py`) y
+   el backend, el frontend y la ayuda del panel citan esos numeros.
+3. **El GET publico expone cuatro campos exactos** y nada mas: es la unica ruta
+   sin autenticacion, ampliar su respuesta es ampliar lo que se ve sin entrar.
+4. **La marca se decide en un solo orden** en los tres sitios: logo propio, si
+   no badge con la inicial, si no la marca por defecto. Una sola letra, para no
+   formar siglas no deseadas.
+5. **`/uploads` va con `sandbox` y `nosniff`**: sin eso, un SVG del gerente
+   seria un XSS almacenado de mismo origen.
+6. **PATCH parcial con tres estados**: ausente no toca, `""` limpia, `null`
+   explicito limpia. La distincion la hace `model_dump(exclude_unset=True)` en el
+   router; si se colapsa con `.get()`, el `null` explicito se pierde.
+7. **La vista previa del acceso en el panel reproduce la tarjeta real**
+   (`max-w-sm`), no una maqueta mas ancha que lo que se vera.
 
-## 4) Pendientes / siguiente paso inmediato
+## 4) Pendientes / Siguiente paso inmediato
 
-- Commit local de la tanda, si el usuario lo pide (no hay push sin orden).
-- **Laguna del guard**: `verify-css.mjs` solo recorre las plantillas `.vue`, no
-  los `index.js` donde viven las clases de los `cva`. Una clase rota dentro de
-  un `cva` pasa desapercibida. Anotado, no tocado.
-- Segunda tanda de migracion: `ModalDialog.vue`, `ToastHost.vue`,
-  `ContextMenu.vue`, `SegmentedControl.vue` y `AppShell.vue` (este ultimo, con
-  el `Sidebar` del catalogo).
-- Unificar `AppIcon.vue` con `lucide-vue-next`.
-- Sin tocar: los 3 tests de `SettingsView.spec.js` que fallan por un fixture
-  caducado por fecha (el festivo esta fijado en `2026-11-02` y la vista
-  muestra el mes en curso). Preexistentes.
+- **Sin commit**: las politicas y el commit esperan confirmacion explicita del usuario.
+- Revisar el diff completo y preparar el commit (mensaje
+  `feat(marca): nombre y logo configurables por el gerente`).
+- Opcional, fuera de alcance: `docs/capturas/` con las capturas de la marca.
+- Los 3 tests preexistentes que fallan en `SettingsView.spec.js` son por fecha
+  (`LaborCalendarPanel` muestra `currentMonthKey()`, diciembre 2026, y el mock
+  ancla los dias no laborables a noviembre 2026). Verificado en arbol limpio: no
+  los ha tocado esta tanda.

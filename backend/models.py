@@ -907,3 +907,21 @@ class LoginAttempt(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+
+
+class OrganizationBranding(Base):
+    """Marca de la organizacion: una sola fila, con id siempre 1.
+
+    NULL significa "usa el valor por defecto": el texto no esta definido y
+    el logo no esta subido.
+    """
+
+    __tablename__ = "organization_branding"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    app_name: Mapped[str | None] = mapped_column(String(60), nullable=True)
+    logo_filename: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    login_logo_filename: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    login_message: Mapped[str | None] = mapped_column(String(200), nullable=True)
+
+    __table_args__ = (CheckConstraint("id = 1", name="fila_unica"),)

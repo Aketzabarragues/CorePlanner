@@ -26,6 +26,9 @@ ENV/
 *.sqlite3
 coreplanner.db
 
+# Ficheros subidos (logos de marca)
+backend/uploads/
+
 # Tests y herramientas
 .pytest_cache/
 .ruff_cache/

@@ -4,14 +4,14 @@ import { cn } from '../lib/utils'
 
 describe('cn', () => {
   it('conserva tamaño y color de texto, que no son el mismo grupo', () => {
-    // Con twMerge plano, text-cp-sm se clasifica como color y cae.
-    expect(cn('text-cp-sm', 'text-foreground')).toBe('text-cp-sm text-foreground')
+    // twMerge distingue tamaño (text-sm) de color de texto (text-foreground).
+    expect(cn('text-sm', 'text-foreground')).toBe('text-sm text-foreground')
   })
 
   it('dentro de un grupo gana la ultima clase', () => {
-    expect(cn('text-cp-micro', 'text-cp-sm')).toBe('text-cp-sm')
-    expect(cn('rounded-avatar', 'rounded-pastilla')).toBe('rounded-pastilla')
-    expect(cn('shadow-tarjeta', 'shadow-flotante')).toBe('shadow-flotante')
+    expect(cn('text-xs', 'text-sm')).toBe('text-sm')
+    expect(cn('rounded-lg', 'rounded-full')).toBe('rounded-full')
+    expect(cn('shadow-sm', 'shadow-lg')).toBe('shadow-lg')
     expect(cn('bg-primary', 'bg-card')).toBe('bg-card')
     expect(cn('p-2', 'p-4')).toBe('p-4')
   })
@@ -24,11 +24,11 @@ describe('cn', () => {
     expect(cn()).toBe('')
   })
 
-  it('no confunde grupos propios entre si', () => {
-    // Tamanos cp- entre si, con y sin el tamano estandar text-base.
-    expect(cn('text-cp-sm', 'text-base')).toBe('text-base')
-    expect(cn('text-base', 'text-cp-sm')).toBe('text-cp-sm')
-    expect(cn('rounded-md', 'rounded-tarjeta')).toBe('rounded-tarjeta')
-    expect(cn('shadow-lg', 'shadow-tarjeta')).toBe('shadow-tarjeta')
+  it('no confunde grupos entre si', () => {
+    // Tamaños estándar entre si, y frente al color de texto.
+    expect(cn('text-sm', 'text-base')).toBe('text-base')
+    expect(cn('text-base', 'text-sm')).toBe('text-sm')
+    expect(cn('rounded-md', 'rounded-lg')).toBe('rounded-lg')
+    expect(cn('shadow-lg', 'shadow-sm')).toBe('shadow-sm')
   })
 })

@@ -39,16 +39,16 @@ const props = defineProps({
 const TONOS = {
   ok: 'bg-ok-fondo text-ok-texto',
   aviso: 'bg-aviso-fondo text-aviso-texto',
-  peligro: 'bg-peligro-fondo text-peligro-texto',
+  peligro: 'bg-destructive/10 text-destructive',
   info: 'bg-info-fondo text-info-texto',
-  neutro: 'bg-neutro-fondo text-neutro-texto',
+  neutro: 'bg-muted text-muted-foreground',
 }
 const PUNTOS = {
   ok: 'bg-ok-punto',
   aviso: 'bg-aviso-punto',
-  peligro: 'bg-peligro-punto',
+  peligro: 'bg-destructive',
   info: 'bg-info-punto',
-  neutro: 'bg-neutro-punto',
+  neutro: 'bg-muted-foreground/80',
 }
 
 /** El valor "sin capacidad" no es una cifra: va atenuado y sin barra. */

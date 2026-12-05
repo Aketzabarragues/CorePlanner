@@ -132,11 +132,11 @@ export function tipoDeAccion(entrada) {
     case 'task.moved':
       return { label: 'Estado', clases: 'border-info-borde bg-info-fondo text-info-texto' }
     case 'task.updated':
-      return { label: 'Edición', clases: 'border-borde bg-neutro-fondo text-neutro-texto' }
+      return { label: 'Edición', clases: 'border-border bg-muted text-muted-foreground' }
     case 'task.commented':
-      return { label: 'Comentario', clases: 'border-borde bg-neutro-fondo text-neutro-texto' }
+      return { label: 'Comentario', clases: 'border-border bg-muted text-muted-foreground' }
     default:
-      return { label: 'Cambio', clases: 'border-borde bg-neutro-fondo text-neutro-texto' }
+      return { label: 'Cambio', clases: 'border-border bg-muted text-muted-foreground' }
   }
 }
 

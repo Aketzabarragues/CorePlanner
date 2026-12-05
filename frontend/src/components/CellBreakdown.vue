@@ -130,7 +130,7 @@ const policyLine = computed(() => {
 
 /** Color del texto de la linea: peligro para aprobacion, aviso para aviso. */
 const policyClass = computed(() =>
-  props.cell.policy_verdict === 'aprobacion' ? 'text-peligro-texto' : 'text-aviso-texto',
+  props.cell.policy_verdict === 'aprobacion' ? 'text-destructive' : 'text-aviso-texto',
 )
 
 /**

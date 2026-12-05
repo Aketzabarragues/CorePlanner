@@ -165,7 +165,7 @@ function onTaskClick(task, event) {
  */
 function nonWorkingClass(scope) {
   if (scope === 'global') {
-    return 'border border-peligro-borde bg-peligro-fondo text-peligro-texto'
+    return 'border border-destructive/30 bg-destructive/10 text-destructive'
   }
   if (scope === 'department') return 'border border-aviso-borde bg-aviso-fondo text-aviso-texto'
   return 'border border-info-borde bg-info-fondo text-info-texto'

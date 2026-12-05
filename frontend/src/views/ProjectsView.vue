@@ -198,7 +198,7 @@ function puntoEstadoProyecto(status) {
     case 'on_hold':
       return 'bg-aviso-punto'
     default:
-      return 'bg-neutro-punto'
+      return 'bg-muted-foreground/80'
   }
 }
 
@@ -212,7 +212,7 @@ function pildoraEstadoProyecto(status) {
     case 'planning':
       return 'bg-info-fondo text-info-texto'
     default:
-      return 'bg-neutro-fondo text-neutro-texto'
+      return 'bg-muted text-muted-foreground'
   }
 }
 

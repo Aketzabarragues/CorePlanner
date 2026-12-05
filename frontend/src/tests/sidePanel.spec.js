@@ -104,7 +104,7 @@ describe('SidePanel', () => {
     await flushPromises()
 
     // Sin velo: el fondo se sigue viendo.
-    expect(document.body.innerHTML).not.toContain('bg-overlay')
+    expect(document.body.innerHTML).not.toContain('bg-black/40')
     // Sin scroll bloqueado: las celdas de al lado siguen usables.
     expect(document.body.style.overflow).toBe('')
     // El panel sigue abierto y con su contenido.

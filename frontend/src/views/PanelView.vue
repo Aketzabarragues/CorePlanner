@@ -142,14 +142,14 @@ function estadoProyecto(status) {
   if (status === 'active') return 'bg-ok-fondo text-ok-texto'
   if (status === 'on_hold') return 'bg-aviso-fondo text-aviso-texto'
   if (status === 'planning') return 'bg-info-fondo text-info-texto'
-  return 'bg-neutro-fondo text-neutro-texto'
+  return 'bg-muted text-muted-foreground'
 }
 
 function puntoProyecto(status) {
   if (status === 'active') return 'bg-ok-punto'
   if (status === 'on_hold') return 'bg-aviso-punto'
   if (status === 'planning') return 'bg-info-punto'
-  return 'bg-neutro-punto'
+  return 'bg-muted-foreground/80'
 }
 
 /** Departamentos que gestionan los proyectos en marcha. */

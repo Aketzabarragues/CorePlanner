@@ -6,5 +6,5 @@
 @tailwind utilities;
 
 body {
-  @apply bg-lienzo text-texto antialiased;
+  @apply bg-background text-foreground antialiased;
 }

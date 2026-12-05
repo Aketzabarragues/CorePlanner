@@ -629,7 +629,7 @@ describe('CalendarView', () => {
     expect(barras.length).toBeGreaterThan(0)
     for (const barra of barras) {
       expect(barra.classes().some((clase) => clase.startsWith('persona-'))).toBe(false)
-      expect(barra.classes()).not.toContain('bg-primario-medio')
+      expect(barra.classes()).not.toContain('bg-primary/60')
     }
   })
 

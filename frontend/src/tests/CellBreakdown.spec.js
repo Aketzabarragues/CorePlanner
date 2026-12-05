@@ -173,7 +173,7 @@ describe('veredicto de politica de capacidad', () => {
     const linea = wrapper.get('[data-testid="cell-policy-line"]')
     expect(linea.text()).toContain('100 %')
     expect(linea.text()).toContain('requiere aprobacion')
-    expect(linea.classes().join(' ')).toContain('text-peligro-texto')
+    expect(linea.classes().join(' ')).toContain('text-destructive')
   })
 
   it('sin politica no hay linea de veredicto', async () => {

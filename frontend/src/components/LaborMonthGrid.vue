@@ -25,7 +25,7 @@ const emit = defineEmits(['select'])
 function scopeClasses(scope) {
   if (scope === 'person') return 'bg-info-fondo text-info-texto'
   if (scope === 'department') return 'bg-aviso-fondo text-aviso-texto'
-  return 'bg-neutro-fondo text-neutro-texto'
+  return 'bg-muted text-muted-foreground'
 }
 
 /** Etiqueta corta del alcance. */

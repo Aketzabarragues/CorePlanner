@@ -122,7 +122,7 @@ function alMenuContexto(event) {
  * color de `pildora` como texto (contraste 4.5:1 contra el pastel, como en
  * el Gantt). En linea porque el color llega en hex del backend.
  *
- * La barra provisional no lleva relleno ni borde de color: el fondo `bg-tarjeta`
+ * La barra provisional no lleva relleno ni borde de color: el fondo `bg-card`
  * y el contorno punteado lo da la clase; un estilo en linea del proyecto
  * le pintaria por encima.
  */

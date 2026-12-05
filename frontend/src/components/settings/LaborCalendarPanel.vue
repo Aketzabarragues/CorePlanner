@@ -91,7 +91,7 @@ const weekImpact = computed(() =>
 function scopePill(scope) {
   if (scope === 'person') return 'bg-info-fondo text-info-texto'
   if (scope === 'department') return 'bg-aviso-fondo text-aviso-texto'
-  return 'bg-neutro-fondo text-neutro-texto'
+  return 'bg-muted text-muted-foreground'
 }
 
 /** Tareas que cruzan el dia elegido. */

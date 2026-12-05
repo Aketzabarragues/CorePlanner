@@ -12,10 +12,11 @@
  *
  * Las clases base del primitivo (`toggleVariants`) se pisan a traves de
  * `class`: se sustituyen `bg-accent` y sus hover por los del contrato
- * visual (`bg-card`, `hover:bg-card/70`) y se anulan `h-9`/`min-w-9` para
- * que la opcion mida como siempre (~28 px). La caja visible queda por debajo
- * de los 40 px del suelo tactil, asi que cada opcion lleva un pseudo-elemento
- * transparente que extiende la zona pulsable a 40 px.
+ * visual (`bg-card`, `hover:bg-card/70`) y se anulan `h-9`/`min-w-9` con
+ * `h-auto`/`min-w-0` para que la opcion mida como siempre (~28 px). La caja
+ * visible queda por debajo de los 40 px del suelo tactil, asi que cada
+ * opcion lleva un pseudo-elemento transparente que extiende la zona
+ * pulsable a 40 px.
  *
  * `testidPrefix` existe para que el boton conserve el `data-testid` que ya
  * buscan las pruebas de la vista que lo usa; sin prefijo no se emite.
@@ -54,7 +55,7 @@ function alCambiar(valor) {
       v-for="item in options"
       :key="item.value"
       :value="item.value"
-      class="relative min-w-0 px-2.5 py-1 font-medium transition-colors focus-visible:ring-2 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+      class="relative h-auto min-w-0 px-2.5 py-1 font-medium transition-colors focus-visible:ring-2 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
       :class="
         modelValue === item.value
           ? 'bg-card text-accent-foreground font-semibold shadow hover:bg-card hover:text-accent-foreground data-[state=on]:bg-card data-[state=on]:text-accent-foreground'

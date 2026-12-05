@@ -7,42 +7,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        /* Marca */
-        'primario': 'rgb(var(--cp-primario) / <alpha-value>)',
-        'primario-medio': 'rgb(var(--cp-primario-medio) / <alpha-value>)',
-        'primario-fuerte': 'rgb(var(--cp-primario-fuerte) / <alpha-value>)',
-        'primario-suave': 'rgb(var(--cp-primario-suave) / <alpha-value>)',
-        'sobre-primario': 'rgb(var(--cp-sobre-primario) / <alpha-value>)',
-        /* Superficie */
-        'lienzo': 'rgb(var(--cp-lienzo) / <alpha-value>)',
-        'tarjeta': 'rgb(var(--cp-tarjeta) / <alpha-value>)',
-        'tarjeta-suave': 'rgb(var(--cp-tarjeta-suave) / <alpha-value>)',
-        'cabecera': 'rgb(var(--cp-cabecera) / <alpha-value>)',
-        'overlay': 'rgb(var(--cp-overlay) / <alpha-value>)',
-        /* Texto */
-        'texto': 'rgb(var(--cp-texto) / <alpha-value>)',
-        'texto-suave': 'rgb(var(--cp-texto-suave) / <alpha-value>)',
-        'texto-tenue': 'rgb(var(--cp-texto-tenue) / <alpha-value>)',
-        'texto-inverso': 'rgb(var(--cp-texto-inverso) / <alpha-value>)',
-        'texto-marca': 'rgb(var(--cp-texto-marca) / <alpha-value>)',
-        /* Borde */
-        'borde': 'rgb(var(--cp-borde) / <alpha-value>)',
-        'borde-suave': 'rgb(var(--cp-borde-suave) / <alpha-value>)',
-        'borde-fuerte': 'rgb(var(--cp-borde-fuerte) / <alpha-value>)',
-        'foco': 'rgb(var(--cp-foco) / <alpha-value>)',
-        /* Lateral */
-        'lateral-fondo': 'rgb(var(--cp-lateral-fondo) / <alpha-value>)',
-        'lateral-texto': 'rgb(var(--cp-lateral-texto) / <alpha-value>)',
-        'lateral-texto-tenue': 'rgb(var(--cp-lateral-texto-tenue) / <alpha-value>)',
-        'lateral-titulo-seccion': 'rgb(var(--cp-lateral-titulo-seccion) / <alpha-value>)',
-        'lateral-borde': 'rgb(var(--cp-lateral-borde) / <alpha-value>)',
-        'lateral-hover': 'rgb(var(--cp-lateral-hover) / <alpha-value>)',
-        'lateral-activo-fondo': 'rgb(var(--cp-lateral-activo-fondo) / <alpha-value>)',
-        'lateral-activo-borde': 'rgb(var(--cp-lateral-activo-borde) / <alpha-value>)',
-        'lateral-activo-texto': 'rgb(var(--cp-lateral-activo-texto) / <alpha-value>)',
-        'lateral-activo-icono': 'rgb(var(--cp-lateral-activo-icono) / <alpha-value>)',
-        'lateral-avatar': 'rgb(var(--cp-lateral-avatar) / <alpha-value>)',
-        /* Estado: fondo, texto, borde, punto */
+        /* Estado: fondo, texto, borde, punto. Semantica de dominio: no tienen
+           equivalente en shadcn, asi que conservan su nombre en espanol y su
+           token propio. */
         'ok-fondo': 'rgb(var(--cp-ok-fondo) / <alpha-value>)',
         'ok-texto': 'rgb(var(--cp-ok-texto) / <alpha-value>)',
         'ok-borde': 'rgb(var(--cp-ok-borde) / <alpha-value>)',
@@ -125,7 +92,7 @@ export default {
           foreground: 'rgb(var(--cp-sobre-primario) / <alpha-value>)',
         },
         border: 'rgb(var(--cp-borde) / <alpha-value>)',
-        input: 'rgb(var(--cp-borde) / <alpha-value>)',
+        input: 'rgb(var(--cp-borde-fuerte) / <alpha-value>)',
         ring: 'rgb(var(--cp-foco) / <alpha-value>)',
         sidebar: {
           DEFAULT: 'rgb(var(--cp-lateral-fondo) / <alpha-value>)',
@@ -141,35 +108,21 @@ export default {
       fontFamily: {
         sans: ['var(--cp-fuente-sans)', ...defaultTheme.fontFamily.sans],
         mono: ['var(--cp-fuente-mono)', 'monospace'],
-        titulo: ['var(--cp-fuente-titulo)', 'var(--cp-fuente-sans)', ...defaultTheme.fontFamily.sans],
-      },
-      /* Tamanos: prefijo cp- para no pisar text-xs / text-sm / text-base de Tailwind. */
-      fontSize: {
-        'cp-micro': ['var(--cp-texto-micro)', { lineHeight: '1.4' }],
-        'cp-xs': ['var(--cp-texto-xs)', { lineHeight: '1.45' }],
-        'cp-sm': ['var(--cp-texto-sm)', { lineHeight: '1.5' }],
-        'cp-base': ['var(--cp-texto-base)', { lineHeight: '1.45' }],
-        'cp-titulo': ['var(--cp-texto-titulo)', { lineHeight: '1.375' }],
-        'cp-kpi': ['var(--cp-texto-kpi)', { lineHeight: '1.25' }],
-        'cp-display': ['var(--cp-texto-display)', { lineHeight: '1.2' }],
       },
       borderRadius: {
+        /* shadcn-vue: lg/md/sm en el radio de control. */
         DEFAULT: 'var(--cp-radio-control)',
-        tarjeta: 'var(--cp-radio-tarjeta)',
-        control: 'var(--cp-radio-control)',
-        pastilla: 'var(--cp-radio-pastilla)',
-        avatar: 'var(--cp-radio-avatar)',
-        /* shadcn-vue: lg/md/sm en el mismo radio de control. */
         lg: 'var(--cp-radio-control)',
         md: 'calc(var(--cp-radio-control) - 2px)',
         sm: 'calc(var(--cp-radio-control) - 4px)',
+        full: '9999px',
       },
       boxShadow: {
-        tarjeta: 'var(--cp-sombra-tarjeta)',
-        control: 'var(--cp-sombra-control)',
-        primaria: 'var(--cp-sombra-primaria)',
-        flotante: 'var(--cp-sombra-flotante)',
-        foco: 'var(--cp-sombra-foco)',
+        /* shadcn-vue: las sombras propias del proyecto ya no tienen uso. */
+        sm: '0 1px 2px 0 rgb(24 24 27 / 0.05)',
+        DEFAULT: '0 1px 3px 0 rgb(24 24 27 / 0.10), 0 1px 2px -1px rgb(24 24 27 / 0.10)',
+        md: '0 4px 6px -1px rgb(24 24 27 / 0.10), 0 2px 4px -2px rgb(24 24 27 / 0.10)',
+        lg: '0 10px 15px -3px rgb(24 24 27 / 0.10), 0 4px 6px -4px rgb(24 24 27 / 0.10)',
       },
     },
   },

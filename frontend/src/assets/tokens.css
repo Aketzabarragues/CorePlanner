@@ -5,49 +5,49 @@
  */
 :root {
   /* Marca */
-  --cp-primario: 0 100 180;
-  --cp-primario-medio: 0 74 137;
-  --cp-primario-fuerte: 0 52 102;
-  --cp-primario-suave: 240 246 253;
-  --cp-sobre-primario: 255 255 255;
+  --cp-primario: 24 24 27;
+  --cp-primario-medio: 24 24 27;
+  --cp-primario-fuerte: 24 24 27;
+  --cp-primario-suave: 244 244 245;
+  --cp-sobre-primario: 250 250 250;
 
   /* Superficie */
-  --cp-lienzo: 248 250 252;
+  --cp-lienzo: 255 255 255;
   --cp-tarjeta: 255 255 255;
-  --cp-tarjeta-suave: 241 245 249;
+  --cp-tarjeta-suave: 244 244 245;
   --cp-cabecera: 255 255 255;
   --cp-overlay: 15 23 42;
 
   /* Texto */
-  --cp-texto: 15 23 42;
-  --cp-texto-suave: 71 85 105;
-  --cp-texto-tenue: 94 106 122;
-  --cp-texto-inverso: 255 255 255;
-  --cp-texto-marca: 0 52 102;
+  --cp-texto: 24 24 27;
+  --cp-texto-suave: 113 113 122;
+  --cp-texto-tenue: 113 113 122;
+  --cp-texto-inverso: 250 250 250;
+  --cp-texto-marca: 24 24 27;
 
   /* Borde */
-  --cp-borde: 226 232 240;
-  --cp-borde-suave: 241 245 249;
-  --cp-borde-fuerte: 120 133 153;
-  --cp-foco: 0 100 180;
+  --cp-borde: 228 228 231;
+  --cp-borde-suave: 228 228 231;
+  --cp-borde-fuerte: 161 161 170;
+  --cp-foco: 24 24 27;
 
   /* Lateral */
-  --cp-lateral-fondo: 15 23 42;
-  --cp-lateral-texto: 203 213 225;
-  --cp-lateral-texto-tenue: 138 150 168;
-  --cp-lateral-titulo-seccion: 148 163 184;
-  --cp-lateral-borde: 30 41 59;
-  --cp-lateral-hover: 30 41 59;
+  --cp-lateral-fondo: 250 250 250;
+  --cp-lateral-texto: 24 24 27;
+  --cp-lateral-texto-tenue: 113 113 122;
+  --cp-lateral-titulo-seccion: 113 113 122;
+  --cp-lateral-borde: 228 228 231;
+  --cp-lateral-hover: 244 244 245;
   --cp-lateral-hover-opacidad: 0.6;
   /* Activo: familia del azul de marca, nunca la paleta de Tailwind.
      El fondo y el borde se diluyen sobre el fondo del lateral. */
-  --cp-lateral-activo-fondo: 0 100 180;
+  --cp-lateral-activo-fondo: 244 244 245;
   --cp-lateral-activo-fondo-opacidad: 0.2;
-  --cp-lateral-activo-borde: 0 132 230;
+  --cp-lateral-activo-borde: 228 228 231;
   --cp-lateral-activo-borde-opacidad: 0.3;
-  --cp-lateral-activo-texto: 255 255 255;
-  --cp-lateral-activo-icono: 56 155 232;
-  --cp-lateral-avatar: 0 100 180;
+  --cp-lateral-activo-texto: 24 24 27;
+  --cp-lateral-activo-icono: 24 24 27;
+  --cp-lateral-avatar: 24 24 27;
 
   /* Estado: fondo, texto, borde, punto */
   --cp-ok-fondo: 236 253 245;

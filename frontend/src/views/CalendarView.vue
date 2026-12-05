@@ -44,6 +44,8 @@ import PageHeader from '../components/common/PageHeader.vue'
 import ModalDialog from '../components/ModalDialog.vue'
 import TaskDetailDialog from '../components/TaskDetailDialog.vue'
 import TaskForm from '../components/TaskForm.vue'
+import { Button } from '../components/ui/button'
+import { Toggle } from '../components/ui/toggle'
 import { useAuthStore } from '../stores/auth'
 import { useProjectsStore } from '../stores/projects'
 import { useTaskStatusesStore } from '../stores/taskStatuses'
@@ -799,9 +801,9 @@ watch(
         <div
           class="inline-flex items-center gap-0.5 rounded-md border border-border bg-card p-0.5 shadow"
         >
-          <button
-            type="button"
-            class="relative p-1.5 rounded-md text-muted-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+          <Button
+            variant="outline"
+            class="relative h-auto w-auto border-0 bg-transparent p-1.5 text-muted-foreground/70 shadow-none focus-visible:ring-2 [&_svg]:size-3.5 hover:bg-muted hover:text-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             aria-label="Periodo anterior"
             data-testid="calendar-prev"
             @click="step(-1)"
@@ -809,7 +811,7 @@ watch(
             <span class="inline-flex h-3.5 w-3.5">
               <AppIcon name="chevronLeft" />
             </span>
-          </button>
+          </Button>
 
           <span class="min-w-[112px] px-2.5 text-center text-sm font-semibold text-accent-foreground">
             <span v-if="view === 'month'" data-testid="calendar-month">{{ monthLabel(month) }}</span>
@@ -820,9 +822,9 @@ watch(
             <span v-else data-testid="calendar-day">{{ longDateLabel(day) }}</span>
           </span>
 
-          <button
-            type="button"
-            class="relative p-1.5 rounded-md text-muted-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+          <Button
+            variant="outline"
+            class="relative h-auto w-auto border-0 bg-transparent p-1.5 text-muted-foreground/70 shadow-none focus-visible:ring-2 [&_svg]:size-3.5 hover:bg-muted hover:text-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             aria-label="Periodo siguiente"
             data-testid="calendar-next"
             @click="step(1)"
@@ -833,14 +835,13 @@ watch(
           </button>
         </div>
 
-        <button
-          type="button"
-          class="relative inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+        <Button
+          class="relative h-auto px-3 py-1.5 font-semibold shadow-none focus-visible:ring-2 hover:bg-primary/60 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
           data-testid="calendar-today"
           @click="goToday"
         >
           Hoy
-        </button>
+        </Button>
 
         <!-- Espaciador: el boton de pantalla completa va al extremo derecho. -->
         <span class="flex-1" aria-hidden="true"></span>
@@ -850,19 +851,19 @@ watch(
           armazon. El boton es el mismo al entrar y al salir, de modo que
           el foco no se pierde en ninguno de los dos momentos.
         -->
-        <button
-          type="button"
-          class="relative flex items-center justify-center rounded-md border border-border bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        <Toggle
+          variant="outline"
+          :model-value="ampliado"
+          class="relative h-auto w-auto min-w-0 border-border bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted hover:text-foreground data-[state=on]:bg-card data-[state=on]:text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
           :aria-label="ampliado ? 'Salir de la vista ampliada' : 'Ampliar a pantalla completa'"
-          :aria-pressed="ampliado"
           :title="ampliado ? 'Salir de la vista ampliada (Escape)' : 'Ampliar a pantalla completa'"
           data-testid="calendar-fullscreen"
-          @click="alternarAmpliado"
+          @update:model-value="alternarAmpliado"
         >
           <span class="inline-flex h-4 w-4">
             <AppIcon :name="ampliado ? 'compress' : 'expand'" />
           </span>
-        </button>
+        </Toggle>
       </template>
     </PageHeader>
 

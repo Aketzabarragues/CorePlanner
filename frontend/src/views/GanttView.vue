@@ -51,6 +51,8 @@ import SegmentedControl from '../components/common/SegmentedControl.vue'
 import TaskDetailDialog from '../components/TaskDetailDialog.vue'
 import TaskForm from '../components/TaskForm.vue'
 import VisibilityPanel from '../components/common/VisibilityPanel.vue'
+import { Button } from '../components/ui/button'
+import { Toggle } from '../components/ui/toggle'
 import GanttChart from '../components/gantt/GanttChart.vue'
 import GanttColumnsPanel from '../components/gantt/GanttColumnsPanel.vue'
 import GanttRangePanel from '../components/gantt/GanttRangePanel.vue'
@@ -1929,25 +1931,20 @@ useTaskReload(load)
           vive en la URL (`?critical=1`), asi que el enlace reproduce el
           diagrama con la cadena marcada o sin ella.
         -->
-        <button
-          type="button"
-          class="relative inline-flex flex-none items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
-          :class="
-            rutaCriticaActiva
-              ? 'border-primary bg-primary text-primary-foreground'
-              : 'border-input bg-card text-foreground'
-          "
-          :aria-pressed="rutaCriticaActiva"
+        <Toggle
+          variant="outline"
+          :model-value="rutaCriticaActiva"
+          class="relative h-auto min-w-0 flex-none gap-1.5 border-input bg-card px-3 py-1.5 text-sm text-foreground shadow-none hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] data-[state=on]:border-primary data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary/60"
           aria-label="Destacar la ruta crítica"
           :title="rutaCriticaActiva ? 'Ruta crítica: destacada' : 'Ruta crítica: no destacada'"
           data-testid="gantt-critical-toggle"
-          @click="alternarRutaCritica"
+          @update:model-value="alternarRutaCritica"
         >
           <span class="inline-flex h-4 w-4 flex-none" aria-hidden="true">
             <AppIcon name="route" />
           </span>
           Ruta crítica
-        </button>
+        </Toggle>
 
         <!--
           Colapso de grupos: la cabecera de cada grupo es un boton que lo
@@ -1961,9 +1958,10 @@ useTaskReload(load)
           role="group"
           aria-label="Colapsar/Expandir"
         >
-          <button
-            type="button"
-            class="relative rounded-md px-2.5 py-1 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-card/70 hover:text-foreground disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+          <Button
+            variant="ghost"
+            size="sm"
+            class="relative h-auto px-2.5 py-1 text-sm text-muted-foreground focus-visible:ring-2 hover:bg-card/70 hover:text-foreground disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             :disabled="!clavesDeGrupos.length"
             aria-label="Colapsar todos los grupos"
             title="Colapsar todos los grupos"
@@ -1971,10 +1969,11 @@ useTaskReload(load)
             @click="colapsarTodo"
           >
             Colapsar
-          </button>
-          <button
-            type="button"
-            class="relative rounded-md px-2.5 py-1 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-card/70 hover:text-foreground disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            class="relative h-auto px-2.5 py-1 text-sm text-muted-foreground focus-visible:ring-2 hover:bg-card/70 hover:text-foreground disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             :disabled="!colapsados.size"
             aria-label="Expandir todos los grupos"
             title="Expandir todos los grupos"
@@ -1982,7 +1981,7 @@ useTaskReload(load)
             @click="expandirTodo"
           >
             Expandir
-          </button>
+          </Button>
         </div>
 
       </template>
@@ -2011,16 +2010,16 @@ useTaskReload(load)
           class="flex flex-none items-center gap-1"
           :title="'Periodo visible: ' + rangoLabel"
         >
-          <button
-            type="button"
-            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
+          <Button
+            variant="outline"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:bg-muted disabled:text-muted-foreground/70"
             aria-label="Periodo anterior"
             :disabled="rangoCompleto"
             data-testid="range-previous"
             @click="moveRango(-1)"
           >
             ←
-          </button>
+          </Button>
           <!--
             Rango que se esta viendo, como el boceto: es informacion, no un
             control, por eso va suelto dentro del grupo de rango y no lo
@@ -2032,24 +2031,23 @@ useTaskReload(load)
           >
             {{ rangoLabel }}
           </span>
-          <button
-            type="button"
-            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
+          <Button
+            variant="outline"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:bg-muted disabled:text-muted-foreground/70"
             aria-label="Periodo siguiente"
             :disabled="rangoCompleto"
             data-testid="range-next"
             @click="moveRango(1)"
           >
             →
-          </button>
-          <button
-            type="button"
-            class="relative inline-flex items-center justify-center rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-primary/60"
+          </Button>
+          <Button
+            class="relative h-auto px-3 py-1.5 font-semibold shadow-none hover:bg-primary/60 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             data-testid="range-today"
             @click="goHoy"
           >
             Hoy
-          </button>
+          </Button>
         </div>
 
         <!--
@@ -2065,9 +2063,9 @@ useTaskReload(load)
           aria-label="Opciones del diagrama"
           title="Ctrl+rueda sobre el diagrama para acercar o alejar"
         >
-          <button
-            type="button"
-            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
+          <Button
+            variant="outline"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:text-muted-foreground/70"
             aria-label="Menos detalle"
             :disabled="zoom <= ZOOM_MIN"
             data-testid="gantt-zoom-out"
@@ -2076,10 +2074,10 @@ useTaskReload(load)
             <span class="inline-flex h-4 w-4" aria-hidden="true">
               <AppIcon name="minus" />
             </span>
-          </button>
-          <button
-            type="button"
-            class="relative inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-sm font-medium text-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
+          </Button>
+          <Button
+            variant="outline"
+            class="relative h-auto gap-1.5 border-input bg-card px-2.5 py-1.5 text-sm text-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:text-muted-foreground/70"
             aria-label="Ajustar al ancho"
             :disabled="zoom === 1"
             data-testid="gantt-zoom-fit"
@@ -2089,10 +2087,10 @@ useTaskReload(load)
               <AppIcon name="fit" />
             </span>
             Ajustar
-          </button>
-          <button
-            type="button"
-            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
+          </Button>
+          <Button
+            variant="outline"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:text-muted-foreground/70"
             aria-label="Más detalle"
             :disabled="zoom >= ZOOM_MAX"
             data-testid="gantt-zoom-in"
@@ -2101,29 +2099,29 @@ useTaskReload(load)
             <span class="inline-flex h-4 w-4" aria-hidden="true">
               <AppIcon name="plus" />
             </span>
-          </button>
+          </Button>
           <!--
             Modo ampliado: el diagrama a pantalla completa, por encima del
             armazon. El boton es el mismo al entrar y al salir, de modo que
             el foco no se pierde en ninguno de los dos momentos.
           -->
-          <button
-            type="button"
-            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted"
+          <Toggle
+            variant="outline"
+            :model-value="ampliado"
+            class="relative h-auto w-auto min-w-0 border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted data-[state=on]:bg-card data-[state=on]:text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             :aria-label="ampliado ? 'Salir de la vista ampliada' : 'Ampliar a pantalla completa'"
-            :aria-pressed="ampliado"
             :title="ampliado ? 'Salir de la vista ampliada (Escape)' : 'Ampliar a pantalla completa'"
             data-testid="gantt-fullscreen"
-            @click="alternarAmpliado"
+            @update:model-value="alternarAmpliado"
           >
             <span class="inline-flex h-4 w-4">
               <AppIcon :name="ampliado ? 'compress' : 'expand'" />
             </span>
-          </button>
-          <button
+          </Toggle>
+          <Button
             v-if="projectFilter"
-            type="button"
-            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
+            variant="outline"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:bg-muted disabled:text-muted-foreground/70"
             :disabled="exportandoIcs"
             aria-label="Exportar el calendario en iCal"
             title="Exportar el calendario en iCal"
@@ -2133,16 +2131,16 @@ useTaskReload(load)
             <span class="inline-flex h-4 w-4" aria-hidden="true">
               <AppIcon name="download" />
             </span>
-          </button>
+          </Button>
           <GanttRangePanel
             :desde="rangoElegido.desde"
             :hasta="rangoElegido.hasta"
             :texto="rangoTexto"
             @aplicar="aplicarRango"
           />
-          <button
-            type="button"
-            class="relative inline-flex items-center justify-center rounded-md border p-1.5 text-sm font-medium after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:gap-1.5 2xl:px-3"
+          <Button
+            variant="outline"
+            class="relative h-auto border p-1.5 text-sm font-medium shadow-none focus-visible:ring-2 hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:gap-1.5 2xl:px-3"
             :class="rangoCompleto ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-foreground'"
             aria-label="Ver el plan completo"
             :title="rangoCompleto ? 'Se ve el plan completo' : 'Ver el plan completo'"
@@ -2153,7 +2151,7 @@ useTaskReload(load)
               <AppIcon name="compress" />
             </span>
             <span class="hidden 2xl:inline">Completo</span>
-          </button>
+          </Button>
           <GanttColumnsPanel
             :columnas="COLUMNAS_GANTT"
             :seleccionadas="columnasElegidas"

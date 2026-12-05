@@ -488,7 +488,7 @@ watch(
       <div class="space-y-5">
         <!-- ModalDialog no admite slot de subtitulo: el estado va aqui, en la primera linea. -->
         <span
-          class="inline-flex items-center gap-1.5 rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold"
+          class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold"
           :style="statusPill(task?.status ?? '', estados.value)"
         >
           {{ statusLabel }}
@@ -497,21 +497,21 @@ watch(
         <form class="space-y-3" data-testid="task-form" @submit.prevent="guardar">
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label class="block sm:col-span-2">
-              <span class="text-cp-sm font-medium text-texto">Título</span>
+              <span class="text-sm font-medium text-foreground">Título</span>
               <input
                 v-model="form.title"
                 type="text"
                 :disabled="!canEdit"
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
               />
             </label>
 
             <label class="block">
-              <span class="text-cp-sm font-medium text-texto">Asignada a</span>
+              <span class="text-sm font-medium text-foreground">Asignada a</span>
               <select
                 v-model="form.assigned_to"
                 :disabled="!canEdit"
-                class="mt-1 w-full min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full min-h-10 cursor-pointer rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 data-testid="task-assigned"
               >
                 <option :value="null">Sin asignar</option>
@@ -522,11 +522,11 @@ watch(
             </label>
 
             <label class="block">
-              <span class="text-cp-sm font-medium text-texto">Estado</span>
+              <span class="text-sm font-medium text-foreground">Estado</span>
               <select
                 v-model="form.status"
                 :disabled="!canEdit"
-                class="mt-1 w-full min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full min-h-10 cursor-pointer rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 data-testid="task-status"
               >
                 <option v-for="estado in estados" :key="estado.key" :value="estado.key">
@@ -536,81 +536,81 @@ watch(
             </label>
 
             <label class="block">
-              <span class="text-cp-sm font-medium text-texto">Inicio</span>
+              <span class="text-sm font-medium text-foreground">Inicio</span>
               <input
                 v-model="form.start_date"
                 type="date"
                 :disabled="!canEdit"
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 font-mono text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 font-mono text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
               />
             </label>
 
             <label class="block">
-              <span class="text-cp-sm font-medium text-texto">Fin</span>
+              <span class="text-sm font-medium text-foreground">Fin</span>
               <input
                 v-model="form.end_date"
                 type="date"
                 :disabled="!canEdit"
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 font-mono text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 font-mono text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
               />
             </label>
 
             <label class="block">
-              <span class="text-cp-sm font-medium text-texto">Horas estimadas</span>
+              <span class="text-sm font-medium text-foreground">Horas estimadas</span>
               <input
                 v-model="form.estimated_hours"
                 type="number"
                 min="0"
                 step="0.25"
                 :disabled="!canEdit"
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 font-mono text-cp-sm tabular-nums text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 font-mono text-sm tabular-nums text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
               />
             </label>
 
             <label class="block sm:col-span-2">
-              <span class="text-cp-sm font-medium text-texto">Descripción</span>
+              <span class="text-sm font-medium text-foreground">Descripción</span>
               <textarea
                 v-model="form.description"
                 rows="4"
                 :disabled="!canEdit"
                 placeholder="Qué hay que hacer, con qué detalles y con quién."
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto placeholder:text-texto-tenue transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 data-testid="task-description"
               />
             </label>
           </div>
         </form>
 
-        <section class="border-t border-borde-suave pt-4">
-          <h3 class="font-titulo text-cp-titulo font-bold text-texto-marca">Lista de comprobación</h3>
+        <section class="border-t border-border/50 pt-4">
+          <h3 class="font-sans text-lg font-bold text-accent-foreground">Lista de comprobación</h3>
 
           <ul v-if="checklist.length" class="mt-2 space-y-1" data-testid="task-checklist">
             <li
               v-for="item in checklist"
               :key="item.id"
-              class="flex items-center gap-2 rounded-control px-1 py-1 text-cp-sm"
+              class="flex items-center gap-2 rounded-md px-1 py-1 text-sm"
               data-testid="checklist-item"
             >
               <input
                 type="checkbox"
                 :checked="item.done"
                 :disabled="!canEdit"
-                class="h-4 w-4 shrink-0 rounded-control border-borde-fuerte accent-primario focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="h-4 w-4 shrink-0 rounded-md border-input accent-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="checklist-toggle"
                 @change="alternarItem(item)"
               />
               <input
                 :value="item.label"
                 :disabled="!canEdit"
-                class="min-w-0 flex-1 rounded-control border border-transparent bg-transparent px-2 py-1 text-cp-sm text-texto transition-colors hover:border-borde focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:text-texto-tenue"
-                :class="item.done ? 'text-texto-tenue line-through' : ''"
+                class="min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-2 py-1 text-sm text-foreground transition-colors hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:text-muted-foreground/70"
+                :class="item.done ? 'text-muted-foreground/70 line-through' : ''"
                 data-testid="checklist-label"
                 @change="renombrarItem(item, $event)"
               />
               <button
                 v-if="canEdit"
                 type="button"
-                class="inline-flex min-h-10 flex-none items-center rounded-control border border-borde-fuerte bg-tarjeta px-2 py-1 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 flex-none items-center rounded-md border border-input bg-card px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="checklist-remove"
                 @click="quitarItem(item)"
               >
@@ -618,20 +618,20 @@ watch(
               </button>
             </li>
           </ul>
-          <p v-else class="mt-2 text-cp-xs text-texto-tenue">Todavía no hay puntos en la lista.</p>
+          <p v-else class="mt-2 text-xs text-muted-foreground/70">Todavía no hay puntos en la lista.</p>
 
           <form v-if="canEdit" class="mt-2 flex gap-2" @submit.prevent="anadirItem">
             <input
               v-model="newItem"
               type="text"
               placeholder="Añadir un punto"
-              class="min-w-0 flex-1 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto placeholder:text-texto-tenue transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="min-w-0 flex-1 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="checklist-new"
             />
             <button
               type="submit"
               :disabled="!newItem.trim() || saving"
-              class="inline-flex min-h-10 flex-none items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-xs font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+              class="inline-flex min-h-10 flex-none items-center rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="checklist-add"
             >
               Añadir
@@ -639,38 +639,38 @@ watch(
           </form>
         </section>
 
-        <section class="border-t border-borde-suave pt-4">
-          <h3 class="font-titulo text-cp-titulo font-bold text-texto-marca">Comentarios</h3>
+        <section class="border-t border-border/50 pt-4">
+          <h3 class="font-sans text-lg font-bold text-accent-foreground">Comentarios</h3>
 
           <ul v-if="comments.length" class="mt-2 space-y-2" data-testid="task-comments">
             <li
               v-for="comment in comments"
               :key="comment.id"
-              class="rounded-control border border-borde bg-tarjeta-suave p-3"
+              class="rounded-md border border-border bg-muted p-3"
               data-testid="comment"
             >
-              <p class="text-cp-xs text-texto-tenue">
-                <span class="font-semibold text-texto">{{ comment.author_name }}</span>
+              <p class="text-xs text-muted-foreground/70">
+                <span class="font-semibold text-foreground">{{ comment.author_name }}</span>
                 · {{ relativeTime(comment.created_at) }}
               </p>
-              <p class="mt-1 whitespace-pre-line text-cp-sm text-texto">{{ comment.body }}</p>
+              <p class="mt-1 whitespace-pre-line text-sm text-foreground">{{ comment.body }}</p>
             </li>
           </ul>
-          <p v-else class="mt-2 text-cp-xs text-texto-tenue">Todavía no hay comentarios.</p>
+          <p v-else class="mt-2 text-xs text-muted-foreground/70">Todavía no hay comentarios.</p>
 
           <form v-if="canEdit" class="mt-2 space-y-2" @submit.prevent="comentar">
             <textarea
               v-model="newComment"
               rows="2"
               placeholder="Escribir un comentario"
-              class="w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto placeholder:text-texto-tenue transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="comment-new"
             />
             <div class="flex justify-end">
               <button
                 type="submit"
                 :disabled="!newComment.trim() || saving"
-                class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-xs font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+                class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
                 data-testid="comment-add"
               >
                 Comentar
@@ -679,33 +679,33 @@ watch(
           </form>
         </section>
 
-        <section class="border-t border-borde-suave pt-4">
-          <h3 class="font-titulo text-cp-titulo font-bold text-texto-marca">
+        <section class="border-t border-border/50 pt-4">
+          <h3 class="font-sans text-lg font-bold text-accent-foreground">
             Horas imputadas
-            <span class="font-normal text-texto-tenue">· total {{ totalHoras }} h</span>
+            <span class="font-normal text-muted-foreground/70">· total {{ totalHoras }} h</span>
           </h3>
 
           <ul v-if="timeEntries.length" class="mt-2 space-y-1" data-testid="time-entries">
             <li
               v-for="entry in timeEntries"
               :key="entry.id"
-              class="flex items-center gap-2 rounded-control px-1 py-1 text-cp-sm text-texto"
+              class="flex items-center gap-2 rounded-md px-1 py-1 text-sm text-foreground"
               data-testid="time-entry"
             >
-              <span class="font-mono text-cp-xs tabular-nums text-texto-suave">{{ entry.work_date }}</span>
-              <span class="font-mono text-cp-xs font-semibold tabular-nums text-texto">
+              <span class="font-mono text-xs tabular-nums text-muted-foreground">{{ entry.work_date }}</span>
+              <span class="font-mono text-xs font-semibold tabular-nums text-foreground">
                 {{ formatHours(entry.hours) }}
               </span>
-              <span class="text-cp-xs text-texto-suave">
-                <span class="font-semibold text-texto">{{ entry.user_name }}</span>
+              <span class="text-xs text-muted-foreground">
+                <span class="font-semibold text-foreground">{{ entry.user_name }}</span>
               </span>
-              <span v-if="entry.note" class="min-w-0 truncate text-cp-xs text-texto-tenue">
+              <span v-if="entry.note" class="min-w-0 truncate text-xs text-muted-foreground/70">
                 · {{ entry.note }}
               </span>
               <button
                 v-if="canEdit && esPropria(entry)"
                 type="button"
-                class="ml-auto inline-flex min-h-10 flex-none items-center rounded-control border border-borde-fuerte bg-tarjeta px-2 py-1 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="ml-auto inline-flex min-h-10 flex-none items-center rounded-md border border-input bg-card px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="time-entry-remove"
                 @click="borrarImputacion(entry)"
               >
@@ -713,13 +713,13 @@ watch(
               </button>
             </li>
           </ul>
-          <p v-else class="mt-2 text-cp-xs text-texto-tenue">Todavía no hay horas imputadas.</p>
+          <p v-else class="mt-2 text-xs text-muted-foreground/70">Todavía no hay horas imputadas.</p>
 
           <form v-if="canEdit" class="mt-2 flex flex-wrap items-center gap-2" @submit.prevent="imputar">
             <input
               v-model="entryDate"
               type="date"
-              class="rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 font-mono text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="rounded-md border border-input bg-card px-3 py-2 font-mono text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="time-entry-date"
             />
             <input
@@ -728,20 +728,20 @@ watch(
               min="0"
               step="0.25"
               placeholder="Horas"
-              class="w-20 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 font-mono tabular-nums text-cp-sm text-texto transition-colors placeholder:text-texto-tenue hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="w-20 rounded-md border border-input bg-card px-3 py-2 font-mono tabular-nums text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="time-entry-hours"
             />
             <input
               v-model="entryNote"
               type="text"
               placeholder="Nota (opcional)"
-              class="min-w-0 flex-1 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors placeholder:text-texto-tenue hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="min-w-0 flex-1 rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="time-entry-note"
             />
             <button
               type="submit"
               :disabled="saving"
-              class="inline-flex min-h-10 flex-none items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-xs font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+              class="inline-flex min-h-10 flex-none items-center rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="time-entry-add"
             >
               Imputar
@@ -749,30 +749,30 @@ watch(
           </form>
         </section>
 
-        <section class="border-t border-borde-suave pt-4" data-testid="deps-section">
-          <h3 class="font-titulo text-cp-titulo font-bold text-texto-marca">Dependencias</h3>
+        <section class="border-t border-border/50 pt-4" data-testid="deps-section">
+          <h3 class="font-sans text-lg font-bold text-accent-foreground">Dependencias</h3>
 
           <AlertBanner v-if="depError" variant="error" class="mt-2">
             {{ depError }}
           </AlertBanner>
 
           <div class="mt-2">
-            <p class="text-cp-xs font-medium text-texto-tenue">Requisitos</p>
+            <p class="text-xs font-medium text-muted-foreground/70">Requisitos</p>
             <ul v-if="requisitos.length" class="mt-1 space-y-1" data-testid="deps-requisitos">
               <li
                 v-for="req in requisitos"
                 :key="req.id"
-                class="flex items-center gap-2 text-cp-sm text-texto"
+                class="flex items-center gap-2 text-sm text-foreground"
                 data-testid="dep-requisito"
               >
                 <span class="min-w-0 flex-1 truncate">{{ tituloTarea(req.depends_on_id) }}</span>
-                <span class="shrink-0 text-cp-xs text-texto-tenue" data-testid="dep-tipo">
+                <span class="shrink-0 text-xs text-muted-foreground/70" data-testid="dep-tipo">
                   {{ tipoLabel(req.type) }}
                 </span>
                 <button
                   v-if="canEdit"
                   type="button"
-                  class="inline-flex min-h-10 flex-none items-center rounded-control border border-borde-fuerte bg-tarjeta px-2 py-1 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  class="inline-flex min-h-10 flex-none items-center rounded-md border border-input bg-card px-2 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   data-testid="dep-quitar"
                   @click="quitarRequisito(req)"
                 >
@@ -780,25 +780,25 @@ watch(
                 </button>
               </li>
             </ul>
-            <p v-else class="mt-1 text-cp-xs text-texto-tenue">
+            <p v-else class="mt-1 text-xs text-muted-foreground/70">
               Esta tarea no depende de ninguna otra.
             </p>
           </div>
 
           <div class="mt-3">
-            <p class="text-cp-xs font-medium text-texto-tenue">Dependientes</p>
+            <p class="text-xs font-medium text-muted-foreground/70">Dependientes</p>
             <ul v-if="dependientes.length" class="mt-1 space-y-1" data-testid="deps-dependientes">
               <li
                 v-for="dep in dependientes"
                 :key="dep.id"
-                class="flex items-center gap-2 text-cp-sm text-texto"
+                class="flex items-center gap-2 text-sm text-foreground"
                 data-testid="dep-dependiente"
               >
                 <span class="min-w-0 flex-1 truncate">{{ tituloTarea(dep.task_id) }}</span>
-                <span class="shrink-0 text-cp-xs text-texto-tenue">{{ tipoLabel(dep.type) }}</span>
+                <span class="shrink-0 text-xs text-muted-foreground/70">{{ tipoLabel(dep.type) }}</span>
               </li>
             </ul>
-            <p v-else class="mt-1 text-cp-xs text-texto-tenue">
+            <p v-else class="mt-1 text-xs text-muted-foreground/70">
               Ninguna tarea depende de esta.
             </p>
           </div>
@@ -806,7 +806,7 @@ watch(
           <form v-if="canEdit" class="mt-3 flex flex-wrap items-center gap-2" @submit.prevent="anadirDependencia">
             <select
               v-model="newDependsOn"
-              class="min-h-10 min-w-0 flex-1 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-2 py-1.5 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="min-h-10 min-w-0 flex-1 cursor-pointer rounded-md border border-input bg-card px-2 py-1.5 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="dep-new-task"
             >
               <option value="" disabled>
@@ -818,7 +818,7 @@ watch(
             </select>
             <select
               v-model="newDepType"
-              class="min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-2 py-1.5 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="min-h-10 cursor-pointer rounded-md border border-input bg-card px-2 py-1.5 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="dep-new-type"
             >
               <option value="precedes">Debe terminar antes</option>
@@ -827,7 +827,7 @@ watch(
             <button
               type="submit"
               :disabled="!newDependsOn || saving"
-              class="inline-flex min-h-10 flex-none items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-xs font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+              class="inline-flex min-h-10 flex-none items-center rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="dep-add"
             >
               Añadir
@@ -835,29 +835,29 @@ watch(
           </form>
         </section>
 
-        <section class="border-t border-borde-suave pt-4">
-          <h3 class="font-titulo text-cp-titulo font-bold text-texto-marca">Actividad</h3>
+        <section class="border-t border-border/50 pt-4">
+          <h3 class="font-sans text-lg font-bold text-accent-foreground">Actividad</h3>
 
           <ul v-if="activity.length" class="mt-2 space-y-1.5" data-testid="task-activity">
             <li
               v-for="entry in activity"
               :key="entry.id"
-              class="text-cp-sm text-texto"
+              class="text-sm text-foreground"
               data-testid="task-activity-entry"
             >
               <span class="font-semibold">{{ entry.actor_name }}</span>
-              <span class="text-texto-suave">{{ actionLabel(entry, estados.value) }}</span>
-              <span class="ml-1 text-cp-xs text-texto-tenue">{{ relativeTime(entry.created_at) }}</span>
+              <span class="text-muted-foreground">{{ actionLabel(entry, estados.value) }}</span>
+              <span class="ml-1 text-xs text-muted-foreground/70">{{ relativeTime(entry.created_at) }}</span>
             </li>
           </ul>
-          <p v-else class="mt-2 text-cp-xs text-texto-tenue">Todavía no hay actividad registrada.</p>
+          <p v-else class="mt-2 text-xs text-muted-foreground/70">Todavía no hay actividad registrada.</p>
         </section>
 
-        <section v-if="canEdit" class="border-t border-borde-suave pt-4">
+        <section v-if="canEdit" class="border-t border-border/50 pt-4">
           <div v-if="!confirmingDelete" class="flex justify-end">
             <button
               type="button"
-              class="inline-flex min-h-10 items-center rounded-control border border-peligro-borde bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-card px-3 py-1.5 text-xs font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="task-delete"
               @click="confirmingDelete = true"
             >
@@ -865,13 +865,13 @@ watch(
             </button>
           </div>
           <div v-else class="space-y-2">
-            <p class="text-cp-xs text-peligro-texto">
+            <p class="text-xs text-destructive">
               Se borra la tarea con sus comentarios y su lista de comprobación. No hay vuelta atrás.
             </p>
             <div class="flex justify-end gap-2">
               <button
                 type="button"
-                class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 @click="confirmingDelete = false"
               >
                 Cancelar
@@ -879,7 +879,7 @@ watch(
               <button
                 type="button"
                 :disabled="saving"
-                class="inline-flex min-h-10 items-center rounded-control bg-peligro-texto px-3 py-1.5 text-cp-xs font-semibold text-sobre-primario transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+                class="inline-flex min-h-10 items-center rounded-md bg-destructive px-3 py-1.5 text-xs font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
                 data-testid="task-delete-confirm"
                 @click="eliminar"
               >
@@ -896,7 +896,7 @@ watch(
       <button
         type="button"
         :disabled="!hasChanges || saving"
-        class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+        class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
         data-testid="task-save"
         @click="guardar"
       >

@@ -220,10 +220,10 @@ function onKeydown(task, event) {
       <div class="flex items-baseline justify-between gap-2">
         <p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
           <span class="text-3xl font-semibold tabular-nums">{{ cell.hours }} h</span>
-          <span class="text-sm text-texto-tenue">de {{ cell.capacity ?? '—' }} h</span>
+          <span class="text-sm text-muted-foreground/70">de {{ cell.capacity ?? '—' }} h</span>
           <span
             v-if="free !== null"
-            class="text-sm font-medium tabular-nums text-texto"
+            class="text-sm font-medium tabular-nums text-foreground"
             data-testid="cell-free"
           >
             libre {{ free }} h
@@ -234,7 +234,7 @@ function onKeydown(task, event) {
           -->
           <span
             v-if="diffReal !== null"
-            class="text-sm font-medium tabular-nums text-texto"
+            class="text-sm font-medium tabular-nums text-foreground"
             data-testid="cell-real"
           >
             registrado {{ formatHours(cell.hours_actual) }} · plan {{ formatHours(cell.hours) }} · {{
@@ -243,7 +243,7 @@ function onKeydown(task, event) {
           </span>
           <span
             v-else-if="cell.hours_actual === null"
-            class="text-sm text-texto-tenue"
+            class="text-sm text-muted-foreground/70"
             data-testid="cell-real"
           >
             sin imputar
@@ -257,9 +257,9 @@ function onKeydown(task, event) {
           {{ loadLabel(state) }} · {{ percentage }}
         </span>
       </div>
-      <span class="block h-2 w-full rounded-pastilla bg-borde">
+      <span class="block h-2 w-full rounded-full bg-border">
         <span
-          class="block h-2 rounded-pastilla"
+          class="block h-2 rounded-full"
           :class="aspect.bar"
           :style="{ width: `${Math.min(100, ratio ?? 0)}%` }"
         ></span>
@@ -272,7 +272,7 @@ function onKeydown(task, event) {
       >
         {{ policyLine }}
       </p>
-      <p v-if="notes.length" class="text-xs text-texto-tenue" data-testid="cell-notes">
+      <p v-if="notes.length" class="text-xs text-muted-foreground/70" data-testid="cell-notes">
         {{ notes.join(' · ') }}
       </p>
     </div>
@@ -292,7 +292,7 @@ function onKeydown(task, event) {
       <template #footer="{ submit }">
         <button
           type="button"
-          class="rounded-control border border-borde-fuerte px-3 py-2 text-sm"
+          class="rounded-md border border-input px-3 py-2 text-sm"
           @click="cerrarForm"
         >
           Cancelar
@@ -301,22 +301,22 @@ function onKeydown(task, event) {
           type="button"
           @click="submit"
           :disabled="saving"
-          class="rounded-control bg-primario-fuerte px-3 py-2 text-sm font-medium text-sobre-primario disabled:opacity-60"
+          class="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
         >
           {{ saving ? 'Guardando...' : 'Guardar' }}
         </button>
       </template>
     </ModalDialog>
 
-    <div v-if="tasks.length === 0" class="rounded-tarjeta border border-dashed border-borde-fuerte p-3">
+    <div v-if="tasks.length === 0" class="rounded-lg border border-dashed border-input p-3">
       <p class="text-sm font-semibold">Semana libre</p>
-      <p v-if="free !== null && free > 0" class="mt-1 text-xs text-texto-tenue">
+      <p v-if="free !== null && free > 0" class="mt-1 text-xs text-muted-foreground/70">
         Puedes asignar hasta {{ free }} h a esta persona sin sobrecargarla.
       </p>
       <button
         v-if="canCreate"
         type="button"
-        class="mt-2 rounded-control bg-primario-fuerte px-3 py-1.5 text-xs font-medium text-sobre-primario"
+        class="mt-2 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground"
         data-testid="cell-assign"
         @click="startCreate"
       >
@@ -328,8 +328,8 @@ function onKeydown(task, event) {
       <li
         v-for="task in tasks"
         :key="task.id"
-        class="rounded-tarjeta border bg-tarjeta p-3"
-        :class="provisionalIds.has(task.project_id) ? 'border-dashed border-borde-fuerte' : 'border-borde'"
+        class="rounded-lg border bg-card p-3"
+        :class="provisionalIds.has(task.project_id) ? 'border-dashed border-input' : 'border-border'"
         tabindex="0"
         draggable="true"
         data-testid="breakdown-task"
@@ -340,10 +340,10 @@ function onKeydown(task, event) {
         <div class="flex items-start justify-between gap-2">
           <div class="min-w-0">
             <p class="truncate text-sm font-medium">{{ task.title }}</p>
-            <p class="text-xs text-texto-tenue">
+            <p class="text-xs text-muted-foreground/70">
               <span
                 v-if="projectName(task)"
-                class="rounded-control bg-neutro-fondo px-1 py-px text-[11px] font-medium text-texto-suave"
+                class="rounded-md bg-muted px-1 py-px text-[11px] font-medium text-muted-foreground"
               >
                 {{ projectName(task) }}
                 <span v-if="provisionalIds.has(task.project_id)">(provisional)</span>
@@ -357,7 +357,7 @@ function onKeydown(task, event) {
             <!-- Asignada pero sin horas: la pastilla de aviso la subraya. -->
             <span
               v-if="Number(taskHours(task)) === 0"
-              class="rounded-control border border-aviso-borde bg-aviso-fondo px-1.5 py-0.5 font-mono text-cp-micro font-semibold text-aviso-texto"
+              class="rounded-md border border-aviso-borde bg-aviso-fondo px-1.5 py-0.5 font-mono text-xs font-semibold text-aviso-texto"
               title="La tarea esta asignada pero no aporta horas"
               data-testid="breakdown-task-zero"
             >
@@ -368,14 +368,14 @@ function onKeydown(task, event) {
 
         <div
           v-if="reassigning && reassigning.task.id === task.id"
-          class="rounded-control border border-borde bg-lienzo p-2"
+          class="rounded-md border border-border bg-background p-2"
         >
           <label class="block">
             <span class="text-xs font-medium">Reasignar a</span>
             <div class="mt-1 flex gap-2">
               <select
                 v-model="reassigning.target"
-                class="flex-1 rounded-control border border-borde-fuerte px-2 py-1 text-xs"
+                class="flex-1 rounded-md border border-input px-2 py-1 text-xs"
                 aria-label="Reasignar tarea"
               >
                 <option v-for="member in otherMembers" :key="member.user_id" :value="member.user_id">
@@ -384,14 +384,14 @@ function onKeydown(task, event) {
               </select>
               <button
                 type="button"
-                class="rounded-control bg-primario-fuerte px-2 py-1 text-xs text-sobre-primario"
+                class="rounded-md bg-primary px-2 py-1 text-xs text-primary-foreground"
                 @click="emit('reassign', reassigning.task, reassigning.target); reassigning = null"
               >
                 Mover
               </button>
               <button
                 type="button"
-                class="rounded-control border border-borde-fuerte px-2 py-1 text-xs"
+                class="rounded-md border border-input px-2 py-1 text-xs"
                 @click="reassigning = null"
               >
                 Cancelar
@@ -403,14 +403,14 @@ function onKeydown(task, event) {
         <div v-else class="mt-2 flex flex-wrap gap-2 text-xs">
           <button
             type="button"
-            class="rounded-control border border-borde-fuerte px-2 py-1"
+            class="rounded-md border border-input px-2 py-1"
             @click="editing = task"
           >
             Editar
           </button>
           <button
             type="button"
-            class="rounded-control border border-borde-fuerte px-2 py-1"
+            class="rounded-md border border-input px-2 py-1"
             :disabled="candidatesFor(task).length === 0"
             @click="reassigning = { task, target: candidatesFor(task)[0]?.user_id ?? null }"
           >
@@ -418,7 +418,7 @@ function onKeydown(task, event) {
           </button>
           <button
             type="button"
-            class="rounded-control border border-peligro-borde px-2 py-1 text-peligro-texto"
+            class="rounded-md border border-destructive/30 px-2 py-1 text-destructive"
             @click="emit('delete', task)"
           >
             Eliminar
@@ -426,17 +426,17 @@ function onKeydown(task, event) {
         </div>
       </li>
 
-      <li class="text-xs text-texto-tenue">
+      <li class="text-xs text-muted-foreground/70">
         Arrastra una tarea a otra fila para reasignarla. Con el teclado:
         Mayús y las flechas arriba o abajo.
       </li>
     </ul>
 
-    <div class="flex flex-wrap gap-2 border-t border-borde pt-3">
+    <div class="flex flex-wrap gap-2 border-t border-border pt-3">
       <button
         v-if="canCreate"
         type="button"
-        class="rounded-control bg-primario-fuerte px-3 py-2 text-xs font-medium text-sobre-primario"
+        class="rounded-md bg-primary px-3 py-2 text-xs font-medium text-primary-foreground"
         data-testid="cell-new-task"
         @click="startCreate"
       >
@@ -444,7 +444,7 @@ function onKeydown(task, event) {
       </button>
       <RouterLink
         :to="ganttLink"
-        class="rounded-control border border-borde-fuerte px-3 py-2 text-xs font-medium text-texto"
+        class="rounded-md border border-input px-3 py-2 text-xs font-medium text-foreground"
         data-testid="cell-gantt"
       >
         Ver en el Gantt

@@ -541,11 +541,11 @@ describe('TaskDetailDialog', () => {
     const wrapper = await mountPanel()
 
     const titulo = wrapper.find('[data-testid="task-form"] input')
-    for (const clase of ['rounded-control', 'border-borde-fuerte', 'bg-tarjeta', 'text-cp-sm']) {
+    for (const clase of ['rounded-md', 'border-input', 'bg-card', 'text-sm']) {
       expect(titulo.classes()).toContain(clase)
     }
     const estado = wrapper.find('[data-testid="task-status"]')
-    expect(estado.classes()).toContain('border-borde-fuerte')
-    expect(estado.classes()).toContain('bg-tarjeta')
+    expect(estado.classes()).toContain('border-input')
+    expect(estado.classes()).toContain('bg-card')
   })
 })

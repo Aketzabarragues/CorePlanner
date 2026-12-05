@@ -76,7 +76,7 @@ const colorIcono = computed(() =>
 <template>
   <div
     :role="variant === ERROR || alert ? 'alert' : 'status'"
-    class="flex items-start gap-2 rounded-control border px-3.5 py-2.5 text-cp-sm"
+    class="flex items-start gap-2 rounded-md border px-3.5 py-2.5 text-sm"
     :class="TONOS[variant]"
   >
     <span class="mt-0.5 h-4 w-4 flex-none" :class="colorIcono">
@@ -91,7 +91,7 @@ const colorIcono = computed(() =>
     <button
       v-if="actionLabel"
       type="button"
-      class="flex-none self-center rounded-control px-2 py-1 font-medium underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+      class="flex-none self-center rounded-md px-2 py-1 font-medium underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       @click="emit('action')"
     >
       {{ actionLabel }}
@@ -100,7 +100,7 @@ const colorIcono = computed(() =>
     <button
       v-if="dismissible"
       type="button"
-      class="flex-none self-center rounded-control px-1 text-lg leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+      class="flex-none self-center rounded-md px-1 text-lg leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       title="Cerrar aviso"
       aria-label="Cerrar aviso"
       @click="emit('dismiss')"

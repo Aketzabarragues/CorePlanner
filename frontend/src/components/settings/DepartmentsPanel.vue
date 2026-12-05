@@ -95,36 +95,36 @@ useConfigAccion({ etiqueta: '+ Nuevo departamento', onClick: openCreate })
 </script>
 
 <template>
-  <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
+  <section class="rounded-lg border border-border bg-card shadow-sm">
     <div class="overflow-x-auto">
-      <table class="w-full text-cp-sm">
-        <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
+      <table class="w-full text-sm">
+        <thead class="bg-muted text-left text-xs text-muted-foreground/70">
           <tr>
             <th class="px-3 py-2.5 font-semibold">Departamento</th>
             <th class="px-3 py-2.5 font-semibold">Responsable</th>
             <th />
           </tr>
         </thead>
-        <tbody class="divide-y divide-borde-suave">
+        <tbody class="divide-y divide-border/50">
           <tr
             v-for="department in props.departments"
             :key="department.id"
           >
-            <td class="px-3 py-2 font-medium text-texto">
+            <td class="px-3 py-2 font-medium text-foreground">
               <span
-                class="mr-2 inline-block h-3 w-3 rounded-full align-middle bg-borde-fuerte"
+                class="mr-2 inline-block h-3 w-3 rounded-full align-middle bg-input"
                 :style="department.color ? { backgroundColor: department.color } : undefined"
                 :data-testid="`department-color-${department.id}`"
               ></span>
               {{ department.name }}
             </td>
-            <td class="px-3 py-2 text-texto-suave">
+            <td class="px-3 py-2 text-muted-foreground">
               {{ department.manager_name ?? 'Sin responsable' }}
             </td>
             <td class="px-3 py-2 text-right">
               <button
                 type="button"
-                class="rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 @click="edit(department)"
               >
                 Editar
@@ -142,18 +142,18 @@ useConfigAccion({ etiqueta: '+ Nuevo departamento', onClick: openCreate })
     >
       <form id="form-departamento" @submit.prevent="save">
         <div class="grid grid-cols-2 gap-3">
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Nombre
             <input
               v-model="form.name"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Responsable
             <select
               v-model="form.manager_id"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">Sin responsable</option>
               <option v-for="person in props.people" :key="person.id" :value="String(person.id)">
@@ -173,7 +173,7 @@ useConfigAccion({ etiqueta: '+ Nuevo departamento', onClick: openCreate })
       <template #footer="{ submit }">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="closeForm"
         >
           Cancelar
@@ -182,7 +182,7 @@ useConfigAccion({ etiqueta: '+ Nuevo departamento', onClick: openCreate })
           type="button"
           @click="submit"
           :disabled="saving"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
         >
           {{ editing ? 'Guardar cambios' : 'Crear' }}
         </button>

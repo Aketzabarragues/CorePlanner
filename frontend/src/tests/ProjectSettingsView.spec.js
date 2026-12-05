@@ -495,24 +495,24 @@ describe('ProjectSettingsView · estados de tarea', () => {
     const wrapper = await mountView()
 
     const nombre = wrapper.find('[data-testid="project-name"]')
-    for (const clase of ['rounded-control', 'border-borde-fuerte', 'bg-tarjeta', 'text-cp-sm']) {
+    for (const clase of ['rounded-md', 'border-input', 'bg-card', 'text-sm']) {
       expect(nombre.classes()).toContain(clase)
     }
 
     const guardar = wrapper.find('[data-testid="save-project"]')
-    for (const clase of ['bg-primario-fuerte', 'text-sobre-primario', 'shadow-primaria']) {
+    for (const clase of ['bg-primary', 'text-primary-foreground', 'shadow-md']) {
       expect(guardar.classes()).toContain(clase)
     }
 
     const seccion = wrapper.find('[data-testid="task-statuses-section"]')
-    for (const clase of ['rounded-tarjeta', 'border-borde', 'bg-tarjeta', 'shadow-tarjeta']) {
+    for (const clase of ['rounded-lg', 'border-border', 'bg-card', 'shadow-sm']) {
       expect(seccion.classes()).toContain(clase)
     }
     expect(seccion.find('thead tr').classes()).not.toContain('uppercase')
     expect(seccion.find('thead tr').classes()).toContain('font-semibold')
 
     const borrar = wrapper.find('[data-testid="task-status-delete"]')
-    for (const clase of ['bg-tarjeta', 'text-peligro-texto', 'border-peligro-borde']) {
+    for (const clase of ['bg-card', 'text-destructive', 'border-destructive/30']) {
       expect(borrar.classes()).toContain(clase)
     }
   })

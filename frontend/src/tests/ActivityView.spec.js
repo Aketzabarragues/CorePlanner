@@ -216,7 +216,7 @@ describe('ActivityView', () => {
     const cabecera = wrapper.find('[data-testid="activity-day"]')
     expect(cabecera.find('h2').classes()).not.toContain('uppercase')
     expect(cabecera.find('h2').classes()).not.toContain('tracking-wider')
-    expect(cabecera.find('h2').classes()).toContain('text-cp-xs')
+    expect(cabecera.find('h2').classes()).toContain('text-xs')
     expect(cabecera.find('h2').classes()).toContain('font-bold')
     expect(cabecera.text()).not.toMatch(/\d+\s+event/)
   })

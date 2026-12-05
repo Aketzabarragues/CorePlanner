@@ -248,7 +248,7 @@ useTaskReload(load)
           <template #actions>
             <div class="flex flex-wrap items-center gap-2">
               <span
-                class="inline-flex items-center gap-1.5 rounded-pastilla px-2.5 py-1 text-cp-xs font-semibold"
+                class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold"
                 :class="PILDORA_ESTADO[status.tone]"
                 data-testid="project-status"
               >
@@ -261,14 +261,14 @@ useTaskReload(load)
               </span>
               <RouterLink
                 :to="`/capacity?project=${project.id}`"
-                class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="project-go-capacity"
               >
                 Ver su capacidad
               </RouterLink>
               <RouterLink
                 :to="`/gantt?project=${project.id}`"
-                class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="project-go-gantt"
               >
                 Ver su Gantt
@@ -277,19 +277,19 @@ useTaskReload(load)
           </template>
         </PageHeader>
 
-        <p class="mb-3 text-cp-sm text-texto-tenue">
+        <p class="mb-3 text-sm text-muted-foreground/70">
           Responsable: {{ project.owner_name ?? 'sin asignar' }}
         </p>
 
         <nav
           aria-label="Secciones del proyecto"
-          class="mb-4 inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-control bg-tarjeta-suave p-1"
+          class="mb-4 inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-md bg-muted p-1"
         >
           <RouterLink
             v-for="item in TABS"
             :key="item.name"
             :to="item.to()"
-            class="inline-flex min-h-9 whitespace-nowrap rounded-control px-3 py-1.5 text-cp-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="inline-flex min-h-9 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             :class="tabClass(item.name)"
             :data-testid="`project-tab-${item.name.toLowerCase()}`"
           >
@@ -298,57 +298,57 @@ useTaskReload(load)
         </nav>
 
         <div class="mb-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold text-texto-tenue">
+          <article class="rounded-lg border border-border bg-card p-4 shadow-sm">
+            <span class="text-xs font-semibold text-muted-foreground/70">
               Avance
             </span>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="font-mono text-cp-kpi font-bold tabular-nums text-texto-marca">
+              <span class="font-mono text-2xl font-bold tabular-nums text-accent-foreground">
                 {{ avance }} %
               </span>
-              <span class="font-mono text-cp-sm tabular-nums text-texto-tenue">
+              <span class="font-mono text-sm tabular-nums text-muted-foreground/70">
                 {{ hechas }}/{{ totalTasks }}
               </span>
             </div>
-            <div class="mt-3 h-1.5 w-full overflow-hidden rounded-pastilla bg-tarjeta-suave">
-              <div class="h-full rounded-pastilla bg-primario" :style="{ width: `${avance}%` }"></div>
+            <div class="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
+              <div class="h-full rounded-full bg-primary" :style="{ width: `${avance}%` }"></div>
             </div>
           </article>
 
-          <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold text-texto-tenue">
+          <article class="rounded-lg border border-border bg-card p-4 shadow-sm">
+            <span class="text-xs font-semibold text-muted-foreground/70">
               Carga de la semana
             </span>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="font-mono text-cp-kpi font-bold tabular-nums text-texto-marca">
+              <span class="font-mono text-2xl font-bold tabular-nums text-accent-foreground">
                 {{ formatHours(cargaSemana) }}
               </span>
-              <span class="font-mono text-cp-sm text-texto-tenue">h</span>
+              <span class="font-mono text-sm text-muted-foreground/70">h</span>
             </div>
-            <p class="mt-2.5 text-cp-xs text-texto-tenue">
+            <p class="mt-2.5 text-xs text-muted-foreground/70">
               {{ formatHours(totalHours) }} en el proyecto
             </p>
           </article>
 
-          <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold text-texto-tenue">
+          <article class="rounded-lg border border-border bg-card p-4 shadow-sm">
+            <span class="text-xs font-semibold text-muted-foreground/70">
               Personas
             </span>
             <div class="mt-2 flex items-baseline gap-2">
-              <span class="font-mono text-cp-kpi font-bold tabular-nums text-texto-marca">
+              <span class="font-mono text-2xl font-bold tabular-nums text-accent-foreground">
                 {{ team.length }}
               </span>
-              <span class="text-cp-sm text-texto-tenue">
+              <span class="text-sm text-muted-foreground/70">
                 {{ team.length === 1 ? 'persona' : 'personas' }}
               </span>
             </div>
-            <p class="mt-2.5 text-cp-xs text-texto-tenue">
+            <p class="mt-2.5 text-xs text-muted-foreground/70">
               {{ formatHours(totalHours) }} repartidas
             </p>
           </article>
 
-          <article class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
-            <span class="text-cp-micro font-semibold text-texto-tenue">
+          <article class="rounded-lg border border-border bg-card p-4 shadow-sm">
+            <span class="text-xs font-semibold text-muted-foreground/70">
               Tareas por estado
             </span>
             <div class="mt-2 space-y-1">
@@ -358,12 +358,12 @@ useTaskReload(load)
                 class="flex items-center justify-between gap-2"
               >
                 <span
-                  class="inline-flex items-center rounded-pastilla px-2 py-0.5 text-cp-micro font-semibold"
+                  class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold"
                   :style="statusPill(item.status, estados.value)"
                 >
                   {{ item.label }}
                 </span>
-                <span class="font-mono text-cp-sm font-bold tabular-nums text-texto-marca">
+                <span class="font-mono text-sm font-bold tabular-nums text-accent-foreground">
                   {{ item.count }}
                 </span>
               </div>
@@ -374,17 +374,17 @@ useTaskReload(load)
         <div class="grid gap-4 lg:grid-cols-3">
           <section
             aria-label="Estado de las tareas"
-            class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta lg:col-span-2"
+            class="rounded-lg border border-border bg-card p-4 shadow-sm lg:col-span-2"
           >
             <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-              <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">Estado de las tareas</h2>
-              <span class="text-cp-xs text-texto-tenue">
+              <h2 class="font-sans text-lg font-bold text-accent-foreground">Estado de las tareas</h2>
+              <span class="text-xs text-muted-foreground/70">
                 {{ plural(totalTasks, 'tarea', 'tareas') }} en el proyecto
               </span>
             </div>
 
             <div
-              class="flex h-3 overflow-hidden rounded-pastilla"
+              class="flex h-3 overflow-hidden rounded-full"
               role="img"
               :aria-label="ariaTareas"
               data-testid="project-status-bar"
@@ -400,23 +400,23 @@ useTaskReload(load)
               <div
                 v-for="item in statusSegments"
                 :key="item.status"
-                class="rounded-control border border-borde bg-tarjeta-suave p-2.5"
+                class="rounded-md border border-border bg-muted p-2.5"
                 data-testid="project-status-count"
               >
                 <span
-                  class="inline-flex items-center rounded-pastilla px-2 py-0.5 text-cp-micro font-semibold"
+                  class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold"
                   :style="statusPill(item.status, estados.value)"
                 >
                   {{ item.label }}
                 </span>
-                <p class="mt-1.5 font-mono text-cp-titulo font-bold tabular-nums text-texto-marca">
+                <p class="mt-1.5 font-mono text-lg font-bold tabular-nums text-accent-foreground">
                   {{ item.count }}
                 </p>
               </div>
             </div>
 
-            <div class="mt-4 border-t border-borde pt-3">
-              <p class="mb-2 text-cp-xs font-semibold text-texto">
+            <div class="mt-4 border-t border-border pt-3">
+              <p class="mb-2 text-xs font-semibold text-foreground">
                 Horas del proyecto por semana
               </p>
               <div
@@ -430,16 +430,16 @@ useTaskReload(load)
                   :key="item.week"
                   class="flex min-w-0 flex-1 flex-col items-center gap-1"
                 >
-                  <span class="text-cp-xs font-semibold tabular-nums text-texto">
+                  <span class="text-xs font-semibold tabular-nums text-foreground">
                     {{ formatHours(item.hours) }}
                   </span>
-                  <span class="flex h-24 w-full items-end rounded bg-tarjeta-suave">
+                  <span class="flex h-24 w-full items-end rounded bg-muted">
                     <span
-                      class="w-full rounded-t bg-primario-medio"
+                      class="w-full rounded-t bg-primary/60"
                       :style="{ height: `${Math.max(2, weekBarWidth(item))}%` }"
                     />
                   </span>
-                  <span class="text-cp-micro tabular-nums text-texto-tenue">
+                  <span class="text-xs tabular-nums text-muted-foreground/70">
                     Sem {{ weekNumber(item.week) }}
                   </span>
                 </div>
@@ -447,12 +447,12 @@ useTaskReload(load)
             </div>
           </section>
 
-          <section aria-label="Equipo del proyecto" class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
+          <section aria-label="Equipo del proyecto" class="rounded-lg border border-border bg-card p-4 shadow-sm">
             <div class="mb-2 flex items-center justify-between gap-2">
-              <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">Equipo</h2>
+              <h2 class="font-sans text-lg font-bold text-accent-foreground">Equipo</h2>
               <RouterLink
                 :to="`/projects/${project.id}/members`"
-                class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Gestionar miembros
               </RouterLink>
@@ -462,34 +462,34 @@ useTaskReload(load)
                 v-for="member in team"
                 :key="member.user_id"
                 role="listitem"
-                class="flex items-center gap-3 border-t border-borde-suave py-2 first:border-t-0"
+                class="flex items-center gap-3 border-t border-border/50 py-2 first:border-t-0"
                 data-testid="project-team-row"
               >
                 <span
-                  class="flex h-8 w-8 flex-none items-center justify-center rounded-avatar bg-tarjeta-suave text-cp-xs font-semibold text-texto"
+                  class="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-muted text-xs font-semibold text-foreground"
                 >
                   {{ member.name.slice(0, 1) }}
                 </span>
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-cp-sm font-semibold text-texto">{{ member.name }}</p>
-                  <p class="truncate text-cp-xs text-texto-tenue">{{ member.role }}</p>
+                  <p class="truncate text-sm font-semibold text-foreground">{{ member.name }}</p>
+                  <p class="truncate text-xs text-muted-foreground/70">{{ member.role }}</p>
                 </div>
-                <span class="text-cp-sm tabular-nums text-texto">
+                <span class="text-sm tabular-nums text-foreground">
                   {{ formatHours(member.hours) }}
                 </span>
               </div>
-              <p v-if="!team.length" class="py-2 text-cp-sm text-texto-tenue">
+              <p v-if="!team.length" class="py-2 text-sm text-muted-foreground/70">
                 Todavía no hay nadie en el proyecto.
               </p>
             </div>
-            <p class="mt-2 border-t border-borde pt-2 text-cp-xs text-texto-tenue">
+            <p class="mt-2 border-t border-border pt-2 text-xs text-muted-foreground/70">
               {{ formatHours(totalHours) }} repartidas entre {{ plural(team.length, 'persona', 'personas') }}.
             </p>
           </section>
         </div>
       </template>
 
-      <p v-else class="rounded-tarjeta border border-dashed border-borde-fuerte bg-tarjeta p-6 text-center text-cp-sm text-texto-tenue">
+      <p v-else class="rounded-lg border border-dashed border-input bg-card p-6 text-center text-sm text-muted-foreground/70">
         No se ha encontrado el proyecto.
       </p>
     </AsyncState>

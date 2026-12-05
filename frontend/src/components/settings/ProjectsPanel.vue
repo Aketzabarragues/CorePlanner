@@ -131,10 +131,10 @@ useConfigAccion({ etiqueta: '+ Nuevo proyecto', onClick: openCreate })
 </script>
 
 <template>
-  <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
+  <section class="rounded-lg border border-border bg-card shadow-sm">
     <div class="overflow-x-auto">
-      <table class="w-full text-cp-sm" data-testid="projects-table">
-        <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
+      <table class="w-full text-sm" data-testid="projects-table">
+        <thead class="bg-muted text-left text-xs text-muted-foreground/70">
           <tr>
             <th class="px-3 py-2.5 font-semibold">Proyecto</th>
             <th class="px-3 py-2.5 font-semibold">Departamento</th>
@@ -143,30 +143,30 @@ useConfigAccion({ etiqueta: '+ Nuevo proyecto', onClick: openCreate })
             <th />
           </tr>
         </thead>
-        <tbody class="divide-y divide-borde-suave">
+        <tbody class="divide-y divide-border/50">
           <tr v-for="project in props.projects" :key="project.id">
-            <td class="px-3 py-2 font-medium text-texto">
+            <td class="px-3 py-2 font-medium text-foreground">
               <span
-                class="mr-2 inline-block h-3 w-3 rounded-full align-middle bg-borde-fuerte"
+                class="mr-2 inline-block h-3 w-3 rounded-full align-middle bg-input"
                 :style="project.color ? { backgroundColor: project.color } : undefined"
                 :data-testid="`project-color-${project.id}`"
               ></span>
               {{ project.name }}
               <span
                 v-if="project.is_provisional"
-                class="ml-1 text-cp-micro font-medium text-texto-tenue"
+                class="ml-1 text-xs font-medium text-muted-foreground/70"
                 data-testid="project-provisional-label"
               >
                 Provisional
               </span>
             </td>
-            <td class="px-3 py-2 text-texto-suave">{{ departmentName(project.department_id) }}</td>
-            <td class="px-3 py-2 text-texto-suave">{{ personName(project.owner_id) }}</td>
-            <td class="px-3 py-2 text-texto-suave">{{ projectStatus(project.status).label }}</td>
+            <td class="px-3 py-2 text-muted-foreground">{{ departmentName(project.department_id) }}</td>
+            <td class="px-3 py-2 text-muted-foreground">{{ personName(project.owner_id) }}</td>
+            <td class="px-3 py-2 text-muted-foreground">{{ projectStatus(project.status).label }}</td>
             <td class="px-3 py-2 text-right">
               <button
                 type="button"
-                class="rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 @click="edit(project)"
               >
                 Editar
@@ -184,29 +184,29 @@ useConfigAccion({ etiqueta: '+ Nuevo proyecto', onClick: openCreate })
     >
       <form id="form-proyecto" @submit.prevent="save">
         <div class="grid grid-cols-2 gap-3">
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Nombre
             <input
               v-model="form.name"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Estado
             <select
               v-model="form.status"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option v-for="status in STATUSES" :key="status.value" :value="status.value">
                 {{ status.label }}
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Departamento que lo gestiona
             <select
               v-model="form.department_id"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">Sin departamento</option>
               <option
@@ -218,11 +218,11 @@ useConfigAccion({ etiqueta: '+ Nuevo proyecto', onClick: openCreate })
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Responsable
             <select
               v-model="form.owner_id"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">Sin responsable</option>
               <option v-for="person in props.people" :key="person.id" :value="String(person.id)">
@@ -234,24 +234,24 @@ useConfigAccion({ etiqueta: '+ Nuevo proyecto', onClick: openCreate })
 
         <ColorPicker v-if="editing" v-model="form.color" class="mt-3" />
 
-        <label class="mt-3 flex items-center gap-2 text-cp-sm font-medium text-texto">
+        <label class="mt-3 flex items-center gap-2 text-sm font-medium text-foreground">
           <span>Provisional</span>
           <button
             type="button"
             role="switch"
             :aria-checked="form.is_provisional"
             data-testid="project-provisional-switch"
-            class="relative h-5 w-9 rounded-pastilla transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-            :class="form.is_provisional ? 'bg-primario-fuerte' : 'bg-borde-fuerte'"
+            class="relative h-5 w-9 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            :class="form.is_provisional ? 'bg-primary' : 'bg-input'"
             @click="form.is_provisional = !form.is_provisional"
           >
             <span
-              class="absolute top-0.5 h-4 w-4 rounded-pastilla bg-tarjeta transition-all"
+              class="absolute top-0.5 h-4 w-4 rounded-full bg-card transition-all"
               :class="form.is_provisional ? 'left-[18px]' : 'left-0.5'"
             ></span>
           </button>
         </label>
-        <p class="text-cp-xs text-texto-tenue">
+        <p class="text-xs text-muted-foreground/70">
           Proyecto en estudio: sus horas solo se cuentan con «Contar lo provisional».
         </p>
 
@@ -263,7 +263,7 @@ useConfigAccion({ etiqueta: '+ Nuevo proyecto', onClick: openCreate })
       <template #footer="{ submit }">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="closeForm"
         >
           Cancelar
@@ -272,7 +272,7 @@ useConfigAccion({ etiqueta: '+ Nuevo proyecto', onClick: openCreate })
           type="button"
           @click="submit"
           :disabled="saving"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
         >
           {{ editing ? 'Guardar cambios' : 'Crear' }}
         </button>

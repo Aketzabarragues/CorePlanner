@@ -74,11 +74,11 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
   <div ref="root" class="relative">
     <button
       type="button"
-      class="relative inline-flex items-center justify-center rounded-control border bg-tarjeta p-1.5 text-texto-suave transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco 2xl:w-auto 2xl:gap-2 2xl:px-3"
+      class="relative inline-flex items-center justify-center rounded-md border bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring 2xl:w-auto 2xl:gap-2 2xl:px-3"
       :class="[
         ocultosCount
-          ? 'border-primario-fuerte text-primario-fuerte'
-          : 'border-borde-fuerte',
+          ? 'border-primary text-primary'
+          : 'border-input',
         etiqueta ? 'gap-2 px-3' : '',
       ]"
       :aria-expanded="abierto"
@@ -90,14 +90,14 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
         <AppIcon name="users" />
       </span>
       <span
-        class="text-cp-sm font-medium"
+        class="text-sm font-medium"
         :class="etiqueta ? '' : 'hidden 2xl:inline'"
       >
         {{ etiqueta || 'Mostrar/ocultar' }}
       </span>
       <span
         v-if="ocultosCount"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 text-[10px] font-semibold tabular-nums text-texto-inverso"
+        class="rounded-full bg-primary px-1.5 text-[10px] font-semibold tabular-nums text-primary-foreground"
         data-testid="hidden-count"
       >
         {{ ocultosCount }} {{ ocultosCount === 1 ? 'oculto' : 'ocultos' }}
@@ -106,17 +106,17 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 
     <div
       v-if="abierto"
-      class="absolute left-0 z-30 mt-1 w-72 rounded-control bg-tarjeta p-3 shadow-flotante ring-1 ring-borde"
+      class="absolute left-0 z-30 mt-1 w-72 rounded-md bg-card p-3 shadow-lg ring-1 ring-border"
       data-testid="visibility-panel"
     >
       <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-semibold text-texto-tenue">
+        <span class="text-xs font-semibold text-muted-foreground/70">
           Visibilidad
         </span>
         <button
           v-if="ocultosCount"
           type="button"
-          class="text-xs font-medium text-primario-medio underline"
+          class="text-xs font-medium text-primary/60 underline"
           data-testid="show-all"
           @click="emit('mostrar-todos')"
         >
@@ -125,7 +125,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
       </div>
 
       <div v-for="grupo in grupos" :key="grupo.id" class="mt-2">
-        <label class="flex items-center gap-2 text-sm font-medium text-texto-suave">
+        <label class="flex items-center gap-2 text-sm font-medium text-muted-foreground">
           <input
             type="checkbox"
             class="h-4 w-4"
@@ -138,7 +138,7 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
         <label
           v-for="persona in grupo.personas"
           :key="persona.id"
-          class="ml-5 mt-1 flex items-center gap-2 text-sm text-texto-suave"
+          class="ml-5 mt-1 flex items-center gap-2 text-sm text-muted-foreground"
         >
           <input
             type="checkbox"

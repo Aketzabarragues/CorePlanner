@@ -128,36 +128,36 @@ const alturaLinea = `${(LINE / MAX_SCALE) * 100}%`
     >
       <div class="relative w-full" :style="{ height: `${height}px` }">
         <div
-          class="absolute inset-x-[-5px] border-t border-dashed border-texto-tenue"
+          class="absolute inset-x-[-5px] border-t border-dashed border-muted-foreground/70"
           :style="{ bottom: alturaLinea }"
         />
         <div
-          class="absolute inset-x-0 bottom-0 rounded-t-control border"
+          class="absolute inset-x-0 bottom-0 rounded-t-md border"
           :class="item.clases"
           :style="{ height: item.altura }"
           :data-testid="`${testId}-bar`"
         />
         <span
           v-if="item.sobrecargada"
-          class="absolute -top-1 left-1/2 inline-flex h-3.5 w-3.5 -translate-x-1/2 text-peligro-texto"
+          class="absolute -top-1 left-1/2 inline-flex h-3.5 w-3.5 -translate-x-1/2 text-destructive"
           aria-hidden="true"
         >
           <AppIcon name="warning" />
         </span>
       </div>
-      <span class="font-mono text-cp-sm font-bold tabular-nums text-texto">
+      <span class="font-mono text-sm font-bold tabular-nums text-foreground">
         {{ item.texto }}
       </span>
-      <span class="text-cp-xs text-texto-tenue">{{ weekTitle(item.week) }}</span>
+      <span class="text-xs text-muted-foreground/70">{{ weekTitle(item.week) }}</span>
       <span
         v-if="item.week === hoy"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 py-px text-[10px] font-semibold text-sobre-primario"
+        class="rounded-full bg-primary px-1.5 py-px text-[10px] font-semibold text-primary-foreground"
       >
         Hoy
       </span>
       <span
         v-if="item.festivo"
-        class="max-w-[96px] truncate rounded-pastilla border border-aviso-borde bg-aviso-fondo px-1.5 py-px text-[10px] font-medium text-aviso-texto"
+        class="max-w-[96px] truncate rounded-full border border-aviso-borde bg-aviso-fondo px-1.5 py-px text-[10px] font-medium text-aviso-texto"
         :title="item.tituloFestivo"
         data-testid="holiday-badge"
       >

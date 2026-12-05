@@ -1301,7 +1301,7 @@ watch(
         <!-- Interruptor de provisional: el objetivo es el boton, la pista es de 20 px. -->
         <label
           v-if="hayProvisional"
-          class="inline-flex min-h-8 items-center gap-2 rounded-control px-1.5 text-cp-xs font-medium text-texto-suave"
+          class="inline-flex min-h-8 items-center gap-2 rounded-md px-1.5 text-xs font-medium text-muted-foreground"
           data-testid="provisional-filter-label"
         >
           <span class="sr-only xl:not-sr-only">Contar lo provisional</span>
@@ -1310,12 +1310,12 @@ watch(
             role="switch"
             :aria-checked="countProvisional"
             data-testid="provisional-filter"
-            class="relative h-5 w-9 rounded-pastilla transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-            :class="countProvisional ? 'bg-primario-fuerte' : 'bg-borde-fuerte'"
+            class="relative h-5 w-9 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            :class="countProvisional ? 'bg-primary' : 'bg-input'"
             @click="countProvisional = !countProvisional"
           >
             <span
-              class="absolute top-0.5 h-4 w-4 rounded-pastilla bg-tarjeta transition-all"
+              class="absolute top-0.5 h-4 w-4 rounded-full bg-card transition-all"
               :class="countProvisional ? 'left-[18px]' : 'left-0.5'"
             ></span>
           </button>
@@ -1331,10 +1331,10 @@ watch(
         />
 
         <!-- Navegador de periodo -->
-        <div class="inline-flex items-center gap-0.5 rounded-control border border-borde bg-tarjeta p-0.5 shadow-control">
+        <div class="inline-flex items-center gap-0.5 rounded-md border border-border bg-card p-0.5 shadow">
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control p-1.5 text-texto-tenue transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="relative flex items-center justify-center rounded-md p-1.5 text-muted-foreground/70 transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Semanas anteriores"
             data-testid="range-previous"
             @click="moveRange(-1)"
@@ -1343,7 +1343,7 @@ watch(
           </button>
 
           <span
-            class="min-w-[112px] px-2.5 text-center font-mono text-cp-sm font-semibold text-texto-marca"
+            class="min-w-[112px] px-2.5 text-center font-mono text-sm font-semibold text-accent-foreground"
             data-testid="range-label"
           >
             {{ rangeLabel }}
@@ -1351,7 +1351,7 @@ watch(
 
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control p-1.5 text-texto-tenue transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="relative flex items-center justify-center rounded-md p-1.5 text-muted-foreground/70 transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Semanas siguientes"
             data-testid="range-next"
             @click="moveRange(1)"
@@ -1362,7 +1362,7 @@ watch(
 
         <button
           type="button"
-          class="relative inline-flex items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="relative inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="range-today"
           @click="goToday"
         >
@@ -1394,7 +1394,7 @@ watch(
 
       <p
         v-if="!loading && !error && holidayTaskIds.length"
-        class="mb-3 flex-none rounded-tarjeta border border-aviso-borde bg-aviso-fondo p-3 text-sm text-aviso-texto"
+        class="mb-3 flex-none rounded-lg border border-aviso-borde bg-aviso-fondo p-3 text-sm text-aviso-texto"
         data-testid="capacity-holiday-warning"
       >
         {{ holidayTaskIds.length }} tarea(s) caen enteramente en días no laborables y no se
@@ -1405,29 +1405,29 @@ watch(
            avisos del equipo, abajo la escala. La leyenda va en insignias
            compactas: el rango delante de la etiqueta, y sin repetir el
            nombre en los estados que no tienen rango propio. -->
-      <div class="mb-3 flex flex-none flex-col gap-2 text-cp-xs">
+      <div class="mb-3 flex flex-none flex-col gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-2">
           <span
-            class="inline-flex items-center gap-1.5 rounded-pastilla border border-peligro-borde bg-peligro-fondo px-3 py-1 font-medium text-peligro-texto"
+            class="inline-flex items-center gap-1.5 rounded-full border border-destructive/30 bg-destructive/10 px-3 py-1 font-medium text-destructive"
             data-testid="summary-overload"
           >
-            <span class="h-2 w-2 rounded-full bg-peligro-punto"></span>
+            <span class="h-2 w-2 rounded-full bg-destructive"></span>
             {{ plural(summary.sobrecargadas, 'celda sobrecargada', 'celdas sobrecargadas') }}
           </span>
           <span
-            class="inline-flex items-center gap-1.5 rounded-pastilla border border-info-borde bg-info-fondo px-3 py-1 font-medium text-info-texto"
+            class="inline-flex items-center gap-1.5 rounded-full border border-info-borde bg-info-fondo px-3 py-1 font-medium text-info-texto"
             data-testid="summary-free"
           >
             <span class="h-2 w-2 rounded-full bg-info-punto"></span>
             {{ plural(summary.huecos, 'hueco', 'huecos') }} de &ge;20 h libres
           </span>
           <span
-            class="inline-flex items-center gap-1.5 rounded-pastilla border border-borde bg-tarjeta px-3 py-1 font-medium text-texto-suave shadow-control"
+            class="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 font-medium text-muted-foreground shadow"
             data-testid="summary-average"
           >
-            <span class="h-2 w-2 rounded-full bg-neutro-punto"></span>
+            <span class="h-2 w-2 rounded-full bg-muted-foreground/80"></span>
             Uso medio del equipo:
-            <strong class="font-mono font-semibold text-texto-marca">
+            <strong class="font-mono font-semibold text-accent-foreground">
               {{ summary.medio === null ? '—' : `${summary.medio} %` }}
             </strong>
           </span>
@@ -1437,32 +1437,32 @@ watch(
           <span
             v-for="item in LEGEND"
             :key="item.state"
-            class="inline-flex items-center gap-1.5 rounded-pastilla border border-borde-suave bg-tarjeta px-2 py-0.5"
+            class="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-card px-2 py-0.5"
           >
             <span
               class="h-2 w-2 shrink-0 rounded-full border"
               :class="legendSwatch(item.state)"
             ></span>
             <span class="inline-flex items-baseline">
-              <span class="font-mono text-[10px] tabular-nums text-texto-tenue">
+              <span class="font-mono text-[10px] tabular-nums text-muted-foreground/70">
                 {{ item.rango }}
               </span>
-              <span class="text-cp-xs text-texto-suave">{{ item.label }}</span>
+              <span class="text-xs text-muted-foreground">{{ item.label }}</span>
             </span>
           </span>
         </div>
       </div>
 
-      <div class="min-h-0 flex-1 overflow-auto rounded-tarjeta border border-borde bg-tarjeta">
+      <div class="min-h-0 flex-1 overflow-auto rounded-lg border border-border bg-card">
         <!-- La rejilla se dibuja con filetes finos de la tabla, no con cajas
              alrededor de cada celda. `border-separate` deja que las lineas
              peguen a las celdas cuando la cabecera o la primera columna
              quedan pegadas al borde. -->
         <table class="w-full border-separate border-spacing-0 text-sm">
-          <thead class="sticky top-0 z-20 bg-tarjeta-suave">
-            <tr class="bg-tarjeta-suave">
+          <thead class="sticky top-0 z-20 bg-muted">
+            <tr class="bg-muted">
               <th
-                class="sticky left-0 top-0 z-30 border-b border-r border-borde bg-tarjeta-suave px-3 py-2 text-left font-bold"
+                class="sticky left-0 top-0 z-30 border-b border-r border-border bg-muted px-3 py-2 text-left font-bold"
               >
                 Persona
               </th>
@@ -1472,25 +1472,25 @@ watch(
                 v-for="semana in weeks"
                 :key="semana.week"
                 data-testid="capacity-week-header"
-                class="border-b border-r border-borde px-1.5 py-1.5 text-center align-top"
+                class="border-b border-r border-border px-1.5 py-1.5 text-center align-top"
               >
                 <span class="flex items-center justify-center gap-1.5 whitespace-nowrap">
-                  <span class="text-cp-sm font-bold tabular-nums text-texto">
+                  <span class="text-sm font-bold tabular-nums text-foreground">
                     {{ weekTitle(semana.week) }}
                   </span>
-                  <span class="text-[10px] font-normal tabular-nums text-texto-tenue">
+                  <span class="text-[10px] font-normal tabular-nums text-muted-foreground/70">
                     {{ weekRangeCorto(semana.week) }}
                   </span>
                   <span
                     v-if="semana.week === currentWeek"
                     data-testid="today-badge"
-                    class="rounded-pastilla bg-texto px-1.5 py-px text-[9px] font-bold leading-none text-texto-inverso"
+                    class="rounded-full bg-foreground px-1.5 py-px text-[9px] font-bold leading-none text-primary-foreground"
                   >
                     Hoy
                   </span>
                   <span
                     v-if="semana.holidays && semana.holidays.length"
-                    class="inline-block max-w-full truncate rounded-pastilla border border-aviso-borde bg-aviso-fondo px-1.5 py-px text-[9px] font-medium text-aviso-texto"
+                    class="inline-block max-w-full truncate rounded-full border border-aviso-borde bg-aviso-fondo px-1.5 py-px text-[9px] font-medium text-aviso-texto"
                     :title="festivoTitulo(semana.holidays)"
                     data-testid="holiday-badge"
                   >
@@ -1498,14 +1498,14 @@ watch(
                   </span>
                 </span>
               </th>
-              <th class="border-b border-borde px-3 py-2 text-right">Total</th>
+              <th class="border-b border-border px-3 py-2 text-right">Total</th>
             </tr>
           </thead>
           <tbody>
             <tr v-for="entrada in matrix" :key="entrada.fila.user_id">
               <th
-                class="sticky left-0 z-10 border-b border-borde-suave border-r border-borde bg-tarjeta text-left"
-                :class="entrada.nuevoDepartamento ? 'border-t-2 border-t-borde-fuerte' : ''"
+                class="sticky left-0 z-10 border-b border-border/50 border-r border-border bg-card text-left"
+                :class="entrada.nuevoDepartamento ? 'border-t-2 border-t-input' : ''"
               >
                 <div class="flex items-center gap-2.5 px-3 py-2">
                   <PersonAvatar
@@ -1515,10 +1515,10 @@ watch(
                   />
                   <span class="min-w-0 leading-tight">
                     <span class="flex items-center gap-1.5">
-                      <span class="truncate text-xs font-semibold text-texto">
+                      <span class="truncate text-xs font-semibold text-foreground">
                         {{ entrada.fila.name }}
                       </span>
-                      <span class="shrink-0 font-mono text-[10px] text-texto-tenue">
+                      <span class="shrink-0 font-mono text-[10px] text-muted-foreground/70">
                         {{ entrada.fila.weekly_base_hours }}h
                       </span>
                     </span>
@@ -1531,7 +1531,7 @@ watch(
                         class="h-1.5 w-1.5 shrink-0 rounded-full"
                         :style="{ backgroundColor: colorAvatar(entrada.fila) }"
                       ></span>
-                      <span class="truncate text-[10px] text-texto-suave">
+                      <span class="truncate text-[10px] text-muted-foreground">
                         {{ entrada.fila.department_name }}
                       </span>
                     </span>
@@ -1541,15 +1541,15 @@ watch(
               <td
                 v-for="celda in entrada.celdas"
                 :key="celda.week"
-                class="border-b border-r border-borde-suave p-0"
-                :class="entrada.nuevoDepartamento ? 'border-t-2 border-t-borde-fuerte' : ''"
+                class="border-b border-r border-border/50 p-0"
+                :class="entrada.nuevoDepartamento ? 'border-t-2 border-t-input' : ''"
               >
                 <!-- Sin caja: la celda es una casilla de la rejilla. El
                      relleno es el del estado de carga y el filete lo pone la
                      tabla. El anillo interior marca el puntero o el foco. -->
                 <button
                   type="button"
-                  class="flex w-full min-h-14 flex-col items-center justify-center gap-1 rounded-none px-1 py-1.5 transition-shadow hover:ring-2 hover:ring-inset hover:ring-primario focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foco"
+                  class="flex w-full min-h-14 flex-col items-center justify-center gap-1 rounded-none px-1 py-1.5 transition-shadow hover:ring-2 hover:ring-inset hover:ring-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   :class="
                     celda.preview
                       ? celda.clases
@@ -1569,10 +1569,10 @@ watch(
                        dentro de la casilla, con la barra anclada al pie. -->
                   <span class="flex flex-1 flex-col items-center justify-center gap-1">
                     <template v-if="celda.preview">
-                      <span class="text-cp-sm font-semibold tabular-nums">
+                      <span class="text-sm font-semibold tabular-nums">
                         {{ celda.preview.principal }}
                       </span>
-                      <span class="text-cp-micro tabular-nums opacity-80">
+                      <span class="text-xs tabular-nums opacity-80">
                         {{ celda.preview.sub }}
                       </span>
                     </template>
@@ -1586,8 +1586,8 @@ watch(
                         v-if="celda.vacia"
                         :class="
                           celda.tareasCeroHoras
-                            ? 'h-2 w-2 rounded-full border-2 border-texto-tenue bg-transparent'
-                            : 'h-2 w-2 rounded-full bg-texto-tenue'
+                            ? 'h-2 w-2 rounded-full border-2 border-muted-foreground/70 bg-transparent'
+                            : 'h-2 w-2 rounded-full bg-muted-foreground/70'
                         "
                         aria-hidden="true"
                       ></span>
@@ -1645,7 +1645,7 @@ watch(
                       <span
                         v-for="proyecto in celda.proyectos"
                         :key="proyecto.id"
-                        class="block max-w-full truncate rounded-control bg-neutro-fondo px-1 text-[10px] font-medium"
+                        class="block max-w-full truncate rounded-md bg-muted px-1 text-[10px] font-medium"
                         :class="proyecto.provisional ? PREVIEW_BORDER : ''"
                         :title="`${proyecto.nombre}: ${proyecto.horas} h${proyecto.provisional ? ' (provisional)' : ''}`"
                         data-testid="cell-project"
@@ -1656,7 +1656,7 @@ watch(
 
                     <span
                       v-if="celda.veredicto"
-                      class="flex items-center gap-0.5 rounded-pastilla border px-1 text-[10px] font-semibold leading-tight"
+                      class="flex items-center gap-0.5 rounded-full border px-1 text-[10px] font-semibold leading-tight"
                       :class="celda.claseVeredicto"
                       :data-testid="`cell-policy-${celda.veredicto}`"
                     >
@@ -1671,34 +1671,34 @@ watch(
                        carga con capacidad resuelta; vacia, nada. -->
                   <span
                     v-if="celda.muestraBarra"
-                    class="block h-0.5 w-full overflow-hidden rounded-pastilla bg-texto/10"
+                    class="block h-0.5 w-full overflow-hidden rounded-full bg-foreground/10"
                   >
                     <span
-                      class="block h-0.5 rounded-pastilla"
+                      class="block h-0.5 rounded-full"
                       :class="celda.claseBarra"
                       :style="{ width: `${celda.anchoBarra}%` }"
                     ></span>
                   </span>
                 </button>
               </td>
-              <td class="border-b border-borde-suave px-3 py-2 text-right tabular-nums">
+              <td class="border-b border-border/50 px-3 py-2 text-right tabular-nums">
                 {{ entrada.fila.total_hours }}
               </td>
             </tr>
 
             <!-- Fila de equipo: banda de pie, sin cajas. El color del estado
                  lo lleva la barra; el numero va en el color del estado. -->
-            <tr class="bg-lienzo">
+            <tr class="bg-background">
               <th
-                class="sticky left-0 z-10 border-b border-r border-t border-borde bg-lienzo px-3 py-2 text-left font-medium"
+                class="sticky left-0 z-10 border-b border-r border-t border-border bg-background px-3 py-2 text-left font-medium"
               >
                 Equipo
-                <span class="block text-xs font-normal text-texto-tenue">uso agregado</span>
+                <span class="block text-xs font-normal text-muted-foreground/70">uso agregado</span>
               </th>
               <td
                 v-for="semana in team"
                 :key="semana.week"
-                class="border-b border-r border-borde-suave border-t border-borde p-0"
+                class="border-b border-r border-border/50 border-t border-border p-0"
               >
                 <div
                   class="flex min-h-14 flex-col items-center justify-center gap-1 px-1 py-1.5"
@@ -1709,16 +1709,16 @@ watch(
                   >
                     {{ semana.porcentaje || '·' }}
                   </span>
-                  <span class="block h-0.5 w-full overflow-hidden rounded-pastilla bg-texto/10">
+                  <span class="block h-0.5 w-full overflow-hidden rounded-full bg-foreground/10">
                     <span
-                      class="block h-0.5 rounded-pastilla"
+                      class="block h-0.5 rounded-full"
                       :class="semana.claseBarra"
                       :style="{ width: `${semana.anchoBarra}%` }"
                     ></span>
                   </span>
                 </div>
               </td>
-              <td class="border-b border-borde-suave border-t border-borde px-3 py-2 text-right tabular-nums">
+              <td class="border-b border-border/50 border-t border-border px-3 py-2 text-right tabular-nums">
                 {{ teamTotal }}
               </td>
             </tr>
@@ -1735,7 +1735,7 @@ watch(
       @close="closeCell"
     >
       <template #subtitle>
-        <p v-if="breakdown" class="mt-1 text-sm text-texto-tenue">
+        <p v-if="breakdown" class="mt-1 text-sm text-muted-foreground/70">
           Semana {{ weekTitle(breakdown.week) }} · {{ weekRangeLabel(breakdown.week) }}
         </p>
       </template>

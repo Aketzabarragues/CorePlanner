@@ -28,7 +28,7 @@ const toast = useToastStore()
       :alert="item.variant === 'error'"
       dismissible
       data-testid="toast"
-      class="pointer-events-auto shadow-flotante"
+      class="pointer-events-auto shadow-lg"
       @dismiss="toast.dismiss(item.id)"
     >
       {{ item.message }}

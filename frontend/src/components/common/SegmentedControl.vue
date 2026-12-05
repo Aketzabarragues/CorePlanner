@@ -32,16 +32,16 @@ const emit = defineEmits(['update:modelValue'])
 </script>
 
 <template>
-  <div class="inline-flex items-center gap-0.5 rounded-control bg-tarjeta-suave p-1" role="group" :aria-label="label">
+  <div class="inline-flex items-center gap-0.5 rounded-md bg-muted p-1" role="group" :aria-label="label">
     <button
       v-for="item in options"
       :key="item.value"
       type="button"
-      class="relative rounded-control px-2.5 py-1 text-cp-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+      class="relative rounded-md px-2.5 py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
       :class="
         modelValue === item.value
-          ? 'bg-tarjeta text-texto-marca font-semibold shadow-control'
-          : 'text-texto-suave hover:bg-tarjeta/70 hover:text-texto'
+          ? 'bg-card text-accent-foreground font-semibold shadow'
+          : 'text-muted-foreground hover:bg-card/70 hover:text-foreground'
       "
       :aria-pressed="modelValue === item.value"
       :data-testid="testidPrefix ? `${testidPrefix}-${item.value}` : undefined"

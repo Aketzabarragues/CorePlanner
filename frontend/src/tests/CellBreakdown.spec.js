@@ -116,7 +116,7 @@ describe('CellBreakdown', () => {
     expect(items[0].classes().join(' ')).not.toContain('border-dashed')
     // La del proyecto 2 va punteada y con la nota junto al nombre.
     expect(items[1].classes().join(' ')).toContain('border-dashed')
-    expect(items[1].classes().join(' ')).toContain('border-borde-fuerte')
+    expect(items[1].classes().join(' ')).toContain('border-input')
     expect(items[1].text()).toContain('Ampliacion linea 2 (provisional)')
   })
 
@@ -132,7 +132,7 @@ describe('CellBreakdown', () => {
     expect(aviso.exists()).toBe(true)
     expect(aviso.attributes('title')).toBe('La tarea esta asignada pero no aporta horas')
     expect(aviso.classes().join(' ')).toContain(
-      'rounded-control border border-aviso-borde bg-aviso-fondo px-1.5 py-0.5 font-mono text-cp-micro font-semibold text-aviso-texto',
+      'rounded-md border border-aviso-borde bg-aviso-fondo px-1.5 py-0.5 font-mono text-xs font-semibold text-aviso-texto',
     )
     // La otra tarea aporta horas: no lleva la pastilla.
     expect(items[1].find('[data-testid="breakdown-task-zero"]').exists()).toBe(false)

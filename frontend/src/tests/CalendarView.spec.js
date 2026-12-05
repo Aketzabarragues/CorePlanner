@@ -1327,7 +1327,7 @@ describe('CalendarView con filtros', () => {
     expect(raiz.element.children).toHaveLength(2)
     const [filaUno, filaDos] = raiz.element.children
     // La insignia es hija de la primera linea, con tono de aviso y su punto.
-    const insignia = filaUno.querySelector('.rounded-pastilla.bg-aviso-fondo')
+    const insignia = filaUno.querySelector('.rounded-full.bg-aviso-fondo')
     expect(insignia.textContent).toBe('Solo lectura (elige proyecto para crear)')
     expect([...insignia.classList]).toEqual(
       expect.arrayContaining(['border-aviso-borde', 'bg-aviso-fondo', 'text-aviso-texto']),
@@ -1349,7 +1349,7 @@ describe('CalendarView con filtros', () => {
     const { wrapper } = await mountView({ project: '2' })
 
     const raiz = wrapper.get('[data-testid="vista-cabecera"]')
-    const insignia = raiz.element.children[0].querySelector('.rounded-pastilla.bg-ok-fondo')
+    const insignia = raiz.element.children[0].querySelector('.rounded-full.bg-ok-fondo')
     expect(insignia.textContent).toBe('Creable')
     expect([...insignia.classList]).toEqual(
       expect.arrayContaining(['border-ok-borde', 'bg-ok-fondo', 'text-ok-texto']),
@@ -1373,10 +1373,10 @@ describe('CalendarView con filtros', () => {
     for (const filtro of filtros) {
       const select = wrapper.find(`[data-testid="${filtro.testid}"]`)
       expect(select.exists()).toBe(true)
-      expect(select.classes()).toContain('rounded-control')
-      expect(select.classes()).toContain('border-borde-fuerte')
-      expect(select.classes()).toContain('bg-tarjeta-suave')
-      expect(select.classes()).toContain('text-cp-sm')
+      expect(select.classes()).toContain('rounded-md')
+      expect(select.classes()).toContain('border-input')
+      expect(select.classes()).toContain('bg-muted')
+      expect(select.classes()).toContain('text-sm')
       // Altura compacta del boceto: sin `min-h-10`, el relleno da los 32 px.
       expect(select.classes()).not.toContain('min-h-10')
       expect(select.classes()).toContain('py-1.5')
@@ -2161,7 +2161,7 @@ describe('DayDetail: edicion inline y alta del dia', () => {
     // Cambio de departamento: linea marcada en el borde fuerte.
     const carmen = wrapper.find('[data-testid="day-section-4"]')
     expect(carmen.classes()).toContain('border-t-2')
-    expect(carmen.classes()).toContain('border-t-borde-fuerte')
+    expect(carmen.classes()).toContain('border-t-input')
 
     // Mismo departamento que la anterior: vuelve a la linea suave.
     const dario = wrapper.find('[data-testid="day-section-5"]')
@@ -2555,8 +2555,8 @@ describe('CalendarView: arrastrar a otro dia, crear y editar', () => {
     expect(fantasma.exists()).toBe(true)
     expect(fantasma.text()).toContain('Programacion SCADA')
     expect(fantasma.text()).toContain('2026-11-04 → 2026-11-10')
-    expect(fantasma.html()).toContain('border-borde')
-    expect(fantasma.html()).toContain('bg-tarjeta')
+    expect(fantasma.html()).toContain('border-border')
+    expect(fantasma.html()).toContain('bg-card')
     const tira = fantasma.find('span[style*="background-color"]')
     expect(tira.exists()).toBe(true)
     esperaColor(tira, '#1f6feb')
@@ -2633,7 +2633,7 @@ describe('CalendarView: arrastrar a otro dia, crear y editar', () => {
     expect(wrapper.find('[data-testid="modal-footer"]').exists()).toBe(false)
     expect(wrapper.text()).toContain('Solo lectura')
     // La insignia de la cabecera toma su tono del prop: sin proyecto, aviso.
-    const insignia = wrapper.find('.rounded-pastilla.bg-aviso-fondo')
+    const insignia = wrapper.find('.rounded-full.bg-aviso-fondo')
     expect(insignia.text()).toBe('Solo lectura (elige proyecto para crear)')
     expect(
       calls.find((call) => call.method === 'POST' && call.url.endsWith('/tasks')),

@@ -377,16 +377,16 @@ describe('SettingsView', () => {
     await flushPromises()
 
     const tarjeta = wrapper.find('section')
-    expect(tarjeta.classes()).toContain('rounded-tarjeta')
-    expect(tarjeta.classes()).toContain('border-borde')
-    expect(tarjeta.classes()).toContain('bg-tarjeta')
+    expect(tarjeta.classes()).toContain('rounded-lg')
+    expect(tarjeta.classes()).toContain('border-border')
+    expect(tarjeta.classes()).toContain('bg-card')
     // La tabla va en la tarjeta, no en una caja con borde dentro de ella.
     expect(tarjeta.element.querySelector(':scope > div > table')).toBeTruthy()
     expect(tarjeta.find('h2').exists()).toBe(false)
 
     const tabla = wrapper.find('table')
     const cabecera = tabla.find('thead')
-    expect(cabecera.classes()).toContain('bg-tarjeta-suave')
+    expect(cabecera.classes()).toContain('bg-muted')
     expect(cabecera.classes()).not.toContain('uppercase')
     expect(cabecera.classes()).not.toContain('tracking-wider')
     expect(cabecera.find('th').classes()).toContain('font-semibold')
@@ -394,7 +394,7 @@ describe('SettingsView', () => {
 
     // El avatar de iniciales es el mismo circulo que en el directorio; sin
     // color de departamento, el neutro por token.
-    const avatar = wrapper.find('[data-testid="person-row"] .rounded-avatar')
+    const avatar = wrapper.find('[data-testid="person-row"] .rounded-full')
     expect(avatar.exists()).toBe(true)
     expect(avatar.attributes('style')).toContain('rgb(var(--cp-neutro-fondo))')
     expect(avatar.text()).not.toBe('')
@@ -426,12 +426,12 @@ describe('SettingsView', () => {
     expect(pildoras).toHaveLength(3)
     expect(pildoras[0].text()).toBe('Jefe de departamento')
     expect(pildoras[0].classes()).toContain('bg-info-fondo')
-    expect(pildoras[0].classes()).toContain('rounded-pastilla')
+    expect(pildoras[0].classes()).toContain('rounded-full')
     expect(pildoras[1].text()).toBe('Técnico')
-    expect(pildoras[1].classes()).toContain('bg-neutro-fondo')
+    expect(pildoras[1].classes()).toContain('bg-muted')
     expect(pildoras[2].text()).toBe('Gerente')
-    expect(pildoras[2].classes()).toContain('bg-primario-suave')
-    expect(pildoras[2].classes()).toContain('text-texto-marca')
+    expect(pildoras[2].classes()).toContain('bg-primary/15')
+    expect(pildoras[2].classes()).toContain('text-accent-foreground')
   })
 
   it('las horas base salen en mono a la derecha y en peligro cuando son cero', async () => {
@@ -441,10 +441,10 @@ describe('SettingsView', () => {
       '[data-testid="person-row"] td:nth-last-child(2)',
     )
     expect(celdasHoras[0].classes()).toContain('font-mono')
-    expect(celdasHoras[0].classes()).toContain('text-texto-marca')
+    expect(celdasHoras[0].classes()).toContain('text-accent-foreground')
     expect(celdasHoras[0].text()).toBe('40 h')
     expect(celdasHoras[2].text()).toBe('0 h')
-    expect(celdasHoras[2].classes()).toContain('text-peligro-texto')
+    expect(celdasHoras[2].classes()).toContain('text-destructive')
   })
 
   it('el contrato Techo lleva el tono azul y el Objetivo el neutro', async () => {
@@ -452,7 +452,7 @@ describe('SettingsView', () => {
 
     const filaObjetivo = wrapper.findAll('[data-testid="person-row"]')[0]
     const pildoraObjetivo = filaObjetivo.findAll('td')[4].find('span')
-    expect(pildoraObjetivo.classes()).toContain('bg-neutro-fondo')
+    expect(pildoraObjetivo.classes()).toContain('bg-muted')
 
     const filaTecho = wrapper.findAll('[data-testid="person-row"]')[2]
     const pildoraTecho = filaTecho.findAll('td')[4].find('span')
@@ -468,7 +468,7 @@ describe('SettingsView', () => {
     )
     expect(celdasDepartamento[2].text()).toBe('Sin departamento')
     expect(celdasDepartamento[2].classes()).toContain('italic')
-    expect(celdasDepartamento[2].classes()).toContain('text-texto-tenue')
+    expect(celdasDepartamento[2].classes()).toContain('text-muted-foreground/70')
     expect(celdasDepartamento[0].text()).toBe('Automatización & SCADA')
     expect(celdasDepartamento[0].classes()).not.toContain('italic')
   })

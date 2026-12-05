@@ -381,7 +381,7 @@ describe('ProjectsView', () => {
     const wrapper = await mountView()
 
     const fila = filas(wrapper)[0]
-    const barrita = fila.find('.rounded-pastilla')
+    const barrita = fila.find('.rounded-full')
     expect(barrita.attributes('style')).toContain('background-color: rgb(0, 85, 102)')
 
     // El avatar del equipo sale con el color del grupo mezclado: la pildora.

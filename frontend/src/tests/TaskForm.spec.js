@@ -68,11 +68,11 @@ describe('TaskForm', () => {
   it('los campos llevan la piel de tokens', () => {
     const wrapper = montar()
     const titulo = wrapper.find('input[type="text"]')
-    for (const clase of ['rounded-control', 'border-borde-fuerte', 'bg-tarjeta-suave', 'text-cp-sm']) {
+    for (const clase of ['rounded-md', 'border-input', 'bg-muted', 'text-sm']) {
       expect(titulo.classes()).toContain(clase)
     }
     const asignada = wrapper.find('select')
-    for (const clase of ['rounded-control', 'border-borde-fuerte', 'bg-tarjeta-suave', 'text-cp-sm']) {
+    for (const clase of ['rounded-md', 'border-input', 'bg-muted', 'text-sm']) {
       expect(asignada.classes()).toContain(clase)
     }
   })

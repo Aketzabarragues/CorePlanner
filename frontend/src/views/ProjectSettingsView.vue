@@ -313,13 +313,13 @@ watch(() => props.id, load)
       loading-label="Cargando la configuración del proyecto"
       @retry="load"
     >
-      <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta" aria-labelledby="general-titulo">
-        <header class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-borde-suave px-4 py-3">
+      <section class="rounded-lg border border-border bg-card shadow-sm" aria-labelledby="general-titulo">
+        <header class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border/50 px-4 py-3">
           <div class="min-w-0">
-            <h2 id="general-titulo" class="font-titulo text-cp-titulo font-bold text-texto-marca">
+            <h2 id="general-titulo" class="font-sans text-lg font-bold text-accent-foreground">
               General
             </h2>
-            <p class="mt-0.5 text-cp-xs text-texto-tenue">
+            <p class="mt-0.5 text-xs text-muted-foreground/70">
               Nombre, estado, responsable y color del proyecto.
             </p>
           </div>
@@ -336,21 +336,21 @@ watch(() => props.id, load)
         </AlertBanner>
         <form @submit.prevent="save">
           <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label class="block text-cp-sm font-medium text-texto">
+            <label class="block text-sm font-medium text-foreground">
               Nombre
               <input
                 v-model="form.name"
                 :disabled="!isManager"
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 data-testid="project-name"
               />
             </label>
-            <label class="block text-cp-sm font-medium text-texto">
+            <label class="block text-sm font-medium text-foreground">
               Estado
               <select
                 v-model="form.status"
                 :disabled="!isManager"
-                class="mt-1 w-full min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full min-h-10 cursor-pointer rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 data-testid="project-status"
               >
                 <option v-for="status in PROJECT_STATUSES" :key="status.value" :value="status.value">
@@ -358,12 +358,12 @@ watch(() => props.id, load)
                 </option>
               </select>
             </label>
-            <label class="block text-cp-sm font-medium text-texto">
+            <label class="block text-sm font-medium text-foreground">
               Departamento que lo gestiona
               <select
                 v-model="form.department_id"
                 :disabled="!isManager"
-                class="mt-1 w-full min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full min-h-10 cursor-pointer rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 data-testid="project-department"
               >
                 <option value="">Sin departamento</option>
@@ -376,12 +376,12 @@ watch(() => props.id, load)
                 </option>
               </select>
             </label>
-            <label class="block text-cp-sm font-medium text-texto">
+            <label class="block text-sm font-medium text-foreground">
               Responsable
               <select
                 v-model="form.owner_id"
                 :disabled="!isManager"
-                class="mt-1 w-full min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="mt-1 w-full min-h-10 cursor-pointer rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 data-testid="project-owner"
               >
                 <option value="">Sin responsable</option>
@@ -392,9 +392,9 @@ watch(() => props.id, load)
             </label>
           </div>
 
-          <div class="mt-4 border-t border-borde-suave pt-4">
+          <div class="mt-4 border-t border-border/50 pt-4">
             <ColorPicker v-model="form.color" label="Color del proyecto" />
-            <p class="mt-1.5 text-cp-xs text-texto-tenue">
+            <p class="mt-1.5 text-xs text-muted-foreground/70">
               El color lo elige el gerente de la paleta cerrada de la organización.
             </p>
           </div>
@@ -403,13 +403,13 @@ watch(() => props.id, load)
             <button
               type="submit"
               :disabled="saving"
-              class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+              class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="save-project"
             >
               {{ saving ? 'Guardando...' : 'Guardar cambios' }}
             </button>
           </div>
-          <p v-else class="mt-4 text-cp-xs text-texto-tenue">
+          <p v-else class="mt-4 text-xs text-muted-foreground/70">
             Solo el gerente puede cambiar los datos del proyecto.
           </p>
         </form>
@@ -419,25 +419,25 @@ watch(() => props.id, load)
       <!-- Sección de estados de tarea: solo el gerente la ve y la edita. -->
       <section
         v-if="isManager"
-        class="mt-4 rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta"
+        class="mt-4 rounded-lg border border-border bg-card shadow-sm"
         aria-labelledby="estados-titulo"
         data-testid="task-statuses-section"
       >
         <header
-          class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-borde-suave px-4 py-3"
+          class="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 border-b border-border/50 px-4 py-3"
         >
           <div class="min-w-0">
-            <h2 id="estados-titulo" class="font-titulo text-cp-titulo font-bold text-texto-marca">
+            <h2 id="estados-titulo" class="font-sans text-lg font-bold text-accent-foreground">
               Estados de tarea
             </h2>
-            <p class="mt-0.5 text-cp-xs text-texto-tenue">
+            <p class="mt-0.5 text-xs text-muted-foreground/70">
               Los estados del tablero de este proyecto. El primero es el estado en el que nacen las
               tareas nuevas y el orden es el de las columnas.
             </p>
           </div>
           <button
             type="button"
-            class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             data-testid="new-task-status"
             @click="abrirAlta"
           >
@@ -462,9 +462,9 @@ watch(() => props.id, load)
         >
           <template #loading>
             <div class="animate-pulse space-y-2 motion-reduce:animate-none" aria-hidden="true">
-              <div class="h-12 rounded-control bg-tarjeta-suave"></div>
-              <div class="h-12 rounded-control bg-tarjeta-suave"></div>
-              <div class="h-12 rounded-control bg-tarjeta-suave"></div>
+              <div class="h-12 rounded-md bg-muted"></div>
+              <div class="h-12 rounded-md bg-muted"></div>
+              <div class="h-12 rounded-md bg-muted"></div>
             </div>
           </template>
 
@@ -478,22 +478,22 @@ watch(() => props.id, load)
           </AlertBanner>
 
           <div class="overflow-x-auto">
-            <table class="w-full min-w-[680px] text-cp-sm" data-testid="task-statuses-table">
+            <table class="w-full min-w-[680px] text-sm" data-testid="task-statuses-table">
               <caption class="sr-only">
                 Estados de tarea del proyecto, en el orden en que aparecen en el tablero
               </caption>
               <thead>
-                <tr class="bg-tarjeta-suave text-cp-xs font-semibold text-texto-tenue">
-                  <th scope="col" class="border-b border-borde px-3 py-2 text-left">
+                <tr class="bg-muted text-xs font-semibold text-muted-foreground/70">
+                  <th scope="col" class="border-b border-border px-3 py-2 text-left">
                     Estado
                   </th>
-                  <th scope="col" class="border-b border-borde px-3 py-2 text-left">
+                  <th scope="col" class="border-b border-border px-3 py-2 text-left">
                     Avance
                   </th>
-                  <th scope="col" class="border-b border-borde px-3 py-2 text-left">
+                  <th scope="col" class="border-b border-border px-3 py-2 text-left">
                     Tareas
                   </th>
-                  <th scope="col" class="border-b border-borde px-3 py-2 text-right">
+                  <th scope="col" class="border-b border-border px-3 py-2 text-right">
                     Acciones
                   </th>
                 </tr>
@@ -502,19 +502,19 @@ watch(() => props.id, load)
                 <tr
                   v-for="(estado, indice) in estados"
                   :key="estado.id"
-                  class="border-b border-borde-suave transition-colors hover:bg-tarjeta-suave/60"
+                  class="border-b border-border/50 transition-colors hover:bg-muted/60"
                   data-testid="task-status-row"
                   :data-status-key="estado.key"
                 >
                   <!-- Etiqueta, color y clave -->
                   <td class="px-3 py-3">
                     <span
-                      class="inline-flex items-center rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold"
+                      class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold"
                       :style="pildora(estado.color)"
                       data-testid="task-status-label"
                     >{{ estado.label }}</span>
                     <span
-                      class="mt-1 block font-mono text-cp-micro text-texto-tenue"
+                      class="mt-1 block font-mono text-xs text-muted-foreground/70"
                       data-testid="task-status-key"
                       :title="`Clave del estado (no se puede cambiar) y color: ${estado.key}`"
                     >{{ estado.key }} · {{ nombreColor(estado.color) }}</span>
@@ -524,17 +524,17 @@ watch(() => props.id, load)
                   <td class="px-3 py-3">
                     <div class="flex items-center gap-2">
                       <span
-                        class="h-1.5 w-16 flex-none overflow-hidden rounded-pastilla bg-tarjeta-suave"
+                        class="h-1.5 w-16 flex-none overflow-hidden rounded-full bg-muted"
                         aria-hidden="true"
                       >
                         <span
-                          class="block h-full rounded-pastilla"
+                          class="block h-full rounded-full"
                           :style="[barra(estado.color), { width: `${estado.progress}%` }]"
                           data-testid="task-status-progress-bar"
                         ></span>
                       </span>
                       <span
-                        class="font-mono text-cp-xs tabular-nums text-texto"
+                        class="font-mono text-xs tabular-nums text-foreground"
                         data-testid="task-status-progress"
                       >{{ estado.progress }} %</span>
                     </div>
@@ -542,7 +542,7 @@ watch(() => props.id, load)
 
                   <!-- Tareas que lo usan -->
                   <td
-                    class="px-3 py-3 font-mono text-cp-xs tabular-nums text-texto"
+                    class="px-3 py-3 font-mono text-xs tabular-nums text-foreground"
                     data-testid="task-status-count"
                   >{{ estado.task_count }}</td>
 
@@ -551,7 +551,7 @@ watch(() => props.id, load)
                     <div class="flex flex-wrap items-center justify-end gap-1.5">
                       <button
                         type="button"
-                        class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-2.5 py-1.5 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:text-texto-tenue"
+                        class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
                         :disabled="indice === 0 || moviendo"
                         :aria-label="`Subir ${estado.label}`"
                         data-testid="task-status-up"
@@ -562,7 +562,7 @@ watch(() => props.id, load)
                       </button>
                       <button
                         type="button"
-                        class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-2.5 py-1.5 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:text-texto-tenue"
+                        class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
                         :disabled="indice === estados.length - 1 || moviendo"
                         :aria-label="`Bajar ${estado.label}`"
                         data-testid="task-status-down"
@@ -573,7 +573,7 @@ watch(() => props.id, load)
                       </button>
                       <button
                         type="button"
-                        class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-2.5 py-1.5 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                        class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-2.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         :aria-label="`Editar ${estado.label}`"
                         data-testid="task-status-edit"
                         :data-status-key="estado.key"
@@ -583,7 +583,7 @@ watch(() => props.id, load)
                       </button>
                       <button
                         type="button"
-                        class="inline-flex min-h-10 items-center rounded-control border border-peligro-borde bg-tarjeta px-2.5 py-1.5 text-cp-xs font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:opacity-60"
+                        class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-card px-2.5 py-1.5 text-xs font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-60"
                         :disabled="estados.length === 1"
                         :title="estados.length === 1 ? 'El proyecto necesita al menos un estado' : ''"
                         :aria-label="
@@ -606,7 +606,7 @@ watch(() => props.id, load)
 
           <p
             v-if="estados.length === 1"
-            class="mt-3 text-cp-xs text-texto-tenue"
+            class="mt-3 text-xs text-muted-foreground/70"
             data-testid="task-statuses-last-note"
           >
             El proyecto necesita al menos un estado: no se puede borrar el único que queda.
@@ -624,17 +624,17 @@ watch(() => props.id, load)
           @close="cerrarFormulario"
         >
           <form id="form-estado-tarea" class="space-y-3" @submit.prevent="guardarEstado">
-            <label class="block text-cp-sm font-medium text-texto">
+            <label class="block text-sm font-medium text-foreground">
               Etiqueta
               <input
                 v-model="estadoForm.label"
                 maxlength="60"
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="task-status-label-input"
               />
             </label>
 
-            <label class="block text-cp-sm font-medium text-texto">
+            <label class="block text-sm font-medium text-foreground">
               Avance (%)
               <input
                 v-model.number="estadoForm.progress"
@@ -642,26 +642,26 @@ watch(() => props.id, load)
                 min="0"
                 max="100"
                 step="1"
-                class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 font-mono text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="mt-1 w-full rounded-md border border-input bg-card px-3 py-2 font-mono text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="task-status-progress-input"
               />
             </label>
-            <p class="text-cp-xs text-texto-tenue">
+            <p class="text-xs text-muted-foreground/70">
               De 0 a 100. El diagrama de Gantt lo usa para pintar la barra de la tarea.
             </p>
 
-            <div class="flex items-end justify-between gap-3 border-t border-borde-suave pt-3">
+            <div class="flex items-end justify-between gap-3 border-t border-border/50 pt-3">
               <ColorPicker v-model="estadoForm.color" label="Color" />
               <button
                 v-if="estadoForm.color"
                 type="button"
-                class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-xs font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="task-status-clear-color"
                 @click="estadoForm.color = null"
               >
                 Sin color
               </button>
-              <span v-else class="pb-2 text-cp-xs text-texto-tenue">Sin color</span>
+              <span v-else class="pb-2 text-xs text-muted-foreground/70">Sin color</span>
             </div>
 
             <AlertBanner
@@ -677,7 +677,7 @@ watch(() => props.id, load)
           <template #footer="{ submit }">
             <button
               type="button"
-              class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="task-status-cancel"
               @click="cerrarFormulario"
             >
@@ -686,7 +686,7 @@ watch(() => props.id, load)
             <button
               type="button"
               :disabled="guardandoEstado"
-              class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+              class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="task-status-save"
               @click="submit"
             >
@@ -702,7 +702,7 @@ watch(() => props.id, load)
           size="sm"
           @close="cerrarBorrado"
         >
-          <p class="text-cp-sm text-texto-suave">
+          <p class="text-sm text-muted-foreground">
             <template v-if="(borrando?.task_count ?? 0) > 0">
               «{{ borrando.label }}» tiene {{ borrando.task_count }}
               {{ borrando.task_count === 1 ? 'tarea' : 'tareas' }}. Al borrarlo, sus tareas pasan al
@@ -715,12 +715,12 @@ watch(() => props.id, load)
 
           <label
             v-if="(borrando?.task_count ?? 0) > 0"
-            class="mt-3 block text-cp-sm font-medium text-texto"
+            class="mt-3 block text-sm font-medium text-foreground"
           >
             Estado de destino
             <select
               v-model="destino"
-              class="mt-1 w-full min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full min-h-10 cursor-pointer rounded-md border border-input bg-card px-3 py-2 text-sm text-foreground transition-colors hover:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="task-status-reassign-select"
             >
               <option value="">Elige un estado</option>
@@ -731,7 +731,7 @@ watch(() => props.id, load)
           </label>
           <p
             v-if="(borrando?.task_count ?? 0) > 0"
-            class="mt-1.5 text-cp-xs text-texto-tenue"
+            class="mt-1.5 text-xs text-muted-foreground/70"
           >
             Obligatorio: las {{ borrando.task_count }} tareas de «{{ borrando.label }}» pasan a este estado.
           </p>
@@ -748,7 +748,7 @@ watch(() => props.id, load)
           <template #footer>
             <button
               type="button"
-              class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="task-status-delete-cancel"
               @click="cerrarBorrado"
             >
@@ -757,7 +757,7 @@ watch(() => props.id, load)
             <button
               type="button"
               :disabled="borrandoGuardando || ((borrando?.task_count ?? 0) > 0 && !destino)"
-              class="inline-flex min-h-10 items-center rounded-control border border-peligro-borde bg-peligro-fondo px-3 py-1.5 text-cp-sm font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+              class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-destructive/10 px-3 py-1.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="task-status-delete-confirm"
               @click="borrarEstado"
             >
@@ -771,11 +771,11 @@ watch(() => props.id, load)
         Miembros: Ajustes no los administra; aqui va el resumen con enlace a la
         vista de Miembros, sin duplicar su tabla.
       -->
-      <section class="mt-4 rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta">
+      <section class="mt-4 rounded-lg border border-border bg-card p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="min-w-0">
-            <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">Miembros</h2>
-            <p class="mt-0.5 text-cp-xs text-texto-tenue">
+            <h2 class="font-sans text-lg font-bold text-accent-foreground">Miembros</h2>
+            <p class="mt-0.5 text-xs text-muted-foreground/70">
               {{ plural(members.length, 'persona asignada', 'personas asignadas') }} ·
               {{ formatHours(totalHoras) }} de capacidad base
             </p>
@@ -783,7 +783,7 @@ watch(() => props.id, load)
 
           <RouterLink
             :to="`/projects/${project?.id}/members`"
-            class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-semibold text-accent-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Gestionar miembros
           </RouterLink>

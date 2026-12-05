@@ -1886,7 +1886,7 @@ useTaskReload(load)
   -->
   <div
     class="flex h-full min-h-0 flex-col"
-    :class="ampliado ? 'fixed inset-0 z-40 overflow-auto bg-lienzo p-3 sm:p-6' : ''"
+    :class="ampliado ? 'fixed inset-0 z-40 overflow-auto bg-background p-3 sm:p-6' : ''"
   >
     <PageHeader class="shrink-0" :en-barra="!ampliado" title="Gantt" ayuda="Planificación temporal de las tareas del proyecto. Agrupa por proyecto, persona o departamento y resalta la ruta crítica." filters-testid="gantt-filters">
       <template #filters>
@@ -1931,11 +1931,11 @@ useTaskReload(load)
         -->
         <button
           type="button"
-          class="relative inline-flex flex-none items-center gap-1.5 rounded-control border px-3 py-1.5 text-cp-sm font-medium after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+          class="relative inline-flex flex-none items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm font-medium after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
           :class="
             rutaCriticaActiva
-              ? 'border-primario-fuerte bg-primario-fuerte text-sobre-primario'
-              : 'border-borde-fuerte bg-tarjeta text-texto'
+              ? 'border-primary bg-primary text-primary-foreground'
+              : 'border-input bg-card text-foreground'
           "
           :aria-pressed="rutaCriticaActiva"
           aria-label="Destacar la ruta crítica"
@@ -1957,13 +1957,13 @@ useTaskReload(load)
         -->
         <div
           v-if="groupBy !== 'sin'"
-          class="inline-flex flex-none items-center gap-0.5 rounded-control bg-tarjeta-suave p-1"
+          class="inline-flex flex-none items-center gap-0.5 rounded-md bg-muted p-1"
           role="group"
           aria-label="Colapsar/Expandir"
         >
           <button
             type="button"
-            class="relative rounded-control px-2.5 py-1 text-cp-sm font-medium text-texto-suave transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco hover:bg-tarjeta/70 hover:text-texto disabled:cursor-not-allowed disabled:bg-transparent disabled:text-texto-tenue after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+            class="relative rounded-md px-2.5 py-1 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-card/70 hover:text-foreground disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             :disabled="!clavesDeGrupos.length"
             aria-label="Colapsar todos los grupos"
             title="Colapsar todos los grupos"
@@ -1974,7 +1974,7 @@ useTaskReload(load)
           </button>
           <button
             type="button"
-            class="relative rounded-control px-2.5 py-1 text-cp-sm font-medium text-texto-suave transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco hover:bg-tarjeta/70 hover:text-texto disabled:cursor-not-allowed disabled:bg-transparent disabled:text-texto-tenue after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+            class="relative rounded-md px-2.5 py-1 text-sm font-medium text-muted-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring hover:bg-card/70 hover:text-foreground disabled:cursor-not-allowed disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             :disabled="!colapsados.size"
             aria-label="Expandir todos los grupos"
             title="Expandir todos los grupos"
@@ -2013,7 +2013,7 @@ useTaskReload(load)
         >
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto-suave after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
             aria-label="Periodo anterior"
             :disabled="rangoCompleto"
             data-testid="range-previous"
@@ -2027,14 +2027,14 @@ useTaskReload(load)
             rompe.
           -->
           <span
-            class="flex-none rounded-pastilla bg-neutro-fondo px-2.5 py-1 font-mono text-cp-xs font-medium text-neutro-texto"
+            class="flex-none rounded-full bg-muted px-2.5 py-1 font-mono text-xs font-medium text-muted-foreground"
             data-testid="range-label"
           >
             {{ rangoLabel }}
           </span>
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto-suave after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
             aria-label="Periodo siguiente"
             :disabled="rangoCompleto"
             data-testid="range-next"
@@ -2044,7 +2044,7 @@ useTaskReload(load)
           </button>
           <button
             type="button"
-            class="relative inline-flex items-center justify-center rounded-control border border-primario-fuerte bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-primario-medio"
+            class="relative inline-flex items-center justify-center rounded-md border border-primary bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-primary/60"
             data-testid="range-today"
             @click="goHoy"
           >
@@ -2067,7 +2067,7 @@ useTaskReload(load)
         >
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto-suave transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:text-texto-tenue"
+            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
             aria-label="Menos detalle"
             :disabled="zoom <= ZOOM_MIN"
             data-testid="gantt-zoom-out"
@@ -2079,7 +2079,7 @@ useTaskReload(load)
           </button>
           <button
             type="button"
-            class="relative inline-flex items-center gap-1.5 rounded-control border border-borde-fuerte bg-tarjeta px-2.5 py-1.5 text-cp-sm font-medium text-texto transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:text-texto-tenue"
+            class="relative inline-flex items-center gap-1.5 rounded-md border border-input bg-card px-2.5 py-1.5 text-sm font-medium text-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
             aria-label="Ajustar al ancho"
             :disabled="zoom === 1"
             data-testid="gantt-zoom-fit"
@@ -2092,7 +2092,7 @@ useTaskReload(load)
           </button>
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto-suave transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:text-texto-tenue"
+            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:text-muted-foreground/70"
             aria-label="Más detalle"
             :disabled="zoom >= ZOOM_MAX"
             data-testid="gantt-zoom-in"
@@ -2109,7 +2109,7 @@ useTaskReload(load)
           -->
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto-suave after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave"
+            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted"
             :aria-label="ampliado ? 'Salir de la vista ampliada' : 'Ampliar a pantalla completa'"
             :aria-pressed="ampliado"
             :title="ampliado ? 'Salir de la vista ampliada (Escape)' : 'Ampliar a pantalla completa'"
@@ -2123,7 +2123,7 @@ useTaskReload(load)
           <button
             v-if="projectFilter"
             type="button"
-            class="relative flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto-suave transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+            class="relative flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
             :disabled="exportandoIcs"
             aria-label="Exportar el calendario en iCal"
             title="Exportar el calendario en iCal"
@@ -2142,8 +2142,8 @@ useTaskReload(load)
           />
           <button
             type="button"
-            class="relative inline-flex items-center justify-center rounded-control border p-1.5 text-cp-sm font-medium after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:gap-1.5 2xl:px-3"
-            :class="rangoCompleto ? 'border-primario-fuerte bg-primario-fuerte text-sobre-primario' : 'border-borde-fuerte bg-tarjeta text-texto'"
+            class="relative inline-flex items-center justify-center rounded-md border p-1.5 text-sm font-medium after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:gap-1.5 2xl:px-3"
+            :class="rangoCompleto ? 'border-primary bg-primary text-primary-foreground' : 'border-input bg-card text-foreground'"
             aria-label="Ver el plan completo"
             :title="rangoCompleto ? 'Se ve el plan completo' : 'Ver el plan completo'"
             data-testid="range-complete"
@@ -2205,7 +2205,7 @@ useTaskReload(load)
       error-test-id="gantt-warning"
       @retry="reintentar"
     >
-      <p v-if="saving" class="shrink-0 text-cp-sm text-texto-tenue">Guardando fechas...</p>
+      <p v-if="saving" class="shrink-0 text-sm text-muted-foreground/70">Guardando fechas...</p>
 
       <!-- Fallo de guardado: la carga salio bien, el PATCH no. Con "Reintentar"
            repite el ultimo arrastre; el alta no se reintenta. -->
@@ -2235,7 +2235,7 @@ useTaskReload(load)
         class="mb-3 flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-1"
         data-testid="gantt-legend"
       >
-        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-cp-xs text-texto-suave">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
           <span
             v-for="member in miembrosVisibles"
             :key="member.user_id"
@@ -2254,12 +2254,12 @@ useTaskReload(load)
             data-testid="gantt-legend-provisional"
           >
             <span
-              class="inline-block h-3 w-3 rounded-pastilla border border-dashed border-borde-fuerte bg-tarjeta"
+              class="inline-block h-3 w-3 rounded-full border border-dashed border-input bg-card"
             />
             Provisional
           </span>
         </div>
-        <span class="shrink-0 font-mono text-cp-xs text-texto-tenue">
+        <span class="shrink-0 font-mono text-xs text-muted-foreground/70">
           {{ tareasVisibles }} tareas visibles
         </span>
       </div>
@@ -2352,7 +2352,7 @@ useTaskReload(load)
       <template #footer="{ submit }">
         <button
           type="button"
-          class="rounded-control border border-borde-fuerte px-3 py-2 text-cp-sm"
+          class="rounded-md border border-input px-3 py-2 text-sm"
           @click="cerrarAlta"
         >
           Cancelar
@@ -2361,7 +2361,7 @@ useTaskReload(load)
           type="button"
           @click="submit"
           :disabled="savingAlta"
-          class="rounded-control bg-primario-fuerte px-3 py-2 text-cp-sm font-medium text-sobre-primario disabled:opacity-60"
+          class="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
         >
           {{ savingAlta ? 'Guardando...' : 'Guardar' }}
         </button>
@@ -2383,11 +2383,11 @@ useTaskReload(load)
       size="md"
       @close="cerrarCascada"
     >
-      <p class="text-cp-sm text-texto-suave">
+      <p class="text-sm text-muted-foreground">
         Propuesta: si se acepta, se guardan la tarea arrastrada y estas con
         sus fechas nuevas.
       </p>
-      <ul class="mt-3 space-y-1 text-cp-sm" data-testid="cascada-moves">
+      <ul class="mt-3 space-y-1 text-sm" data-testid="cascada-moves">
         <li
           v-for="mov in cascada?.propuestas ?? []"
           :key="mov.task_id"
@@ -2395,13 +2395,13 @@ useTaskReload(load)
           :data-testid="`cascada-move-${mov.task_id}`"
         >
           <span class="truncate">{{ tituloTarea(mov.task_id) }}</span>
-          <span class="shrink-0 text-cp-micro text-texto-tenue">{{ mov.start_date }} a {{ mov.end_date }}</span>
+          <span class="shrink-0 text-xs text-muted-foreground/70">{{ mov.start_date }} a {{ mov.end_date }}</span>
         </li>
       </ul>
       <template #footer>
         <button
           type="button"
-          class="rounded-control border border-borde-fuerte px-3 py-2 text-cp-sm"
+          class="rounded-md border border-input px-3 py-2 text-sm"
           :disabled="saving"
           data-testid="cascada-solo-esta"
           @click="guardarSoloEsta"
@@ -2410,7 +2410,7 @@ useTaskReload(load)
         </button>
         <button
           type="button"
-          class="rounded-control bg-primario-fuerte px-3 py-2 text-cp-sm font-medium text-sobre-primario disabled:opacity-60"
+          class="rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
           :disabled="saving"
           data-testid="cascada-aceptar"
           @click="aceptarCascada"

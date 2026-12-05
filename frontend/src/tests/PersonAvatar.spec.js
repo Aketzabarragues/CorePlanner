@@ -67,16 +67,16 @@ describe('PersonAvatar', () => {
   it('es decorativo: aria-hidden, y hereda class desde fuera', () => {
     const wrapper = montar()
     expect(wrapper.attributes('aria-hidden')).toBe('true')
-    expect(wrapper.classes()).toContain('rounded-avatar')
+    expect(wrapper.classes()).toContain('rounded-full')
     expect(wrapper.classes()).toContain('shrink-0')
 
     // Herencia de la class de uso: la del apilado, junto a la del tamano.
     const apilado = mount(PersonAvatar, {
       props: { nombre: 'Ana' },
-      attrs: { class: 'ring-2 ring-tarjeta' },
+      attrs: { class: 'ring-2 ring-card' },
     })
     expect(apilado.classes()).toContain('ring-2')
-    expect(apilado.classes()).toContain('ring-tarjeta')
+    expect(apilado.classes()).toContain('ring-card')
     expect(apilado.classes()).toContain('h-8')
   })
 })

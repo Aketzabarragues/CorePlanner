@@ -191,7 +191,7 @@ onMounted(load)
       <template #actions>
         <RouterLink
           to="/projects"
-          class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-semibold text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Ver tabla de proyectos →
         </RouterLink>
@@ -217,12 +217,12 @@ onMounted(load)
           <section
             v-for="department in departments"
             :key="department.id"
-            class="flex flex-col rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta"
+            class="flex flex-col rounded-lg border border-border bg-card p-4 shadow-sm"
           >
             <!-- Cabecera: icono, nombre, responsable y contador de proyectos. -->
             <div class="flex items-start gap-3">
               <span
-                class="flex h-10 w-10 flex-none items-center justify-center rounded-control border border-borde-suave"
+                class="flex h-10 w-10 flex-none items-center justify-center rounded-md border border-border/50"
                 :style="estiloDepartamento(department)"
                 aria-hidden="true"
               >
@@ -230,14 +230,14 @@ onMounted(load)
               </span>
 
               <div class="min-w-0 flex-1">
-                <h2 class="truncate font-titulo text-cp-titulo font-bold text-texto-marca">
+                <h2 class="truncate font-sans text-lg font-bold text-accent-foreground">
                   {{ department.name }}
                 </h2>
-                <p class="mt-1 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-cp-xs text-texto-tenue">
+                <p class="mt-1 flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted-foreground/70">
                   <span class="shrink-0">Responsable:</span>
                   <span
                     v-if="department.manager_name"
-                    class="inline-flex min-w-0 items-center gap-1.5 font-semibold text-texto"
+                    class="inline-flex min-w-0 items-center gap-1.5 font-semibold text-foreground"
                   >
                     <PersonAvatar
                       :nombre="department.manager_name"
@@ -251,17 +251,17 @@ onMounted(load)
               </div>
 
               <span
-                class="shrink-0 rounded-control bg-tarjeta-suave px-2 py-1 font-mono text-cp-xs font-semibold tabular-nums text-texto-suave"
+                class="shrink-0 rounded-md bg-muted px-2 py-1 font-mono text-xs font-semibold tabular-nums text-muted-foreground"
                 data-testid="department-projects-count"
               >
                 {{ department.projects.length }} proy.
               </span>
             </div>
 
-            <div class="mb-4 mt-3 border-t border-borde-suave pt-3">
+            <div class="mb-4 mt-3 border-t border-border/50 pt-3">
               <p
                 v-if="department.projects.length"
-                class="text-cp-micro font-semibold text-texto-tenue"
+                class="text-xs font-semibold text-muted-foreground/70"
               >
                 Proyectos gestionados
               </p>
@@ -269,29 +269,29 @@ onMounted(load)
                 <li
                   v-for="project in department.projects"
                   :key="project.id"
-                  class="flex items-center justify-between gap-3 rounded-control border border-borde bg-tarjeta-suave px-3 py-2"
+                  class="flex items-center justify-between gap-3 rounded-md border border-border bg-muted px-3 py-2"
                 >
                   <RouterLink
                     :to="{ name: 'project', params: { id: String(project.id) } }"
-                    class="flex min-w-0 items-center gap-2 text-cp-sm transition-colors hover:text-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                    class="flex min-w-0 items-center gap-2 text-sm transition-colors hover:text-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <span
-                      class="h-4 w-1 flex-none rounded-pastilla"
+                      class="h-4 w-1 flex-none rounded-full"
                       :style="{ backgroundColor: project.color ?? 'rgb(var(--cp-neutro-punto))' }"
                       aria-hidden="true"
                     ></span>
-                    <span v-if="codigoDe(project.name)" class="font-mono text-cp-sm font-bold text-texto-marca">
+                    <span v-if="codigoDe(project.name)" class="font-mono text-sm font-bold text-accent-foreground">
                       {{ codigoDe(project.name).codigo }}
                     </span>
                     <span
-                      class="truncate text-texto hover:underline"
+                      class="truncate text-foreground hover:underline"
                       :class="codigoDe(project.name) ? 'font-semibold' : ''"
                     >
                       {{ codigoDe(project.name)?.resto ?? project.name }}
                     </span>
                   </RouterLink>
                   <span
-                    class="inline-flex flex-none items-center gap-1.5 rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold"
+                    class="inline-flex flex-none items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold"
                     :class="pildoraEstadoProyecto(project.status)"
                   >
                     <span
@@ -303,22 +303,22 @@ onMounted(load)
                   </span>
                 </li>
               </ul>
-              <p v-else class="text-cp-sm text-texto-tenue">Sin proyectos asignados.</p>
+              <p v-else class="text-sm text-muted-foreground/70">Sin proyectos asignados.</p>
             </div>
 
             <!-- Pie: equipo del area, abajo por `mt-auto` cuando la fila se estira. -->
             <div
               v-if="miembrosDe(department).length"
-              class="mt-auto flex items-center justify-between gap-3 border-t border-borde-suave pt-3"
+              class="mt-auto flex items-center justify-between gap-3 border-t border-border/50 pt-3"
             >
-              <span class="text-cp-xs text-texto-tenue" data-testid="department-members">
+              <span class="text-xs text-muted-foreground/70" data-testid="department-members">
                 {{ plural(miembrosDe(department).length, 'miembro en el area', 'miembros en el area') }}
               </span>
               <span class="flex flex-none items-center">
                 <PersonAvatar
                   v-for="(member, index) in avataresDe(department)"
                   :key="member.id"
-                  class="ring-2 ring-tarjeta"
+                  class="ring-2 ring-card"
                   :class="index > 0 ? '-ml-1.5' : ''"
                   :nombre="member.name"
                   :color="department.color ?? ''"
@@ -328,7 +328,7 @@ onMounted(load)
                 />
                 <span
                   v-if="restoDe(department)"
-                  class="ml-1.5 text-cp-xs tabular-nums text-texto-tenue"
+                  class="ml-1.5 text-xs tabular-nums text-muted-foreground/70"
                   data-testid="department-members-rest"
                 >
                   +{{ restoDe(department) }}
@@ -340,23 +340,23 @@ onMounted(load)
 
         <section
           v-if="looseProjects.length"
-          class="rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta"
+          class="rounded-lg border border-border bg-card p-4 shadow-sm"
         >
-          <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">Sin departamento</h2>
+          <h2 class="font-sans text-lg font-bold text-accent-foreground">Sin departamento</h2>
           <ul class="mt-3 space-y-1">
             <li
               v-for="project in looseProjects"
               :key="project.id"
-              class="flex items-center justify-between gap-3 text-cp-sm"
+              class="flex items-center justify-between gap-3 text-sm"
             >
               <RouterLink
                 :to="{ name: 'project', params: { id: String(project.id) } }"
-                class="truncate text-texto transition-colors hover:text-primario-medio hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="truncate text-foreground transition-colors hover:text-primary/60 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {{ project.name }}
               </RouterLink>
               <span
-                class="inline-flex shrink-0 items-center gap-1.5 rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold"
+                class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold"
                 :class="pildoraEstadoProyecto(project.status)"
               >
                 <span

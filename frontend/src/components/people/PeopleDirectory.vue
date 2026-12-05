@@ -87,14 +87,14 @@ function estadoDe(person) {
 </script>
 
 <template>
-  <div class="overflow-x-auto rounded-tarjeta border border-borde bg-tarjeta">
+  <div class="overflow-x-auto rounded-lg border border-border bg-card">
     <!--
       table-fixed: la tabla cabe en el ancho del area sin scroll horizontal.
       Cabeceras `whitespace-nowrap`: no se solapan ni parten. Puesto y
       Departamento se truncan en extremos, con el texto completo en el title.
     -->
     <table class="w-full table-fixed text-sm">
-      <thead class="bg-tarjeta-suave text-left text-cp-xs text-texto-tenue">
+      <thead class="bg-muted text-left text-xs text-muted-foreground/70">
         <tr>
           <th class="w-[18.5%] whitespace-nowrap px-3 py-2 font-semibold">Persona</th>
           <th class="w-[15.5%] whitespace-nowrap px-3 py-2 font-semibold">Puesto</th>
@@ -108,23 +108,23 @@ function estadoDe(person) {
           <th class="w-[6%] whitespace-nowrap px-3 py-2"></th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-borde-suave">
+      <tbody class="divide-y divide-border/50">
         <tr v-for="person in people" :key="person.id" data-testid="person-row">
           <td class="px-3 py-3">
             <div class="flex items-center gap-2.5">
               <PersonAvatar :nombre="person.name" :color="colorAvatar(person)" />
               <span class="min-w-0 leading-tight">
-                <span class="block truncate text-cp-sm font-bold text-texto">{{ person.name }}</span>
-                <span class="block whitespace-nowrap font-mono text-cp-xs text-texto-tenue">{{ person.email }}</span>
+                <span class="block truncate text-sm font-bold text-foreground">{{ person.name }}</span>
+                <span class="block whitespace-nowrap font-mono text-xs text-muted-foreground/70">{{ person.email }}</span>
               </span>
             </div>
           </td>
-          <td class="px-3 py-3 text-cp-sm font-medium text-texto-suave">
+          <td class="px-3 py-3 text-sm font-medium text-muted-foreground">
             <span class="block truncate whitespace-nowrap" :title="person.job_title">
               {{ person.job_title ?? '—' }}
             </span>
           </td>
-          <td class="px-3 py-3 text-cp-sm text-texto-suave">
+          <td class="px-3 py-3 text-sm text-muted-foreground">
             <span class="flex min-w-0 items-center gap-1.5" :title="person.department_name">
               <span
                 v-if="person.department_id"
@@ -137,7 +137,7 @@ function estadoDe(person) {
           </td>
           <td class="px-3 py-3">
             <span
-              class="whitespace-nowrap rounded-control border px-2 py-0.5 text-cp-xs font-medium"
+              class="whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium"
               :class="claseContrato(person)"
             >
               {{ person.employment_type_label }}
@@ -148,31 +148,31 @@ function estadoDe(person) {
               <span
                 v-for="day in weekdayChips(person.schedule)"
                 :key="day.label"
-                class="flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-cp-xs"
+                class="flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-xs"
                 :class="
                   day.active
-                    ? 'border border-borde bg-tarjeta-suave text-primario-fuerte'
-                    : 'border border-borde-suave bg-tarjeta text-texto-tenue'
+                    ? 'border border-border bg-muted text-primary'
+                    : 'border border-border/50 bg-card text-muted-foreground/70'
                 "
                 :title="`${day.label}: ${day.hours} h`"
               >
                 {{ day.label }}
               </span>
             </div>
-            <span v-else class="text-cp-xs text-texto-tenue">Sin horario</span>
+            <span v-else class="text-xs text-muted-foreground/70">Sin horario</span>
           </td>
-          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs tabular-nums text-texto-suave">
+          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
             {{ person.schedule ? `${person.schedule.availability_factor} %` : '—' }}
           </td>
-          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs font-bold tabular-nums text-texto">
+          <td class="whitespace-nowrap px-3 py-3 text-right font-mono text-xs font-bold tabular-nums text-foreground">
             {{ person.capacity === null ? '—' : `${person.capacity} h` }}
           </td>
-          <td v-if="hasLoad" class="whitespace-nowrap px-3 py-3 text-right font-mono text-cp-xs tabular-nums text-texto-suave">
+          <td v-if="hasLoad" class="whitespace-nowrap px-3 py-3 text-right font-mono text-xs tabular-nums text-muted-foreground">
             {{ person.hours === null ? '—' : `${person.hours} h` }}
           </td>
           <td class="px-3 py-3">
             <span
-              class="whitespace-nowrap rounded-pastilla border px-2 py-0.5 text-cp-xs font-medium"
+              class="whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium"
               :class="estadoDe(person).clases"
             >
               {{ estadoDe(person).label }}
@@ -181,7 +181,7 @@ function estadoDe(person) {
           <td class="px-3 py-3 text-right">
             <button
               type="button"
-              class="rounded-control border border-borde bg-tarjeta px-2.5 py-1 text-cp-xs font-semibold text-primario-medio transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="rounded-md border border-border bg-card px-2.5 py-1 text-xs font-semibold text-primary/60 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               :data-testid="`open-profile-${person.id}`"
               @click="$emit('open', person.id)"
             >
@@ -190,7 +190,7 @@ function estadoDe(person) {
           </td>
         </tr>
         <tr v-if="!people.length">
-          <td colspan="9" class="px-3 py-6 text-center text-sm text-texto-tenue">
+          <td colspan="9" class="px-3 py-6 text-center text-sm text-muted-foreground/70">
             No hay personas en el ámbito.
           </td>
         </tr>

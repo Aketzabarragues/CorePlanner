@@ -45,7 +45,7 @@ const estilo = computed(() => pildora(props.color || null))
 
 <template>
   <Avatar
-    class="flex shrink-0 items-center justify-center rounded-avatar font-semibold"
+    class="flex shrink-0 items-center justify-center rounded-full font-semibold"
     :class="claseTamano"
     :style="estilo"
     aria-hidden="true"

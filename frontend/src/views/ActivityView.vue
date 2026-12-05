@@ -296,10 +296,10 @@ watch(
 
       <template #actions>
         <span
-          class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-control border border-borde bg-tarjeta-suave px-3 py-1.5 text-cp-sm font-medium text-texto-suave"
+          class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md border border-border bg-muted px-3 py-1.5 text-sm font-medium text-muted-foreground"
           data-testid="activity-count"
         >
-          <strong class="font-mono tabular-nums text-texto-marca">{{ total }}</strong>
+          <strong class="font-mono tabular-nums text-accent-foreground">{{ total }}</strong>
           {{ total === 1 ? 'evento reciente' : 'eventos recientes' }}
         </span>
       </template>
@@ -314,7 +314,7 @@ watch(
     >
       <p
         v-if="!entries.length"
-        class="rounded-tarjeta border border-dashed border-borde-fuerte bg-tarjeta p-6 text-center text-cp-base text-texto-tenue"
+        class="rounded-lg border border-dashed border-input bg-card p-6 text-center text-base text-muted-foreground/70"
         data-testid="activity-empty"
       >
         Todavía no hay nada registrado.
@@ -323,22 +323,22 @@ watch(
       <!-- Contenido centrado con ancho maximo, como el boceto. -->
       <div v-else class="mx-auto max-w-4xl">
       <div
-        class="divide-y divide-borde rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta"
+        class="divide-y divide-border rounded-lg border border-border bg-card shadow-sm"
         data-testid="activity-list"
       >
         <template v-for="dia in dias" :key="dia.clave">
           <!-- cabecera de dia: el relativo y la fecha, sin contador -->
-          <div class="border-b border-borde bg-tarjeta-suave px-4 py-2" data-testid="activity-day">
-            <h2 class="text-cp-xs font-bold text-texto-suave">
+          <div class="border-b border-border bg-muted px-4 py-2" data-testid="activity-day">
+            <h2 class="text-xs font-bold text-muted-foreground">
               {{ dia.etiqueta }}
             </h2>
           </div>
 
-          <ul class="divide-y divide-borde-suave">
+          <ul class="divide-y divide-border/50">
             <li
               v-for="entrada in dia.items"
               :key="entrada.id"
-              class="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-tarjeta-suave/60"
+              class="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-muted/60"
               data-testid="activity-entry"
             >
               <PersonAvatar
@@ -347,22 +347,22 @@ watch(
               />
 
               <div class="min-w-0 flex-1">
-                <p class="text-cp-sm">
-                  <span class="font-semibold text-texto">{{ entrada.actor_name }}</span
-                  ><span class="text-texto-suave"
+                <p class="text-sm">
+                  <span class="font-semibold text-foreground">{{ entrada.actor_name }}</span
+                  ><span class="text-muted-foreground"
                     >{{ actionLabel(entrada, estadosDe(entrada.project_id)) }}</span
                   ><span
                     v-if="entrada.repetidas > 1"
-                    class="ml-1.5 inline-flex rounded-control border border-borde bg-tarjeta-suave px-1.5 py-px font-mono text-cp-micro font-semibold tabular-nums text-texto-suave"
+                    class="ml-1.5 inline-flex rounded-md border border-border bg-muted px-1.5 py-px font-mono text-xs font-semibold tabular-nums text-muted-foreground"
                     title="Cambios consecutivos agrupados"
                     data-testid="activity-repeat"
                     >x{{ entrada.repetidas }}</span
                   >
                 </p>
-                <p v-if="!projectFilter" class="flex items-center gap-1.5 text-cp-xs text-texto-tenue">
+                <p v-if="!projectFilter" class="flex items-center gap-1.5 text-xs text-muted-foreground/70">
                   <span
                     v-if="proyectoCortado(entrada.project_name).codigo"
-                    class="rounded-control bg-tarjeta-suave px-1.5 py-0.5 font-mono text-texto-suave"
+                    class="rounded-md bg-muted px-1.5 py-0.5 font-mono text-muted-foreground"
                     data-testid="activity-project-code"
                     >{{ proyectoCortado(entrada.project_name).codigo }}</span
                   >
@@ -371,14 +371,14 @@ watch(
               </div>
 
               <span
-                class="shrink-0 rounded-control border px-2 py-0.5 text-cp-micro font-semibold"
+                class="shrink-0 rounded-md border px-2 py-0.5 text-xs font-semibold"
                 :class="tipoDeAccion(entrada).clases"
                 data-testid="activity-type"
               >
                 {{ tipoDeAccion(entrada).label }}
               </span>
               <span
-                class="shrink-0 font-mono text-cp-xs text-texto-tenue"
+                class="shrink-0 font-mono text-xs text-muted-foreground/70"
                 :title="fullDate(entrada.created_at)"
                 data-testid="activity-time"
               >
@@ -392,7 +392,7 @@ watch(
       <div v-if="quedan" class="mt-3 flex justify-center">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="activity-more"
           @click="pedirMas"
         >

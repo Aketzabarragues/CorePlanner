@@ -43,9 +43,9 @@ const rows = computed(() =>
 </script>
 
 <template>
-  <div class="overflow-x-auto rounded-tarjeta border border-borde bg-tarjeta">
+  <div class="overflow-x-auto rounded-lg border border-border bg-card">
     <table class="w-full text-sm">
-      <thead class="bg-tarjeta-suave text-left text-xs text-texto-tenue">
+      <thead class="bg-muted text-left text-xs text-muted-foreground/70">
         <tr>
           <th class="px-3 py-2 font-medium">Habilidad</th>
           <th v-for="person in people" :key="person.id" class="px-3 py-2 text-center font-medium">
@@ -53,12 +53,12 @@ const rows = computed(() =>
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-borde-suave">
+      <tbody class="divide-y divide-border/50">
         <tr v-for="row in rows" :key="row.id" data-testid="skill-row">
-          <td class="px-3 py-2 text-texto-suave">{{ row.name }}</td>
+          <td class="px-3 py-2 text-muted-foreground">{{ row.name }}</td>
           <td v-for="(level, index) in row.cells" :key="index" class="px-3 py-2">
             <!-- Sin nivel no hay pastilla activa: texto tenue, no puntos. -->
-            <span v-if="level === 0" class="text-cp-xs tabular-nums text-texto-tenue" data-testid="skill-level-none">
+            <span v-if="level === 0" class="text-xs tabular-nums text-muted-foreground/70" data-testid="skill-level-none">
               0 · Sin asignar
             </span>
             <span v-else class="flex items-center justify-center gap-2" :data-testid="`skill-level-${level}`">
@@ -68,11 +68,11 @@ const rows = computed(() =>
                   v-for="dot in 3"
                   :key="dot"
                   class="h-2 w-2 rounded-full"
-                  :class="dot <= level ? 'bg-primario-medio' : 'bg-borde'"
+                  :class="dot <= level ? 'bg-primary/60' : 'bg-border'"
                 ></span>
               </span>
               <span
-                class="rounded-pastilla bg-tarjeta-suave px-2 py-0.5 font-mono text-cp-xs font-semibold tabular-nums text-texto-suave"
+                class="rounded-full bg-muted px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-muted-foreground"
                 :title="nivelTexto(level)"
               >
                 {{ level }} · {{ NIVEL_COMPETENCIA[level] }}
@@ -81,7 +81,7 @@ const rows = computed(() =>
           </td>
         </tr>
         <tr v-if="!rows.length">
-          <td :colspan="people.length + 1" class="px-3 py-6 text-center text-sm text-texto-tenue">
+          <td :colspan="people.length + 1" class="px-3 py-6 text-center text-sm text-muted-foreground/70">
             Todavía no hay competencias en el catálogo.
           </td>
         </tr>

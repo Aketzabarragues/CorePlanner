@@ -14,38 +14,38 @@ const props = defineProps({
 
 <template>
   <div class="space-y-4">
-    <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
-      <header class="border-b border-borde-suave px-4 py-3">
-        <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">Roles de empresa</h2>
+    <section class="rounded-lg border border-border bg-card shadow-sm">
+      <header class="border-b border-border/50 px-4 py-3">
+        <h2 class="font-sans text-lg font-bold text-accent-foreground">Roles de empresa</h2>
       </header>
       <ul class="space-y-2 p-4">
         <li
           v-for="role in props.companyRoles"
           :key="role.value"
-          class="rounded-control border border-borde bg-tarjeta-suave p-3"
+          class="rounded-md border border-border bg-muted p-3"
         >
-          <p class="text-cp-sm font-medium text-texto">{{ role.label }}</p>
-          <p class="mt-0.5 text-cp-xs text-texto-suave">{{ role.scope }}</p>
+          <p class="text-sm font-medium text-foreground">{{ role.label }}</p>
+          <p class="mt-0.5 text-xs text-muted-foreground">{{ role.scope }}</p>
         </li>
       </ul>
     </section>
 
-    <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
-      <header class="border-b border-borde-suave px-4 py-3">
-        <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">Roles de proyecto</h2>
+    <section class="rounded-lg border border-border bg-card shadow-sm">
+      <header class="border-b border-border/50 px-4 py-3">
+        <h2 class="font-sans text-lg font-bold text-accent-foreground">Roles de proyecto</h2>
       </header>
       <ul class="space-y-2 p-4">
         <li
           v-for="role in props.projectRoles"
           :key="role.id"
-          class="rounded-control border border-borde bg-tarjeta-suave p-3"
+          class="rounded-md border border-border bg-muted p-3"
         >
-          <p class="text-cp-sm font-medium text-texto">{{ role.name }}</p>
+          <p class="text-sm font-medium text-foreground">{{ role.name }}</p>
           <p class="mt-1 flex flex-wrap gap-1">
             <span
               v-for="permission in role.permissions"
               :key="permission"
-              class="rounded-pastilla bg-tarjeta px-2 py-0.5 text-cp-xs text-texto-suave"
+              class="rounded-full bg-card px-2 py-0.5 text-xs text-muted-foreground"
             >
               {{ permission }}
             </span>

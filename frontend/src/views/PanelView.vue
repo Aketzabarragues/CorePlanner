@@ -314,13 +314,13 @@ useTaskReload(load)
       <template #actions>
         <RouterLink
           to="/capacity"
-          class="relative inline-flex items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-semibold text-texto transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="relative inline-flex items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-semibold text-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Ir a Capacidad
         </RouterLink>
         <RouterLink
           to="/gantt"
-          class="relative inline-flex items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="relative inline-flex items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Abrir Gantt
         </RouterLink>
@@ -352,8 +352,8 @@ useTaskReload(load)
           >
             <template #valor>
               <span
-                class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
-                :class="panel.utilization === null ? 'text-texto-tenue' : 'text-texto-marca'"
+                class="whitespace-nowrap font-mono text-2xl font-bold tabular-nums"
+                :class="panel.utilization === null ? 'text-muted-foreground/70' : 'text-accent-foreground'"
                 data-testid="panel-utilization"
               >
                 {{ panel.utilization === null ? 'sin capacidad' : `${panel.utilization} %` }}
@@ -375,8 +375,8 @@ useTaskReload(load)
           >
             <template #valor>
               <span
-                class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
-                :class="overloaded.length ? 'text-peligro-texto' : 'text-texto-marca'"
+                class="whitespace-nowrap font-mono text-2xl font-bold tabular-nums"
+                :class="overloaded.length ? 'text-destructive' : 'text-accent-foreground'"
                 data-testid="panel-overloaded-count"
               >
                 {{ overloadedPeople.length }}
@@ -407,8 +407,8 @@ useTaskReload(load)
           >
             <template #valor>
               <span
-                class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
-                :class="pending.length ? 'text-aviso-texto' : 'text-texto-marca'"
+                class="whitespace-nowrap font-mono text-2xl font-bold tabular-nums"
+                :class="pending.length ? 'text-aviso-texto' : 'text-accent-foreground'"
                 data-testid="panel-pending-count"
               >
                 {{ pending.length }}
@@ -433,9 +433,9 @@ useTaskReload(load)
             data-testid="panel-departments"
           >
             <div class="overflow-x-auto">
-              <table class="w-full text-left text-cp-sm">
+              <table class="w-full text-left text-sm">
                 <thead>
-                  <tr class="border-b border-borde text-cp-xs text-texto-tenue">
+                  <tr class="border-b border-border text-xs text-muted-foreground/70">
                     <th scope="col" class="py-1.5 pr-2 font-medium">Departamento</th>
                     <th scope="col" class="px-2 py-1.5 font-medium">Proyectos activos</th>
                     <th scope="col" class="px-2 py-1.5 font-medium">Personas con sobrecarga</th>
@@ -446,22 +446,22 @@ useTaskReload(load)
                   <tr
                     v-for="department in byDepartment"
                     :key="department.id"
-                    class="border-t border-borde-suave"
+                    class="border-t border-border/50"
                     data-testid="panel-department-row"
                   >
-                    <th scope="row" class="py-1.5 pr-2 font-semibold text-texto">
+                    <th scope="row" class="py-1.5 pr-2 font-semibold text-foreground">
                       {{ department.name }}
                     </th>
-                    <td class="px-2 py-1.5 tabular-nums text-texto-suave">
+                    <td class="px-2 py-1.5 tabular-nums text-muted-foreground">
                       {{ department.active_projects }}
                     </td>
                     <td class="px-2 py-1.5">
                       <span
-                        class="rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold tabular-nums"
+                        class="rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums"
                         :class="
                           department.overloaded_people
-                            ? 'bg-peligro-fondo text-peligro-texto'
-                            : 'bg-neutro-fondo text-neutro-texto'
+                            ? 'bg-destructive/10 text-destructive'
+                            : 'bg-muted text-muted-foreground'
                         "
                       >
                         {{ department.overloaded_people }}
@@ -472,10 +472,10 @@ useTaskReload(load)
                         class="font-semibold"
                         :class="
                           department.utilization === null
-                            ? 'text-texto-tenue'
+                            ? 'text-muted-foreground/70'
                             : department.utilization >= 100
-                              ? 'text-peligro-texto'
-                              : 'text-texto-marca'
+                              ? 'text-destructive'
+                              : 'text-accent-foreground'
                         "
                       >
                         {{
@@ -484,7 +484,7 @@ useTaskReload(load)
                             : `${department.utilization} %`
                         }}
                       </span>
-                      <span class="ml-2 text-cp-xs text-texto-tenue">
+                      <span class="ml-2 text-xs text-muted-foreground/70">
                         {{ formatHours(department.planned_hours) }} planificadas de
                         {{ formatHours(department.capacity_hours) }}
                       </span>
@@ -510,17 +510,17 @@ useTaskReload(load)
                 v-for="incident in pendingIncidents"
                 :key="incident.id"
                 role="listitem"
-                class="flex flex-wrap items-center gap-3 border-t border-borde-suave py-2 first:border-t-0"
+                class="flex flex-wrap items-center gap-3 border-t border-border/50 py-2 first:border-t-0"
                 :data-testid="`panel-incident-${incident.id}`"
               >
                 <div class="min-w-0 flex-1">
-                  <p class="text-cp-sm font-semibold text-texto">
+                  <p class="text-sm font-semibold text-foreground">
                     {{ incident.user_name }}
-                    <span v-if="incident.department_name" class="font-normal text-texto-tenue">
+                    <span v-if="incident.department_name" class="font-normal text-muted-foreground/70">
                       · {{ incident.department_name }}
                     </span>
                   </p>
-                  <p class="text-cp-xs text-texto-tenue">
+                  <p class="text-xs text-muted-foreground/70">
                     Semana {{ weekNumber(incident.week) }} ·
                     {{ formatHours(incident.hours) }} de
                     {{
@@ -532,12 +532,12 @@ useTaskReload(load)
                   </p>
                 </div>
                 <span
-                  class="rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold tabular-nums"
+                  class="rounded-full px-2 py-0.5 text-xs font-semibold tabular-nums"
                   :class="
                     incident.hours !== null &&
                     incident.capacity !== null &&
                     incident.hours > incident.capacity
-                      ? 'bg-peligro-fondo text-peligro-texto'
+                      ? 'bg-destructive/10 text-destructive'
                       : 'bg-aviso-fondo text-aviso-texto'
                   "
                 >
@@ -546,7 +546,7 @@ useTaskReload(load)
                 <template v-if="puedeResolver(incident)">
                   <button
                     type="button"
-                    class="rounded-control border border-ok-borde bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-ok-texto transition-colors hover:bg-ok-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                    class="rounded-md border border-ok-borde bg-card px-3 py-1.5 text-xs font-semibold text-ok-texto transition-colors hover:bg-ok-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     :data-testid="`panel-incident-approve-${incident.id}`"
                     @click="abrirResolucion(incident)"
                   >
@@ -554,7 +554,7 @@ useTaskReload(load)
                   </button>
                   <button
                     type="button"
-                    class="rounded-control border border-peligro-borde bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                    class="rounded-md border border-destructive/30 bg-card px-3 py-1.5 text-xs font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     :data-testid="`panel-incident-reject-${incident.id}`"
                     @click="abrirResolucion(incident)"
                   >
@@ -589,7 +589,7 @@ useTaskReload(load)
           >
             <template #header-extra>
               <span
-                class="rounded-pastilla bg-neutro-fondo px-2 py-0.5 font-mono text-cp-xs font-bold tabular-nums text-neutro-texto"
+                class="rounded-full bg-muted px-2 py-0.5 font-mono text-xs font-bold tabular-nums text-muted-foreground"
               >
                 {{ overloadedPeople.length }}
               </span>
@@ -599,22 +599,22 @@ useTaskReload(load)
                 v-for="persona in overloadedPeople"
                 :key="persona.user_id"
                 role="listitem"
-                class="flex items-center gap-3 border-t border-borde-suave py-2 first:border-t-0"
+                class="flex items-center gap-3 border-t border-border/50 py-2 first:border-t-0"
                 data-testid="panel-overloaded-row"
               >
                 <div class="min-w-0 flex-1">
-                  <p class="text-cp-sm font-semibold text-texto">{{ persona.name }}</p>
-                  <p class="text-cp-xs text-texto-tenue">{{ semanasTexto(persona.weeks) }}</p>
+                  <p class="text-sm font-semibold text-foreground">{{ persona.name }}</p>
+                  <p class="text-xs text-muted-foreground/70">{{ semanasTexto(persona.weeks) }}</p>
                 </div>
                 <span
-                  class="rounded-pastilla bg-peligro-fondo px-2 py-0.5 text-cp-xs font-semibold tabular-nums text-peligro-texto"
+                  class="rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-semibold tabular-nums text-destructive"
                 >
                   hasta {{ persona.max }} %
                 </span>
               </div>
               <div
                 v-if="!overloadedPeople.length"
-                class="rounded-control border border-borde bg-tarjeta-suave px-4 py-4 text-center"
+                class="rounded-md border border-border bg-muted px-4 py-4 text-center"
                 data-testid="panel-overloaded-empty"
               >
                 <span
@@ -624,15 +624,15 @@ useTaskReload(load)
                     <AppIcon name="check" />
                   </span>
                 </span>
-                <p class="mt-2 text-cp-sm font-semibold text-texto">Equipo equilibrado</p>
-                <p class="mt-0.5 text-cp-xs text-texto-tenue">
+                <p class="mt-2 text-sm font-semibold text-foreground">Equipo equilibrado</p>
+                <p class="mt-0.5 text-xs text-muted-foreground/70">
                   Nadie supera su capacidad semanal en el periodo.
                 </p>
               </div>
             </div>
             <RouterLink
               to="/capacity"
-              class="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-md border border-input bg-card px-3 py-2 text-sm font-semibold text-accent-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="panel-go-capacity"
             >
               Ver en Capacidad
@@ -647,29 +647,29 @@ useTaskReload(load)
               <div v-for="project in projects" :key="project.id" data-testid="panel-project-row">
                 <div class="mb-1.5 flex flex-wrap items-center justify-between gap-2">
                   <div class="flex min-w-0 items-center gap-2">
-                    <span class="truncate text-cp-sm font-semibold text-texto">
+                    <span class="truncate text-sm font-semibold text-foreground">
                       {{ project.name }}
                     </span>
                     <span
-                      class="rounded-pastilla px-2 py-0.5 text-cp-micro font-semibold"
+                      class="rounded-full px-2 py-0.5 text-xs font-semibold"
                       :class="estadoProyecto(project.status)"
                     >
                       {{ projectStatus(project.status).label }}
                     </span>
                   </div>
-                  <span class="shrink-0 font-mono text-cp-xs tabular-nums text-texto-suave">
+                  <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
                     {{ formatHours(project.estimated_hours) }} ·
                     {{ plural(project.people_count, 'persona', 'personas') }}
                   </span>
                 </div>
-                <span class="block h-2 w-full overflow-hidden rounded-pastilla bg-tarjeta-suave">
+                <span class="block h-2 w-full overflow-hidden rounded-full bg-muted">
                   <span
-                    class="block h-2 rounded-pastilla bg-primario-medio"
+                    class="block h-2 rounded-full bg-primary/60"
                     :style="{ width: `${projectBarWidth(project)}%` }"
                   ></span>
                 </span>
               </div>
-              <p v-if="!projects.length" class="text-cp-sm text-texto-tenue">
+              <p v-if="!projects.length" class="text-sm text-muted-foreground/70">
                 No hay proyectos visibles.
               </p>
             </div>
@@ -685,25 +685,25 @@ useTaskReload(load)
                 v-for="task in pending"
                 :key="task.id"
                 role="listitem"
-                class="flex flex-wrap items-center gap-2 border-t border-borde-suave py-2 first:border-t-0"
+                class="flex flex-wrap items-center gap-2 border-t border-border/50 py-2 first:border-t-0"
                 data-testid="panel-pending-row"
               >
-                <span class="min-w-0 flex-1 basis-48 text-cp-sm font-medium text-texto">
+                <span class="min-w-0 flex-1 basis-48 text-sm font-medium text-foreground">
                   {{ task.title }}
                 </span>
                 <span
-                  class="rounded-control bg-neutro-fondo px-1.5 py-0.5 text-cp-xs font-semibold text-neutro-texto"
+                  class="rounded-md bg-muted px-1.5 py-0.5 text-xs font-semibold text-muted-foreground"
                 >
                   {{ task.project_name }}
                 </span>
                 <span
-                  class="rounded-pastilla bg-aviso-fondo px-2 py-0.5 text-cp-xs font-semibold text-aviso-texto"
+                  class="rounded-full bg-aviso-fondo px-2 py-0.5 text-xs font-semibold text-aviso-texto"
                 >
                   {{ task.problem }}
                 </span>
                 <RouterLink
                   :to="`/projects/${task.project_id}/kanban`"
-                  class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-xs font-semibold text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-xs font-semibold text-accent-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   data-testid="panel-pending-resolve"
                 >
                   Resolver
@@ -711,7 +711,7 @@ useTaskReload(load)
               </div>
               <p
                 v-if="!pending.length"
-                class="py-2 text-cp-sm text-texto-tenue"
+                class="py-2 text-sm text-muted-foreground/70"
                 data-testid="panel-pending-empty"
               >
                 Toda la planificación tiene persona y fechas.
@@ -731,41 +731,41 @@ useTaskReload(load)
         >
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div data-testid="panel-projects-status">
-              <h3 class="mb-2 font-titulo text-cp-base font-semibold text-texto">Proyectos</h3>
+              <h3 class="mb-2 font-sans text-base font-semibold text-foreground">Proyectos</h3>
               <div
                 v-for="[status, count] in projectStatuses"
                 :key="status"
-                class="flex items-center justify-between py-1.5 text-cp-sm"
+                class="flex items-center justify-between py-1.5 text-sm"
               >
-                <span class="flex items-center gap-2 font-medium text-texto">
+                <span class="flex items-center gap-2 font-medium text-foreground">
                   <span class="h-2 w-2 rounded-full" :class="puntoProyecto(status)" aria-hidden="true"></span>
                   {{ projectStatus(status).label }}
                 </span>
-                <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
+                <span class="rounded-md bg-muted px-2 py-0.5 font-mono font-bold tabular-nums text-accent-foreground">
                   {{ count }}
                 </span>
               </div>
-              <p v-if="!projectStatuses.length" class="py-1.5 text-cp-sm text-texto-tenue">
+              <p v-if="!projectStatuses.length" class="py-1.5 text-sm text-muted-foreground/70">
                 No hay proyectos visibles.
               </p>
             </div>
 
             <div data-testid="panel-tasks-status">
-              <h3 class="mb-2 font-titulo text-cp-base font-semibold text-texto">Tareas</h3>
+              <h3 class="mb-2 font-sans text-base font-semibold text-foreground">Tareas</h3>
               <div
                 v-for="[status, count] in taskStatuses"
                 :key="status"
-                class="flex items-center justify-between py-1.5 text-cp-sm"
+                class="flex items-center justify-between py-1.5 text-sm"
               >
-                <span class="flex items-center gap-2 font-medium text-texto">
-                  <span class="h-2 w-2 rounded-full bg-neutro-punto" aria-hidden="true"></span>
+                <span class="flex items-center gap-2 font-medium text-foreground">
+                  <span class="h-2 w-2 rounded-full bg-muted-foreground/80" aria-hidden="true"></span>
                   {{ etiquetaDe(status) }}
                 </span>
-                <span class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-bold tabular-nums text-texto-marca">
+                <span class="rounded-md bg-muted px-2 py-0.5 font-mono font-bold tabular-nums text-accent-foreground">
                   {{ count }}
                 </span>
               </div>
-              <p v-if="!taskStatuses.length" class="py-1.5 text-cp-sm text-texto-tenue">
+              <p v-if="!taskStatuses.length" class="py-1.5 text-sm text-muted-foreground/70">
                 No hay tareas en el período.
               </p>
             </div>
@@ -785,22 +785,22 @@ useTaskReload(load)
       size="sm"
       @close="cerrarResolucion"
     >
-      <p class="text-cp-sm text-texto-suave">
+      <p class="text-sm text-muted-foreground">
         Esta acción registra la decisión sobre la carga actual de la persona.
       </p>
-      <label class="mt-3 block text-cp-sm font-medium text-texto">
+      <label class="mt-3 block text-sm font-medium text-foreground">
         Nota (opcional)
         <textarea
           v-model="resolvingNote"
           rows="2"
           maxlength="2000"
-          class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="incident-note"
         ></textarea>
       </label>
       <p
         v-if="resolvingError"
-        class="mt-3 rounded-control border border-peligro-borde bg-peligro-fondo p-3 text-cp-sm text-peligro-texto"
+        class="mt-3 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
         data-testid="incident-error"
       >
         {{ resolvingError }}
@@ -808,14 +808,14 @@ useTaskReload(load)
       <template #footer>
         <button
           type="button"
-          class="rounded-control border border-borde-fuerte bg-tarjeta px-3 py-2 text-cp-sm font-medium text-texto-suave transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="rounded-md border border-input bg-card px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="cerrarResolucion"
         >
           Cancelar
         </button>
         <button
           type="button"
-          class="rounded-control border border-peligro-borde bg-tarjeta px-3 py-2 text-cp-sm font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="rounded-md border border-destructive/30 bg-card px-3 py-2 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="incident-reject-submit"
           @click="resolver('rechazada')"
         >
@@ -823,7 +823,7 @@ useTaskReload(load)
         </button>
         <button
           type="button"
-          class="rounded-control bg-primario-fuerte px-3 py-2 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="incident-approve-submit"
           @click="resolver('aprobada')"
         >

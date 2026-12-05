@@ -59,14 +59,14 @@ const emit = defineEmits(['retry', 'empty-action'])
       v-if="loading"
       role="status"
       aria-live="polite"
-      class="rounded-tarjeta border border-borde bg-tarjeta p-4"
+      class="rounded-lg border border-border bg-card p-4"
     >
       <slot name="loading">
         <div class="animate-pulse space-y-3 motion-reduce:animate-none">
-          <div class="h-4 w-1/3 rounded-control bg-borde"></div>
-          <div class="h-11 rounded-control bg-neutro-fondo"></div>
-          <div class="h-11 rounded-control bg-neutro-fondo"></div>
-          <div class="h-11 rounded-control bg-neutro-fondo"></div>
+          <div class="h-4 w-1/3 rounded-md bg-border"></div>
+          <div class="h-11 rounded-md bg-muted"></div>
+          <div class="h-11 rounded-md bg-muted"></div>
+          <div class="h-11 rounded-md bg-muted"></div>
         </div>
       </slot>
       <span class="sr-only">{{ loadingLabel }}</span>
@@ -85,15 +85,15 @@ const emit = defineEmits(['retry', 'empty-action'])
 
     <div
       v-else-if="empty"
-      class="rounded-tarjeta border border-dashed border-borde-fuerte bg-tarjeta p-6 text-center"
+      class="rounded-lg border border-dashed border-input bg-card p-6 text-center"
     >
       <slot name="empty">
-        <p class="font-semibold text-primario-fuerte">{{ emptyTitle }}</p>
-        <p v-if="emptyText" class="mt-1 text-sm text-texto-tenue">{{ emptyText }}</p>
+        <p class="font-semibold text-primary">{{ emptyTitle }}</p>
+        <p v-if="emptyText" class="mt-1 text-sm text-muted-foreground/70">{{ emptyText }}</p>
         <button
           v-if="emptyAction"
           type="button"
-          class="mt-4 rounded-control bg-primario-fuerte px-4 py-2 text-sm font-medium text-texto-inverso"
+          class="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
           @click="emit('empty-action')"
         >
           {{ emptyAction }}

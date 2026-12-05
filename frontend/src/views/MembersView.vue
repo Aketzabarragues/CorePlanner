@@ -142,13 +142,13 @@ watch(() => props.id, loadMembers)
       ayuda="Personas asignadas al proyecto, con su rol y sus horas base."
     >
       <template #actions>
-        <p v-if="!loading && members.length" class="text-cp-sm text-texto-tenue">
+        <p v-if="!loading && members.length" class="text-sm text-muted-foreground/70">
           {{ plural(members.length, 'persona', 'personas') }} · {{ totalHours }} h base en total
         </p>
         <button
           v-if="isManager"
           type="button"
-          class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="new-member"
           @click="openCreate"
         >
@@ -164,15 +164,15 @@ watch(() => props.id, loadMembers)
       loading-label="Cargando los miembros"
       @retry="reintentar"
     >
-      <div class="overflow-x-auto rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
-        <table class="w-full border-collapse text-cp-sm">
+      <div class="overflow-x-auto rounded-lg border border-border bg-card shadow-sm">
+        <table class="w-full border-collapse text-sm">
           <thead>
-            <tr class="bg-tarjeta-suave">
-              <th class="border border-borde px-3 py-2 text-left">Persona</th>
-              <th class="border border-borde px-3 py-2 text-left">Correo</th>
-              <th class="border border-borde px-3 py-2 text-left">Rol</th>
-              <th class="border border-borde px-3 py-2 text-right">Horas base</th>
-              <th v-if="isManager" class="border border-borde px-3 py-2 text-right">
+            <tr class="bg-muted">
+              <th class="border border-border px-3 py-2 text-left">Persona</th>
+              <th class="border border-border px-3 py-2 text-left">Correo</th>
+              <th class="border border-border px-3 py-2 text-left">Rol</th>
+              <th class="border border-border px-3 py-2 text-right">Horas base</th>
+              <th v-if="isManager" class="border border-border px-3 py-2 text-right">
                 Acciones
               </th>
             </tr>
@@ -180,18 +180,18 @@ watch(() => props.id, loadMembers)
           <tbody>
             <tr v-for="member in members" :key="member.user_id" data-testid="member-row">
               <th
-                class="border border-borde bg-tarjeta px-3 py-2 text-left font-medium text-texto"
+                class="border border-border bg-card px-3 py-2 text-left font-medium text-foreground"
               >
                 {{ member.name }}
               </th>
-              <td class="border border-borde px-3 py-2 text-texto-suave">
+              <td class="border border-border px-3 py-2 text-muted-foreground">
                 {{ member.email }}
               </td>
-              <td class="border border-borde px-3 py-2 text-texto-suave">
+              <td class="border border-border px-3 py-2 text-muted-foreground">
                 <select
                   v-if="isManager"
                   :value="member.role_id"
-                  class="min-h-10 cursor-pointer rounded-control border border-borde-fuerte bg-tarjeta-suave px-2.5 py-1.5 text-cp-sm text-texto transition-colors hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  class="min-h-10 cursor-pointer rounded-md border border-input bg-muted px-2.5 py-1.5 text-sm text-foreground transition-colors hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   :data-testid="`member-role-${member.user_id}`"
                   @change="changeRole(member, $event.target.value)"
                 >
@@ -202,14 +202,14 @@ watch(() => props.id, loadMembers)
                 <span v-else>{{ member.role_name }}</span>
               </td>
               <td
-                class="border border-borde px-3 py-2 text-right font-mono tabular-nums text-texto"
+                class="border border-border px-3 py-2 text-right font-mono tabular-nums text-foreground"
               >
                 {{ member.weekly_base_hours }} h/semana
               </td>
-              <td v-if="isManager" class="border border-borde px-3 py-2 text-right">
+              <td v-if="isManager" class="border border-border px-3 py-2 text-right">
                 <button
                   type="button"
-                  class="inline-flex min-h-10 items-center rounded-control border border-peligro-borde bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-card px-3 py-1.5 text-sm font-medium text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   :data-testid="`remove-member-${member.user_id}`"
                   @click="removeMember(member)"
                 >
@@ -218,7 +218,7 @@ watch(() => props.id, loadMembers)
               </td>
             </tr>
             <tr v-if="!members.length">
-              <td colspan="5" class="px-3 py-4 text-center text-cp-sm text-texto-tenue">
+              <td colspan="5" class="px-3 py-4 text-center text-sm text-muted-foreground/70">
                 No hay personas asignadas al proyecto.
               </td>
             </tr>
@@ -230,11 +230,11 @@ watch(() => props.id, loadMembers)
     <ModalDialog :open="formOpen" title="Añadir persona al proyecto" @close="closeForm">
       <form id="form-miembro-proyecto" @submit.prevent="addMember">
         <div class="grid grid-cols-2 gap-3">
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Persona
             <select
               v-model="selection.user_id"
-              class="mt-1 w-full min-h-10 rounded-control border border-borde-fuerte bg-tarjeta-suave px-2.5 py-1.5 text-cp-sm text-texto transition-colors hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full min-h-10 rounded-md border border-input bg-muted px-2.5 py-1.5 text-sm text-foreground transition-colors hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="member-person"
             >
               <option value="">Elige una persona</option>
@@ -243,11 +243,11 @@ watch(() => props.id, loadMembers)
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Rol
             <select
               v-model="selection.role_id"
-              class="mt-1 w-full min-h-10 rounded-control border border-borde-fuerte bg-tarjeta-suave px-2.5 py-1.5 text-cp-sm text-texto transition-colors hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full min-h-10 rounded-md border border-input bg-muted px-2.5 py-1.5 text-sm text-foreground transition-colors hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="member-role"
             >
               <option v-for="role in roles" :key="role.id" :value="String(role.id)">
@@ -259,7 +259,7 @@ watch(() => props.id, loadMembers)
 
         <p
           v-if="formError"
-          class="mt-3 rounded-control border border-peligro-borde bg-peligro-fondo p-3 text-cp-sm text-peligro-texto"
+          class="mt-3 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
           data-testid="member-form-error"
         >
           {{ formError }}
@@ -269,7 +269,7 @@ watch(() => props.id, loadMembers)
       <template #footer="{ submit }">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="closeForm"
         >
           Cancelar
@@ -277,7 +277,7 @@ watch(() => props.id, loadMembers)
         <button
           type="button"
           @click="submit"
-          class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="add-member"
         >
           Añadir

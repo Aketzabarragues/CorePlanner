@@ -24,7 +24,7 @@ defineProps({
       <TooltipTrigger as-child>
         <button
           type="button"
-          class="relative flex h-5 w-5 items-center justify-center rounded-pastilla bg-tarjeta-suave text-cp-sm font-semibold text-texto-suave transition-colors hover:bg-tarjeta hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+          class="relative flex h-5 w-5 items-center justify-center rounded-full bg-muted text-sm font-semibold text-muted-foreground transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
           aria-label="Ayuda"
         >
           <span aria-hidden="true">?</span>
@@ -39,7 +39,7 @@ defineProps({
         apilamiento, asi que nunca puede tapar el cajon del movil (`z-50`).
       -->
       <TooltipContent
-        class="w-72 rounded-control bg-lateral-fondo p-3 text-cp-xs leading-relaxed text-lateral-texto shadow-flotante"
+        class="w-72 rounded-md bg-sidebar p-3 text-xs leading-relaxed text-sidebar-foreground shadow-lg"
         :side-offset="8"
       >
         {{ texto }}

@@ -122,16 +122,16 @@ function claseRol(person) {
     return 'border-info-borde bg-info-fondo text-info-texto'
   }
   if (person.company_role === 'gerente') {
-    return 'border-primario-medio bg-primario-suave text-texto-marca'
+    return 'border-primary/60 bg-primary/15 text-accent-foreground'
   }
-  return 'border-borde bg-neutro-fondo text-neutro-texto'
+  return 'border-border bg-muted text-muted-foreground'
 }
 
 /** Tono de la pildora de contrato: Techo, azul; el resto, neutro. */
 function claseContrato(person) {
   return person.employment_type === 'techo'
     ? 'border-info-borde bg-info-fondo text-info-texto'
-    : 'border-borde bg-neutro-fondo text-neutro-texto'
+    : 'border-border bg-muted text-muted-foreground'
 }
 
 /** La accion primaria de la pestana: la pinta la vista en la cabecera. */
@@ -139,10 +139,10 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
 </script>
 
 <template>
-  <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
+  <section class="rounded-lg border border-border bg-card shadow-sm">
     <div class="overflow-x-auto">
-      <table class="w-full text-cp-sm">
-        <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
+      <table class="w-full text-sm">
+        <thead class="bg-muted text-left text-xs text-muted-foreground/70">
           <tr>
             <th class="px-3 py-2.5 font-semibold">Nombre</th>
             <th class="px-3 py-2.5 font-semibold">Rol</th>
@@ -153,15 +153,15 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
             <th class="px-3 py-2.5" />
           </tr>
         </thead>
-        <tbody class="divide-y divide-borde-suave">
+        <tbody class="divide-y divide-border/50">
           <tr v-for="person in props.people" :key="person.id" data-testid="person-row">
             <td class="px-3 py-3">
               <div class="flex items-center gap-2.5">
                 <PersonAvatar :nombre="person.name" />
                 <span class="min-w-0 leading-tight">
-                  <span class="block truncate text-cp-sm font-bold text-texto">{{ person.name }}</span>
+                  <span class="block truncate text-sm font-bold text-foreground">{{ person.name }}</span>
                   <span
-                    class="block truncate whitespace-nowrap font-mono text-cp-xs text-texto-tenue"
+                    class="block truncate whitespace-nowrap font-mono text-xs text-muted-foreground/70"
                   >
                     {{ person.email }}
                   </span>
@@ -171,35 +171,35 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
             <td class="px-3 py-3">
               <span
                 data-testid="person-role-pill"
-                class="whitespace-nowrap rounded-pastilla border px-2.5 py-0.5 text-cp-xs font-semibold"
+                class="whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold"
                 :class="claseRol(person)"
               >
                 {{ person.company_role_label }}
               </span>
             </td>
-            <td class="px-3 py-3 text-cp-sm text-texto-suave">{{ person.job_title ?? '—' }}</td>
+            <td class="px-3 py-3 text-sm text-muted-foreground">{{ person.job_title ?? '—' }}</td>
             <td
-              class="px-3 py-3 text-cp-sm"
+              class="px-3 py-3 text-sm"
               :class="
                 person.department_name
-                  ? 'font-medium text-texto-suave'
-                  : 'italic text-texto-tenue'
+                  ? 'font-medium text-muted-foreground'
+                  : 'italic text-muted-foreground/70'
               "
             >
               {{ person.department_name ?? 'Sin departamento' }}
             </td>
             <td class="px-3 py-3">
               <span
-                class="whitespace-nowrap rounded-control border px-2 py-0.5 text-cp-xs font-medium"
+                class="whitespace-nowrap rounded-md border px-2 py-0.5 text-xs font-medium"
                 :class="claseContrato(person)"
               >
                 {{ person.employment_type_label }}
               </span>
             </td>
             <td
-              class="px-3 py-3 text-right font-mono text-cp-sm font-bold tabular-nums"
+              class="px-3 py-3 text-right font-mono text-sm font-bold tabular-nums"
               :class="
-                Number(person.weekly_base_hours) === 0 ? 'text-peligro-texto' : 'text-texto-marca'
+                Number(person.weekly_base_hours) === 0 ? 'text-destructive' : 'text-accent-foreground'
               "
             >
               {{ person.weekly_base_hours }} h
@@ -208,7 +208,7 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
               <button
                 type="button"
                 data-testid="edit-person"
-                class="rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 @click="edit(person)"
               >
                 Editar
@@ -216,7 +216,7 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
             </td>
           </tr>
           <tr v-if="!props.people.length">
-            <td colspan="7" class="px-3 py-6 text-center text-cp-sm text-texto-tenue">
+            <td colspan="7" class="px-3 py-6 text-center text-sm text-muted-foreground/70">
               No hay personas en la organización.
             </td>
           </tr>
@@ -232,45 +232,45 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
     >
       <form id="form-persona" @submit.prevent="save">
         <div class="grid grid-cols-2 gap-3">
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Nombre
             <input
               v-model="form.name"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Correo
             <input
               v-model="form.email"
               type="email"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label v-if="!editing" class="block text-cp-sm font-medium text-texto">
+          <label v-if="!editing" class="block text-sm font-medium text-foreground">
             Contraseña
             <input
               v-model="form.password"
               type="password"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Rol de empresa
             <select
               v-model="form.company_role"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option v-for="role in props.companyRoles" :key="role.value" :value="role.value">
                 {{ role.label }}
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Departamento
             <select
               v-model="form.department_id"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">Sin departamento</option>
               <option
@@ -282,28 +282,28 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Horas base semanales
             <input
               v-model="form.weekly_base_hours"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Puesto
             <input
               v-model="form.job_title"
               maxlength="120"
               placeholder="Ingeniero PLC, Project Manager..."
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco placeholder:text-texto-tenue"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring placeholder:text-muted-foreground/70"
               data-testid="person-job-title"
             />
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Nivel
             <select
               v-model="form.seniority"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="person-seniority"
             >
               <option value="">Sin nivel</option>
@@ -312,11 +312,11 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
               <option value="senior">Senior</option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Tipo de contrato
             <select
               v-model="form.employment_type"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="person-employment-type"
             >
               <option value="objetivo">Objetivo</option>
@@ -334,7 +334,7 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
       <template #footer="{ submit }">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="closeForm"
         >
           Cancelar
@@ -343,7 +343,7 @@ useConfigAccion({ etiqueta: '+ Nueva persona', onClick: openCreate })
           type="button"
           @click="submit"
           :disabled="saving"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
         >
           {{ editing ? 'Guardar cambios' : 'Dar de alta' }}
         </button>

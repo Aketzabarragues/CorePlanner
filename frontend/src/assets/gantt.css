@@ -55,15 +55,15 @@
 
 /* Lienzo: el papel donde se dibuja todo. */
 .gantt__lienzo {
-  @apply fill-tarjeta;
+  @apply fill-card;
 }
 
 /* Cabecera del eje: fondo opaco (tapa lo que pasa por debajo) y borde. */
 .gantt__eje-fondo {
-  @apply fill-tarjeta-suave;
+  @apply fill-muted;
 }
 .gantt__eje-borde {
-  @apply stroke-borde;
+  @apply stroke-border;
 }
 
 /*
@@ -73,19 +73,19 @@
  * la semana, semanas dentro del mes) y es mas clara.
  */
 .gantt__rejilla-linea {
-  @apply stroke-borde;
+  @apply stroke-border;
 }
 .gantt__rejilla-linea-fina {
-  @apply stroke-borde-suave;
+  @apply stroke-border/50;
 }
 /* Borde derecho: cierra la rejilla en el ultimo pixel del lienzo. */
 .gantt__rejilla-borde {
-  @apply fill-borde;
+  @apply fill-border;
 }
 
 /* Separador de mes: mas marcado que la rejilla, para que se vea el cambio. */
 .gantt__separador-mes {
-  @apply stroke-borde-fuerte;
+  @apply stroke-input;
 }
 
 /*
@@ -124,7 +124,7 @@
  * (`primario-fuerte`), el mismo de la insignia "Hoy" de la cabecera.
  */
 .gantt__hoy {
-  @apply stroke-primario-fuerte;
+  @apply stroke-primary;
   stroke-width: 2;
   pointer-events: none;
 }
@@ -136,14 +136,14 @@
  * barra que hay debajo.
  */
 .gantt__cruz {
-  @apply stroke-primario/45;
+  @apply stroke-primary/45;
   pointer-events: none;
 }
 .gantt__cruz-caja {
-  @apply fill-tarjeta stroke-borde-fuerte;
+  @apply fill-card stroke-input;
 }
 .gantt__cruz-fecha {
-  @apply fill-primario-fuerte text-cp-micro font-semibold;
+  @apply fill-primary text-xs font-semibold;
 }
 .gantt__cruz-etiqueta {
   pointer-events: none;
@@ -151,7 +151,7 @@
 
 /* Flechas de dependencias: el trazo del vinculo y la punta que lo cierra. */
 .gantt__flecha {
-  @apply fill-none stroke-texto-suave;
+  @apply fill-none stroke-muted-foreground;
 }
 /*
  * Flecha de la cadena critica: mas trazo y tinta mas oscura.
@@ -161,7 +161,7 @@
  * no admite estilo por elemento.
  */
 .gantt__flecha--critica {
-  @apply stroke-primario-fuerte;
+  @apply stroke-primary;
 }
 /* Van encima de las barras y no capturan el puntero, para no estorbar el
    arrastre. */
@@ -169,18 +169,18 @@
   pointer-events: none;
 }
 .gantt__punta {
-  @apply fill-texto-suave;
+  @apply fill-muted-foreground;
 }
 .gantt__punta-critica {
-  @apply fill-primario-fuerte;
+  @apply fill-primary;
 }
 
 /* Fila de grupo: el fondo y el separador que la cierra. */
 .gantt__grupo-fondo {
-  @apply fill-tarjeta-suave;
+  @apply fill-muted;
 }
 .gantt__grupo-separador {
-  @apply stroke-borde;
+  @apply stroke-border;
 }
 
 /*
@@ -222,22 +222,22 @@
  * lleva tipografia a mano.
  */
 .gantt__titulo-eje {
-  @apply fill-primario-fuerte text-cp-sm font-semibold;
+  @apply fill-primary text-sm font-semibold;
 }
 .gantt__subtitulo-eje {
-  @apply fill-texto-tenue text-cp-micro;
+  @apply fill-muted-foreground/70 text-xs;
 }
 .gantt__insignia-hoy-caja {
-  @apply fill-primario-fuerte;
+  @apply fill-primary;
 }
 .gantt__insignia-hoy-texto {
-  @apply fill-sobre-primario text-cp-micro font-semibold;
+  @apply fill-primary-foreground text-xs font-semibold;
 }
 .gantt__insignia-festivo-caja {
   @apply fill-aviso-fondo stroke-aviso-borde;
 }
 .gantt__insignia-festivo-texto {
-  @apply fill-aviso-texto text-cp-micro font-medium;
+  @apply fill-aviso-texto text-xs font-medium;
 }
 
 /*
@@ -278,7 +278,7 @@
  * reserva del provisional.
  */
 .gantt__barra-etiqueta {
-  @apply fill-sobre-primario font-semibold text-cp-xs;
+  @apply fill-primary-foreground font-semibold text-xs;
   pointer-events: none;
 }
 /*
@@ -286,12 +286,12 @@
  * Solo se dibuja cuando cabe (ver `mostrarPorcentaje`).
  */
 .gantt__barra-porcentaje {
-  @apply fill-sobre-primario font-mono text-cp-micro opacity-75;
+  @apply fill-primary-foreground font-mono text-xs opacity-75;
   pointer-events: none;
 }
 /* Marca de violacion: no captura el puntero. */
 .gantt__barra-violacion {
-  @apply fill-peligro-texto stroke-sobre-primario;
+  @apply fill-destructive stroke-primary-foreground;
   pointer-events: none;
 }
 /*
@@ -303,7 +303,7 @@
  * discontinuo del provisional (que va justo sobre el borde del cuerpo).
  */
 .gantt__barra-critica {
-  @apply fill-none stroke-primario-fuerte;
+  @apply fill-none stroke-primary;
   stroke-width: 2;
   pointer-events: none;
 }
@@ -456,7 +456,7 @@
  */
 @media (hover: hover) and (pointer: fine) {
   .gantt__barra:not(.gantt__barra--solo-lectura):hover .gantt__barra-cuerpo {
-    @apply stroke-borde-fuerte;
+    @apply stroke-input;
     stroke-width: 1;
   }
   .gantt__barra:not(.gantt__barra--solo-lectura) .gantt__barra-cuerpo {
@@ -485,7 +485,7 @@
  * igual.
  */
 .gantt__barra--provisional .gantt__barra-cuerpo {
-  @apply fill-tarjeta stroke-borde-fuerte;
+  @apply fill-card stroke-input;
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
 }

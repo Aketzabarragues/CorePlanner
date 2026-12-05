@@ -70,15 +70,15 @@ const conBarra = computed(
     :as="to ? RouterLink : 'div'"
     :to="to || undefined"
     :data-testid="testId || undefined"
-    class="group block rounded-tarjeta border border-borde bg-tarjeta p-4 shadow-tarjeta transition-colors hover:border-primario/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+    class="group block rounded-lg border border-border bg-card p-4 shadow-sm transition-colors hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
   >
     <div class="flex items-start justify-between gap-2">
-      <span class="text-cp-micro font-semibold text-texto-tenue">
+      <span class="text-xs font-semibold text-muted-foreground/70">
         {{ etiqueta }}
       </span>
       <span
         v-if="insignia"
-        class="inline-flex items-center gap-1.5 rounded-pastilla px-2 py-0.5 font-mono text-cp-micro font-semibold"
+        class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-xs font-semibold"
         :class="claseInsignia"
       >
         <span
@@ -94,22 +94,22 @@ const conBarra = computed(
     <div class="mt-2 flex items-baseline gap-2">
       <slot name="valor">
         <span
-          class="whitespace-nowrap font-mono text-cp-kpi font-bold tabular-nums"
-          :class="sinCapacidad ? 'text-texto-tenue' : 'text-texto-marca'"
+          class="whitespace-nowrap font-mono text-2xl font-bold tabular-nums"
+          :class="sinCapacidad ? 'text-muted-foreground/70' : 'text-accent-foreground'"
         >
           {{ valor }}
         </span>
       </slot>
-      <span v-if="detalle" class="truncate font-mono text-cp-sm text-texto-tenue" :title="detalle">{{ detalle }}</span>
+      <span v-if="detalle" class="truncate font-mono text-sm text-muted-foreground/70" :title="detalle">{{ detalle }}</span>
     </div>
 
     <Progress
       v-if="conBarra"
       :model-value="barra"
       :max="100"
-      class="mt-3 h-1.5 w-full rounded-pastilla bg-tarjeta-suave"
+      class="mt-3 h-1.5 w-full rounded-full bg-muted"
     />
 
-    <p v-if="nota" class="mt-2.5 text-cp-xs text-texto-tenue">{{ nota }}</p>
+    <p v-if="nota" class="mt-2.5 text-xs text-muted-foreground/70">{{ nota }}</p>
   </Card>
 </template>

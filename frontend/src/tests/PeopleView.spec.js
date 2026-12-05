@@ -273,7 +273,7 @@ describe('PeopleView', () => {
     await wrapper.find('[data-testid="tab-skills"]').trigger('click')
     await flushPromises()
 
-    const avatar = wrapper.find('thead .rounded-avatar')
+    const avatar = wrapper.find('thead .rounded-full')
     // pildora('#005566'): el color mezclado con blanco al 12 % de fondo.
     expect(avatar.attributes('style')).toContain('background-color: rgb(224, 235, 237)')
   })
@@ -290,7 +290,7 @@ describe('PeopleView', () => {
     expect(pastillas[0].text()).toContain('3 · Experto')
 
     // El avatar del perfil sale con el color del departamento mezclado.
-    const avatar = wrapper.find('[data-testid="person-drawer"] .rounded-avatar')
+    const avatar = wrapper.find('[data-testid="person-drawer"] .rounded-full')
     expect(avatar.attributes('style')).toContain('background-color: rgb(224, 235, 237)')
   })
 
@@ -380,10 +380,10 @@ describe('PeopleView', () => {
     const wrapper = await mountView()
 
     const filtro = wrapper.find('[data-testid="filter-department"]')
-    expect(filtro.classes()).toContain('rounded-control')
-    expect(filtro.classes()).toContain('border-borde-fuerte')
-    expect(filtro.classes()).toContain('bg-tarjeta-suave')
-    expect(filtro.classes()).toContain('text-cp-sm')
+    expect(filtro.classes()).toContain('rounded-md')
+    expect(filtro.classes()).toContain('border-input')
+    expect(filtro.classes()).toContain('bg-muted')
+    expect(filtro.classes()).toContain('text-sm')
     expect(filtro.classes()).not.toContain('rounded-full')
     // Altura compacta del boceto: sin `min-h-10`, el relleno da los 32 px.
     expect(filtro.classes()).not.toContain('min-h-10')
@@ -411,7 +411,7 @@ describe('PeopleView', () => {
   it('el directorio dibuja el avatar con las iniciales de cada persona', async () => {
     const wrapper = await mountView()
 
-    const avatar = wrapper.find('[data-testid="person-row"] .rounded-avatar')
+    const avatar = wrapper.find('[data-testid="person-row"] .rounded-full')
     expect(avatar.exists()).toBe(true)
     // "Ana" es una sola palabra: salen sus dos primeras letras.
     expect(avatar.text()).toBe('AN')
@@ -420,7 +420,7 @@ describe('PeopleView', () => {
   it('el avatar sale con el color del departamento, mezclado y con la inicial legible', async () => {
     const wrapper = await mountView()
 
-    const avatar = wrapper.find('[data-testid="person-row"] .rounded-avatar')
+    const avatar = wrapper.find('[data-testid="person-row"] .rounded-full')
     // pildora('#005566'): el color mezclado con blanco al 12 % de fondo.
     expect(avatar.attributes('style')).toContain('background-color: rgb(224, 235, 237)')
   })
@@ -450,7 +450,7 @@ describe('PeopleView', () => {
     const fila = wrapper.findAll('[data-testid="person-row"]')[0]
     const celda = fila.findAll('td')[3]
     expect(celda.text()).toBe('Objetivo')
-    expect(celda.find('span').classes()).toContain('rounded-control')
+    expect(celda.find('span').classes()).toContain('rounded-md')
     expect(celda.find('span').classes()).toContain('bg-neutro-fondo')
   })
 

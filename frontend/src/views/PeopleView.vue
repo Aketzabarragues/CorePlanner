@@ -150,14 +150,14 @@ onMounted(load)
           <span
             class="relative inline-flex min-w-0 items-center after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
           >
-            <span class="pointer-events-none absolute left-2.5 inline-flex h-3.5 w-3.5 text-texto-tenue">
+            <span class="pointer-events-none absolute left-2.5 inline-flex h-3.5 w-3.5 text-muted-foreground/70">
               <AppIcon name="search" />
             </span>
             <input
               v-model="buscador"
               type="search"
               placeholder="Filtrar por nombre o puesto..."
-              class="w-64 rounded-control border border-borde-fuerte bg-tarjeta-suave py-1.5 pl-8 pr-3 text-cp-sm text-texto transition-colors placeholder:text-texto-tenue hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="w-64 rounded-md border border-input bg-muted py-1.5 pl-8 pr-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="filter-search"
             />
           </span>
@@ -175,10 +175,10 @@ onMounted(load)
       </template>
 
       <template #actions>
-        <div class="inline-flex items-center gap-0.5 rounded-control border border-borde bg-tarjeta p-0.5 shadow-control">
+        <div class="inline-flex items-center gap-0.5 rounded-md border border-border bg-card p-0.5 shadow">
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control p-1.5 text-texto-tenue transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="relative flex items-center justify-center rounded-md p-1.5 text-muted-foreground/70 transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Semana anterior"
             data-testid="week-previous"
             @click="moveWeek(-1)"
@@ -186,14 +186,14 @@ onMounted(load)
             <span class="inline-flex h-3.5 w-3.5"><AppIcon name="chevronLeft" /></span>
           </button>
           <span
-            class="min-w-[116px] px-2.5 text-center font-mono text-cp-sm font-semibold text-texto-marca"
+            class="min-w-[116px] px-2.5 text-center font-mono text-sm font-semibold text-accent-foreground"
             data-testid="week-label"
           >
             {{ etiquetaSemana }}
           </span>
           <button
             type="button"
-            class="relative flex items-center justify-center rounded-control p-1.5 text-texto-tenue transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="relative flex items-center justify-center rounded-md p-1.5 text-muted-foreground/70 transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             aria-label="Semana siguiente"
             data-testid="week-next"
             @click="moveWeek(1)"

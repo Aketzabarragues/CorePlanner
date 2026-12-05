@@ -438,7 +438,7 @@ describe('GanttView', () => {
 
       const clasesSelect = select.classes().join(' ')
       expect(clasesSelect).toContain(
-        'rounded-control border border-borde-fuerte bg-tarjeta-suave py-1.5 pl-3 pr-8 text-cp-sm',
+        'rounded-md border border-input bg-muted py-1.5 pl-3 pr-8 text-sm',
       )
       expect(clasesSelect).not.toContain('rounded-full')
       expect(clasesSelect).not.toContain('bg-transparent')
@@ -1057,7 +1057,7 @@ describe('GanttView', () => {
     // Cada fila lleva el avatar (iniciales de la persona) y el subtitulo
     // "persona · CODIGO", con el codigo en mono.
     for (const fila of filas) {
-      const avatar = fila.querySelector('span.rounded-avatar')
+      const avatar = fila.querySelector('span.rounded-full')
       expect(avatar).not.toBeNull()
       expect(avatar.textContent.trim()).toHaveLength(2)
       expect(fila.textContent).toContain(' · ')

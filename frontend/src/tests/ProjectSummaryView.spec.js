@@ -227,16 +227,16 @@ describe('ProjectSummaryView', () => {
     const { wrapper } = await mountView()
 
     const pildora = wrapper.find('[data-testid="project-status"]')
-    expect(pildora.classes()).toContain('rounded-pastilla')
+    expect(pildora.classes()).toContain('rounded-full')
     expect(pildora.classes()).toContain('bg-ok-fondo')
-    expect(wrapper.find('nav').classes()).toContain('bg-tarjeta-suave')
+    expect(wrapper.find('nav').classes()).toContain('bg-muted')
 
     const pestana = wrapper.find('[data-testid="project-tab-resumen"]')
     expect(pestana.classes()).toContain('font-semibold')
     expect(pestana.classes()).toContain('text-texto-marca')
 
     const seccion = wrapper.find('section')
-    for (const clase of ['rounded-tarjeta', 'border-borde', 'bg-tarjeta', 'shadow-tarjeta']) {
+    for (const clase of ['rounded-lg', 'border-border', 'bg-card', 'shadow-sm']) {
       expect(seccion.classes()).toContain(clase)
     }
   })

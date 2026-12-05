@@ -118,7 +118,7 @@ async function quitarLogo(slot, etiqueta) {
 </script>
 
 <template>
-  <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
+  <section class="rounded-lg border border-border bg-card shadow-sm">
     <AlertBanner
       v-if="error"
       variant="error"
@@ -136,18 +136,18 @@ async function quitarLogo(slot, etiqueta) {
         leen como dos bloques hermanos.
       -->
       <div class="grid items-start gap-x-6 gap-y-4 lg:grid-cols-[24rem_minmax(0,1fr)]">
-        <h2 class="text-cp-sm font-semibold text-texto lg:col-span-2">Aplicación</h2>
+        <h2 class="text-sm font-semibold text-foreground lg:col-span-2">Aplicación</h2>
 
         <!-- Columna de la marca: el logo de la aplicacion. -->
         <div class="space-y-3">
           <img
             :src="branding.logoUrl ?? branding.faviconPorDefecto"
             alt="Vista previa del logo de la aplicacion"
-            class="h-16 w-16 rounded-control border border-borde object-contain bg-lienzo"
+            class="h-16 w-16 rounded-md border border-border object-contain bg-background"
             data-testid="logo-preview"
           />
-          <p class="text-cp-xs font-medium text-texto-suave">Logo de la aplicación</p>
-          <p class="text-cp-xs text-texto-tenue">
+          <p class="text-xs font-medium text-muted-foreground">Logo de la aplicación</p>
+          <p class="text-xs text-muted-foreground/70">
             PNG, JPEG, WebP o SVG. 512 KB y 1024 x 1024 px como máximo.
           </p>
         </div>
@@ -155,7 +155,7 @@ async function quitarLogo(slot, etiqueta) {
         <!-- Columna de los controles. -->
         <div class="min-w-0 space-y-3">
           <div>
-            <label for="branding-nombre" class="block text-cp-sm font-medium text-texto">
+            <label for="branding-nombre" class="block text-sm font-medium text-foreground">
               Nombre de la aplicación
             </label>
             <Input
@@ -169,7 +169,7 @@ async function quitarLogo(slot, etiqueta) {
           <div class="flex flex-wrap items-center gap-2">
             <Button
               :disabled="guardando"
-              class="h-9 bg-primario-fuerte text-sobre-primario"
+              class="h-9 bg-primary text-primary-foreground"
               data-testid="branding-guardar-nombre"
               @click="guardarNombre"
             >
@@ -186,7 +186,7 @@ async function quitarLogo(slot, etiqueta) {
               Quitar logo
             </Button>
             <label
-              class="inline-flex cursor-pointer items-center gap-2 rounded-control border border-dashed border-borde-fuerte px-3 py-1.5 text-cp-sm font-medium text-texto-suave transition-colors hover:bg-tarjeta-suave"
+              class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-input px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
               data-testid="branding-logo-label"
             >
               Subir logo
@@ -209,14 +209,14 @@ async function quitarLogo(slot, etiqueta) {
         `max-w-sm` y mismo fondo) para que se juzgue el resultado y no una
         maqueta mas ancha que la que se vera.
       -->
-      <div class="mt-6 grid items-start gap-x-6 gap-y-4 border-t border-borde-suave pt-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
-        <h2 class="text-cp-sm font-semibold text-texto lg:col-span-2">
+      <div class="mt-6 grid items-start gap-x-6 gap-y-4 border-t border-border/50 pt-6 lg:grid-cols-[24rem_minmax(0,1fr)]">
+        <h2 class="text-sm font-semibold text-foreground lg:col-span-2">
           Pantalla de acceso
         </h2>
 
         <!-- Columna de la marca: la maqueta de la tarjeta de acceso. -->
         <div
-          class="w-full max-w-sm space-y-4 rounded-tarjeta border border-borde bg-tarjeta px-6 py-6 shadow-tarjeta"
+          class="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card px-6 py-6 shadow-sm"
           data-testid="login-preview"
         >
           <div class="flex flex-col items-center text-center">
@@ -226,17 +226,17 @@ async function quitarLogo(slot, etiqueta) {
               class="h-16 w-16 object-contain"
               data-testid="login-logo-preview"
             />
-            <h3 class="mt-4 text-cp-titulo font-semibold text-primario-fuerte">
+            <h3 class="mt-4 text-lg text-primary">
               {{ branding.appName }}
             </h3>
-            <p class="mt-1 text-cp-sm text-texto-tenue">{{ branding.loginMessage }}</p>
+            <p class="mt-1 text-sm text-muted-foreground/70">{{ branding.loginMessage }}</p>
           </div>
         </div>
 
         <!-- Columna de los controles. -->
         <div class="min-w-0 space-y-3">
           <div>
-            <label for="branding-mensaje" class="block text-cp-sm font-medium text-texto">
+            <label for="branding-mensaje" class="block text-sm font-medium text-foreground">
               Mensaje de la pantalla de acceso
             </label>
             <Textarea
@@ -250,7 +250,7 @@ async function quitarLogo(slot, etiqueta) {
           <div class="flex flex-wrap items-center gap-2">
             <Button
               :disabled="guardando"
-              class="h-9 bg-primario-fuerte text-sobre-primario"
+              class="h-9 bg-primary text-primary-foreground"
               data-testid="branding-guardar-mensaje"
               @click="guardarMensaje"
             >
@@ -267,7 +267,7 @@ async function quitarLogo(slot, etiqueta) {
               Quitar logo de acceso
             </Button>
             <label
-              class="inline-flex cursor-pointer items-center gap-2 rounded-control border border-dashed border-borde-fuerte px-3 py-1.5 text-cp-sm font-medium text-texto-suave transition-colors hover:bg-tarjeta-suave"
+              class="inline-flex cursor-pointer items-center gap-2 rounded-md border border-dashed border-input px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted"
               data-testid="branding-logo-login-label"
             >
               Subir logo de acceso
@@ -282,12 +282,12 @@ async function quitarLogo(slot, etiqueta) {
           </div>
           <p
             v-if="!branding.loginLogoUrlProp"
-            class="text-cp-xs text-texto-tenue"
+            class="text-xs text-muted-foreground/70"
             data-testid="login-logo-note"
           >
             Sin logo propio de acceso, se usa el logo de la aplicación.
           </p>
-          <p class="text-cp-xs text-texto-tenue">
+          <p class="text-xs text-muted-foreground/70">
             PNG, JPEG, WebP o SVG. 512 KB y 1024 x 1024 px como máximo.
           </p>
         </div>

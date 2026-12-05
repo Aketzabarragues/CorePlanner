@@ -200,36 +200,36 @@ async function saveSkills() {
         <div class="flex items-center gap-3">
           <PersonAvatar :nombre="person.name" :color="colorAvatar()" tamano="lg" />
           <div class="min-w-0">
-            <p class="truncate text-cp-base font-semibold text-texto">{{ person.name }}</p>
-            <p class="truncate text-cp-xs text-texto-tenue">
+            <p class="truncate text-base font-semibold text-foreground">{{ person.name }}</p>
+            <p class="truncate text-xs text-muted-foreground/70">
               {{ [person.job_title, person.department_name, person.seniority_label].filter(Boolean).join(' · ') }}
             </p>
           </div>
         </div>
 
         <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
-          <dt class="text-texto-tenue">Correo</dt>
-          <dd class="text-texto">{{ person.email }}</dd>
-          <dt class="text-texto-tenue">Rol de empresa</dt>
-          <dd class="text-texto">{{ person.company_role_label }}</dd>
-          <dt class="text-texto-tenue">Tipo de contrato</dt>
-          <dd class="text-texto">{{ person.employment_type_label }}</dd>
-          <dt class="text-texto-tenue">Factor de disponibilidad</dt>
-          <dd class="text-texto tabular-nums">
+          <dt class="text-muted-foreground/70">Correo</dt>
+          <dd class="text-foreground">{{ person.email }}</dd>
+          <dt class="text-muted-foreground/70">Rol de empresa</dt>
+          <dd class="text-foreground">{{ person.company_role_label }}</dd>
+          <dt class="text-muted-foreground/70">Tipo de contrato</dt>
+          <dd class="text-foreground">{{ person.employment_type_label }}</dd>
+          <dt class="text-muted-foreground/70">Factor de disponibilidad</dt>
+          <dd class="text-foreground tabular-nums">
             {{ person.schedule ? `${person.schedule.availability_factor} %` : '—' }}
           </dd>
-          <dt class="text-texto-tenue">Capacidad de la semana</dt>
-          <dd class="text-texto tabular-nums">
+          <dt class="text-muted-foreground/70">Capacidad de la semana</dt>
+          <dd class="text-foreground tabular-nums">
             {{ person.capacity === null ? 'Sin definir' : `${person.capacity} h` }}
           </dd>
-          <dt class="text-texto-tenue">Carga de la semana</dt>
-          <dd class="text-texto tabular-nums">
+          <dt class="text-muted-foreground/70">Carga de la semana</dt>
+          <dd class="text-foreground tabular-nums">
             {{ person.hours === null ? 'No visible' : `${person.hours} h` }}
           </dd>
         </dl>
 
         <section>
-          <h3 class="mb-2 text-sm font-semibold text-texto">Historial de horarios</h3>
+          <h3 class="mb-2 text-sm font-semibold text-foreground">Historial de horarios</h3>
           <AsyncState
             :loading="loading"
             :empty="!history.length"
@@ -238,7 +238,7 @@ async function saveSkills() {
             loading-label="Cargando el historial de horarios"
           >
             <table class="w-full text-sm">
-              <thead class="text-left text-xs text-texto-tenue">
+              <thead class="text-left text-xs text-muted-foreground/70">
                 <tr>
                   <th class="py-1 font-medium">Vigente desde</th>
                   <th class="py-1 font-medium">Días</th>
@@ -247,29 +247,29 @@ async function saveSkills() {
                   <th v-if="isManager" class="py-1 pl-4 font-medium">Acciones</th>
                 </tr>
               </thead>
-              <tbody class="divide-y divide-borde-suave">
+              <tbody class="divide-y divide-border/50">
                 <tr v-for="entry in history" :key="entry.id" data-testid="schedule-history-row">
-                  <td class="py-2 text-texto tabular-nums">{{ entry.valid_from }}</td>
+                  <td class="py-2 text-foreground tabular-nums">{{ entry.valid_from }}</td>
                   <td class="py-2">
                     <span class="flex gap-1">
                       <span
                         v-for="day in dayChips(entry)"
                         :key="day.label"
                         class="flex h-6 w-6 items-center justify-center rounded text-xs"
-                        :class="day.active ? 'bg-borde text-primario-fuerte' : 'bg-tarjeta-suave text-texto-tenue'"
+                        :class="day.active ? 'bg-border text-primary' : 'bg-muted text-muted-foreground/70'"
                         :title="`${day.label}: ${day.hours} h`"
                       >
                         {{ day.label }}
                       </span>
                     </span>
                   </td>
-                  <td class="py-2 text-right whitespace-nowrap text-texto-suave">{{ entry.availability_factor }} %</td>
-                  <td class="py-2 pl-4 text-texto-tenue">{{ entry.note ?? '—' }}</td>
+                  <td class="py-2 text-right whitespace-nowrap text-muted-foreground">{{ entry.availability_factor }} %</td>
+                  <td class="py-2 pl-4 text-muted-foreground/70">{{ entry.note ?? '—' }}</td>
                   <td v-if="isManager" class="py-2 pl-4">
                     <span class="flex gap-3 whitespace-nowrap">
                       <button
                         type="button"
-                        class="text-sm font-medium text-primario-medio hover:underline"
+                        class="text-sm font-medium text-primary/60 hover:underline"
                         :data-testid="`edit-schedule-${entry.id}`"
                         @click="startEditSchedule(entry)"
                       >
@@ -277,7 +277,7 @@ async function saveSkills() {
                       </button>
                       <button
                         type="button"
-                        class="text-sm font-medium text-peligro-texto hover:underline"
+                        class="text-sm font-medium text-destructive hover:underline"
                         :data-testid="`remove-schedule-${entry.id}`"
                         @click="removeSchedule(entry)"
                       >
@@ -293,40 +293,40 @@ async function saveSkills() {
 
         <!-- Mismo formato que el directorio: nombre, puntos y nivel en texto. -->
         <section>
-          <h3 class="mb-2 text-sm font-semibold text-texto">Habilidades</h3>
+          <h3 class="mb-2 text-sm font-semibold text-foreground">Habilidades</h3>
           <div v-if="personSkills.length" class="flex flex-wrap gap-2">
             <span
               v-for="skill in personSkills"
               :key="skill.skill_id"
-              class="inline-flex items-center gap-2 rounded-pastilla border border-borde bg-tarjeta-suave px-2.5 py-1 text-cp-xs text-texto-suave"
+              class="inline-flex items-center gap-2 rounded-full border border-border bg-muted px-2.5 py-1 text-xs text-muted-foreground"
               data-testid="profile-skill"
             >
-              <span class="font-medium text-texto">{{ skill.name }}</span>
+              <span class="font-medium text-foreground">{{ skill.name }}</span>
 
               <span class="flex gap-0.5" aria-hidden="true">
                 <span
                   v-for="dot in 3"
                   :key="dot"
                   class="h-1.5 w-1.5 rounded-full"
-                  :class="dot <= skill.level ? 'bg-primario-medio' : 'bg-borde'"
+                  :class="dot <= skill.level ? 'bg-primary/60' : 'bg-border'"
                 ></span>
               </span>
 
-              <span class="font-mono font-semibold tabular-nums text-texto">
+              <span class="font-mono font-semibold tabular-nums text-foreground">
                 {{ skill.level }} · {{ NIVEL_COMPETENCIA[skill.level] }}
               </span>
             </span>
           </div>
-          <p v-else class="text-sm text-texto-tenue">Sin competencias asignadas.</p>
+          <p v-else class="text-sm text-muted-foreground/70">Sin competencias asignadas.</p>
         </section>
 
         <template v-if="isManager">
-          <section class="rounded-tarjeta border border-borde p-4">
-            <h3 class="mb-3 text-sm font-semibold text-texto">
+          <section class="rounded-lg border border-border p-4">
+            <h3 class="mb-3 text-sm font-semibold text-foreground">
               {{ editingScheduleId === null ? 'Nueva versión de horario' : 'Corregir versión de horario' }}
             </h3>
             <div class="grid grid-cols-7 gap-2">
-              <label v-for="(label, index) in DAY_LABELS" :key="label" class="text-xs text-texto-tenue">
+              <label v-for="(label, index) in DAY_LABELS" :key="label" class="text-xs text-muted-foreground/70">
                 {{ label }}
                 <input
                   v-model.number="scheduleForm.hours[index]"
@@ -334,40 +334,40 @@ async function saveSkills() {
                   min="0"
                   max="24"
                   step="0.25"
-                  class="mt-1 w-full rounded-control border border-borde-fuerte px-2 py-1 text-sm"
+                  class="mt-1 w-full rounded-md border border-input px-2 py-1 text-sm"
                   :data-testid="`schedule-day-${index}`"
                 />
               </label>
             </div>
             <div class="mt-3 grid grid-cols-3 gap-3">
-              <label class="text-xs text-texto-tenue">
+              <label class="text-xs text-muted-foreground/70">
                 Vigente desde
                 <input
                   v-model="scheduleForm.valid_from"
                   type="date"
                   :disabled="editingScheduleId !== null"
-                  class="mt-1 w-full rounded-control border border-borde-fuerte px-2 py-1 text-sm disabled:bg-neutro-fondo"
+                  class="mt-1 w-full rounded-md border border-input px-2 py-1 text-sm disabled:bg-muted"
                   data-testid="schedule-valid-from"
                 />
               </label>
-              <label class="text-xs text-texto-tenue">
+              <label class="text-xs text-muted-foreground/70">
                 Factor (%)
                 <input
                   v-model.number="scheduleForm.availability_factor"
                   type="number"
                   min="0"
                   max="100"
-                  class="mt-1 w-full rounded-control border border-borde-fuerte px-2 py-1 text-sm"
+                  class="mt-1 w-full rounded-md border border-input px-2 py-1 text-sm"
                   data-testid="schedule-factor"
                 />
               </label>
-              <label class="text-xs text-texto-tenue">
+              <label class="text-xs text-muted-foreground/70">
                 Nota
                 <input
                   v-model="scheduleForm.note"
                   type="text"
                   maxlength="255"
-                  class="mt-1 w-full rounded-control border border-borde-fuerte px-2 py-1 text-sm"
+                  class="mt-1 w-full rounded-md border border-input px-2 py-1 text-sm"
                   data-testid="schedule-note"
                 />
               </label>
@@ -375,7 +375,7 @@ async function saveSkills() {
             <div class="mt-3 flex gap-2">
               <button
                 type="button"
-                class="rounded-control bg-primario-fuerte px-3 py-1.5 text-sm font-medium text-texto-inverso disabled:opacity-50"
+                class="rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground disabled:opacity-50"
                 :disabled="!scheduleForm.valid_from"
                 data-testid="save-schedule"
                 @click="addSchedule"
@@ -385,7 +385,7 @@ async function saveSkills() {
               <button
                 v-if="editingScheduleId !== null"
                 type="button"
-                class="rounded-control border border-borde-fuerte px-3 py-1.5 text-sm text-texto-suave"
+                class="rounded-md border border-input px-3 py-1.5 text-sm text-muted-foreground"
                 data-testid="cancel-schedule"
                 @click="cancelEditSchedule"
               >
@@ -394,14 +394,14 @@ async function saveSkills() {
             </div>
           </section>
 
-          <section class="rounded-tarjeta border border-borde p-4">
-            <h3 class="mb-3 text-sm font-semibold text-texto">Competencias</h3>
+          <section class="rounded-lg border border-border p-4">
+            <h3 class="mb-3 text-sm font-semibold text-foreground">Competencias</h3>
             <div class="grid grid-cols-2 gap-2">
               <label v-for="skill in skills" :key="skill.id" class="flex items-center justify-between text-sm">
-                <span class="text-texto-suave">{{ skill.name }}</span>
+                <span class="text-muted-foreground">{{ skill.name }}</span>
                 <select
                   v-model.number="skillLevels[skill.id]"
-                  class="rounded-control border border-borde-fuerte px-2 py-1 text-sm"
+                  class="rounded-md border border-input px-2 py-1 text-sm"
                   :data-testid="`skill-level-${skill.id}`"
                 >
                   <option :value="0">—</option>
@@ -413,7 +413,7 @@ async function saveSkills() {
             </div>
             <button
               type="button"
-              class="mt-3 rounded-control bg-primario-fuerte px-3 py-1.5 text-sm font-medium text-texto-inverso"
+              class="mt-3 rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground"
               data-testid="save-skills"
               @click="saveSkills"
             >

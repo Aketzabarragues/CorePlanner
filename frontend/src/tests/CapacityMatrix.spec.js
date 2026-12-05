@@ -301,11 +301,11 @@ describe('CapacityMatrix', () => {
     // El punto es una marca grafica, no un glifo: se comprueba por la clase.
     const punto = celda.element.querySelector('span.rounded-full')
     expect(punto).toBeTruthy()
-    expect(punto.className).toContain('bg-texto-tenue')
+    expect(punto.className).toContain('bg-muted-foreground/70')
     // Sin caja ni borde del estado, sin barra de ninguna clase.
     expect(celda.classes()).not.toContain('bg-carga-vacio-fondo')
     expect(celda.classes()).not.toContain('border-carga-vacio-borde')
-    expect(celda.element.querySelector('.bg-texto\\/10')).toBeNull()
+    expect(celda.element.querySelector('.bg-foreground\\/10')).toBeNull()
     expect(celda.text()).not.toContain('%')
   })
 
@@ -322,10 +322,10 @@ describe('CapacityMatrix', () => {
     expect(conDatos.classes()).not.toContain('h-[76px]')
 
     // La barra va solo al pie de la celda con carga; la vacia no lleva nada.
-    const pistaDatos = conDatos.element.querySelector('.bg-texto\\/10')
+    const pistaDatos = conDatos.element.querySelector('.bg-foreground\\/10')
     expect(pistaDatos).toBeTruthy()
     expect(pistaDatos.querySelector('span')).toBeTruthy()
-    expect(vacia.element.querySelector('.bg-texto\\/10')).toBeNull()
+    expect(vacia.element.querySelector('.bg-foreground\\/10')).toBeNull()
   })
 
   it('la celda con carga muestra valor y capacidad en dos lineas, sin porcentaje', async () => {
@@ -369,7 +369,7 @@ describe('CapacityMatrix', () => {
     const anillo = celda.element.querySelector('span.rounded-full')
     expect(anillo).toBeTruthy()
     expect(anillo.className).toContain('border-2')
-    expect(anillo.className).toContain('border-texto-tenue')
+    expect(anillo.className).toContain('border-muted-foreground/70')
     expect(anillo.className).toContain('bg-transparent')
     expect(celda.text()).not.toContain('0')
     // El nombre accesible lo dice: forma y color no bastan.
@@ -379,7 +379,7 @@ describe('CapacityMatrix', () => {
     const sinTareas = wrapper.get('[data-testid="cell-2-2026-W46"]')
     const punto = sinTareas.element.querySelector('span.rounded-full')
     expect(punto).toBeTruthy()
-    expect(punto.className).toContain('bg-texto-tenue')
+    expect(punto.className).toContain('bg-muted-foreground/70')
     expect(punto.className).not.toContain('border-2')
   })
 
@@ -452,8 +452,13 @@ describe('CapacityMatrix', () => {
     const nombre = wrapper.get('[data-testid="department-name-1"]')
     expect(nombre.text()).toContain('Automatización & SCADA')
     // El punto del departamento sale en su color.
-    const th = wrapper.get('[data-testid="department-stripe-1"]').element.closest('th')
-    const punto = th.querySelector('.rounded-full')
+    // El punto del departamento sale en su color. Se localiza por estructura
+    // (el span con color en linea dentro del nombre del departamento): el radio
+    // `rounded-avatar` y `rounded-pastilla` colapsan ambos en `rounded-full`,
+    // asi que un selector por clase ya no distingue el punto del avatar.
+    const punto = wrapper
+      .get('[data-testid="department-name-1"]')
+      .element.querySelector('span[style]')
     expect(punto.style.backgroundColor).toMatch(/#1f6feb|rgb\(\s*31,\s*111,\s*235\s*\)/)
   })
 
@@ -472,7 +477,7 @@ describe('CapacityMatrix', () => {
     expect(primera.className).not.toContain('border-t-2')
     expect(segunda.className).not.toContain('border-t-2')
     expect(tercera.className).toContain('border-t-2')
-    expect(tercera.className).toContain('border-t-borde-fuerte')
+    expect(tercera.className).toContain('border-t-input')
   })
 
   it('la fila de equipo enseña el uso agregado', async () => {
@@ -791,10 +796,10 @@ describe('CapacityMatrix', () => {
     const etiqueta = select.element.closest('label')
     expect(etiqueta.className).toContain('inline-flex')
     expect(etiqueta.className).not.toContain('flex-col')
-    expect(etiqueta.querySelector('span').className).toContain('text-cp-xs font-medium text-texto-suave')
+    expect(etiqueta.querySelector('span').className).toContain('text-xs font-medium text-muted-foreground')
     expect(etiqueta.querySelector('span').textContent).toBe('Proyecto')
     expect(select.classes().join(' ')).toContain(
-      'rounded-control border border-borde-fuerte bg-tarjeta-suave py-1.5 pl-3 pr-8 text-cp-sm',
+      'rounded-md border border-input bg-muted py-1.5 pl-3 pr-8 text-sm',
     )
   })
 
@@ -815,11 +820,11 @@ describe('CapacityMatrix', () => {
       expect(etiqueta.className).not.toContain('rounded-full')
 
       const span = etiqueta.querySelector('span')
-      expect(span.className).toContain('text-cp-xs font-medium text-texto-suave')
+      expect(span.className).toContain('text-xs font-medium text-muted-foreground')
       expect(span.textContent).toBe(texto)
 
       expect(select.classes().join(' ')).toContain(
-        'rounded-control border border-borde-fuerte bg-tarjeta-suave py-1.5 pl-3 pr-8 text-cp-sm',
+        'rounded-md border border-input bg-muted py-1.5 pl-3 pr-8 text-sm',
       )
     }
   })
@@ -1224,9 +1229,9 @@ describe('CapacityMatrix', () => {
     const wrapper = await mountMatrix()
 
     for (const [testid, punto] of [
-      ['summary-overload', 'bg-peligro-punto'],
+      ['summary-overload', 'bg-destructive'],
       ['summary-free', 'bg-info-punto'],
-      ['summary-average', 'bg-neutro-punto'],
+      ['summary-average', 'bg-muted-foreground/80'],
     ]) {
       const chip = wrapper.get(`[data-testid="${testid}"]`)
       const puntoEl = chip.element.querySelector('span.rounded-full')
@@ -1460,7 +1465,7 @@ describe('CapacityMatrix', () => {
     const celdaAna = wrapper.get('[data-testid="cell-1-2026-W46"]')
     const punto = celdaAna.element.querySelector('span.rounded-full')
     expect(punto).toBeTruthy()
-    expect(punto.className).toContain('bg-texto-tenue')
+    expect(punto.className).toContain('bg-muted-foreground/70')
     expect(wrapper.get('[data-testid="capacity-warning"]').text()).toContain(
       'No se ha podido reasignar',
     )

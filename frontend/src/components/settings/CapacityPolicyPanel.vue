@@ -119,9 +119,9 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
 </script>
 
 <template>
-  <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
-    <table class="w-full text-cp-sm" data-testid="capacity-policies-table">
-      <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
+  <section class="rounded-lg border border-border bg-card shadow-sm">
+    <table class="w-full text-sm" data-testid="capacity-policies-table">
+      <thead class="bg-muted text-left text-xs text-muted-foreground/70">
         <tr>
           <th class="px-3 py-2.5 font-semibold">Ambito</th>
           <th class="px-3 py-2.5 font-semibold">Aplica a</th>
@@ -131,26 +131,26 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
           <th />
         </tr>
       </thead>
-      <tbody class="divide-y divide-borde-suave">
+      <tbody class="divide-y divide-border/50">
         <tr
           v-for="policy in props.policies"
           :key="policy.id"
           :data-testid="`policy-row-${policy.id}`"
         >
-          <td class="px-3 py-2 font-medium text-primario-fuerte">
+          <td class="px-3 py-2 font-medium text-primary">
             {{ policy.scope_type === 'persona' ? 'Persona' : 'Departamento' }}
           </td>
-          <td class="px-3 py-2 text-texto-suave">{{ scopeName(policy) }}</td>
-          <td class="px-3 py-2 tabular-nums text-texto-suave">{{ policy.warn_percent }} %</td>
-          <td class="px-3 py-2 tabular-nums text-texto-suave">{{ policy.requires_approval_percent }} %</td>
+          <td class="px-3 py-2 text-muted-foreground">{{ scopeName(policy) }}</td>
+          <td class="px-3 py-2 tabular-nums text-muted-foreground">{{ policy.warn_percent }} %</td>
+          <td class="px-3 py-2 tabular-nums text-muted-foreground">{{ policy.requires_approval_percent }} %</td>
           <td class="px-3 py-2">
             <span
               :data-testid="`policy-active-${policy.id}`"
-              class="inline-block rounded-pastilla px-2 py-0.5 text-cp-xs font-medium"
+              class="inline-block rounded-full px-2 py-0.5 text-xs font-medium"
               :class="
                 policy.active
                   ? 'border border-ok-borde bg-ok-fondo text-ok-texto'
-                  : 'border border-borde-fuerte bg-tarjeta-suave text-texto-tenue'
+                  : 'border border-input bg-muted text-muted-foreground/70'
               "
             >
               {{ policy.active ? 'Activa' : 'Inactiva' }}
@@ -159,7 +159,7 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
           <td class="px-3 py-2 text-right">
             <button
               type="button"
-              class="rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               :data-testid="`edit-policy-${policy.id}`"
               @click="edit(policy)"
             >
@@ -172,7 +172,7 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
 
     <p
       v-if="props.policies.length === 0"
-      class="px-3 py-4 text-center text-cp-sm text-texto-tenue"
+      class="px-3 py-4 text-center text-sm text-muted-foreground/70"
     >
       Sin politicas de capacidad: las celdas no llevan veredicto.
     </p>
@@ -184,23 +184,23 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
     >
       <form id="form-politica-capacidad" @submit.prevent="save">
         <div class="grid grid-cols-2 gap-3">
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Ambito
             <select
               v-model="form.scope_type"
               data-testid="policy-scope-type"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="persona">Persona</option>
               <option value="departamento">Departamento</option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             {{ form.scope_type === 'persona' ? 'Persona' : 'Departamento' }}
             <select
               v-model="form.scope_id"
               data-testid="policy-scope"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="" disabled>
                 {{
@@ -216,7 +216,7 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Umbral de aviso (%)
             <input
               v-model="form.warn_percent"
@@ -224,10 +224,10 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
               min="1"
               max="100"
               data-testid="policy-warn-percent"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Umbral de aprobacion (%)
             <input
               v-model="form.requires_approval_percent"
@@ -235,24 +235,24 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
               min="1"
               max="100"
               data-testid="policy-approval-percent"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
           </label>
         </div>
 
-        <label class="mt-3 inline-flex items-center gap-2 text-cp-xs font-medium text-texto-suave">
+        <label class="mt-3 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
           <span>Activa</span>
           <button
             type="button"
             role="switch"
             :aria-checked="form.active"
             data-testid="policy-active-switch"
-            class="relative h-5 w-9 rounded-pastilla transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-            :class="form.active ? 'bg-primario-fuerte' : 'bg-borde-fuerte'"
+            class="relative h-5 w-9 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            :class="form.active ? 'bg-primary' : 'bg-input'"
             @click="form.active = !form.active"
           >
             <span
-              class="absolute top-0.5 h-4 w-4 rounded-pastilla bg-tarjeta transition-all"
+              class="absolute top-0.5 h-4 w-4 rounded-full bg-card transition-all"
               :class="form.active ? 'left-[18px]' : 'left-0.5'"
             ></span>
           </button>
@@ -266,7 +266,7 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
       <template #footer="{ submit }">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="closeForm"
         >
           Cancelar
@@ -275,7 +275,7 @@ useConfigAccion({ etiqueta: '+ Nueva política', onClick: openCreate })
           type="button"
           @click="submit"
           :disabled="saving"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
         >
           {{ editing ? 'Guardar cambios' : 'Crear' }}
         </button>

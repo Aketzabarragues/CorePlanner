@@ -266,10 +266,10 @@ onMounted(load)
     >
       <template #actions>
         <span
-          class="inline-flex items-center gap-1.5 rounded-control border border-borde bg-tarjeta-suave px-3 py-1.5 text-cp-sm font-medium text-texto-suave"
+          class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-3 py-1.5 text-sm font-medium text-muted-foreground"
           data-testid="projects-count"
         >
-          <span class="font-mono tabular-nums text-texto-marca">{{ store.projects.length }}</span>
+          <span class="font-mono tabular-nums text-accent-foreground">{{ store.projects.length }}</span>
           {{ store.projects.length === 1 ? 'proyecto visible' : 'proyectos visibles' }}
         </span>
       </template>
@@ -280,14 +280,14 @@ onMounted(load)
           <span
             class="relative inline-flex min-w-0 items-center after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
           >
-            <span class="pointer-events-none absolute left-2.5 inline-flex h-3.5 w-3.5 text-texto-tenue">
+            <span class="pointer-events-none absolute left-2.5 inline-flex h-3.5 w-3.5 text-muted-foreground/70">
               <AppIcon name="search" />
             </span>
             <input
               v-model="buscador"
               type="search"
               placeholder="Buscar por código, cliente o proyecto..."
-              class="w-60 rounded-control border border-borde-fuerte bg-tarjeta-suave py-1.5 pl-8 pr-3 text-cp-sm text-texto transition-colors placeholder:text-texto-tenue hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="w-60 rounded-md border border-input bg-muted py-1.5 pl-8 pr-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground/70 hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="filter-search"
             />
           </span>
@@ -314,7 +314,7 @@ onMounted(load)
         <button
           v-if="hayFiltros"
           type="button"
-          class="inline-flex items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto-marca transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-accent-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="clear-filters"
           @click="limpiarFiltros"
         >
@@ -336,7 +336,7 @@ onMounted(load)
     >
       <p
         v-if="!groups.length"
-        class="rounded-tarjeta border border-dashed border-borde-fuerte bg-tarjeta p-6 text-center text-cp-base text-texto-tenue"
+        class="rounded-lg border border-dashed border-input bg-card p-6 text-center text-base text-muted-foreground/70"
         data-testid="projects-no-match"
       >
         Ningún proyecto coincide con los filtros.
@@ -346,12 +346,12 @@ onMounted(load)
         <section
           v-for="group in groups"
           :key="group.key"
-          class="mb-6 overflow-hidden rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta"
+          class="mb-6 overflow-hidden rounded-lg border border-border bg-card shadow-sm"
           data-testid="projects-group"
         >
           <!-- Cabecera del bloque: punto del color del departamento, nombre,
                recuento, responsable y horas planificadas de la semana. -->
-          <header class="flex flex-wrap items-center justify-between gap-2 border-b border-borde bg-tarjeta-suave px-4 py-2.5">
+          <header class="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted px-4 py-2.5">
             <div class="flex min-w-0 items-center gap-2">
               <span
                 v-if="group.color"
@@ -359,19 +359,19 @@ onMounted(load)
                 :style="{ backgroundColor: group.color }"
                 aria-hidden="true"
               ></span>
-              <h2 class="font-titulo text-cp-xs font-bold text-texto-marca">{{ group.name }}</h2>
-              <span class="text-cp-xs text-texto-tenue" data-testid="projects-group-summary">
+              <h2 class="font-sans text-xs font-bold text-accent-foreground">{{ group.name }}</h2>
+              <span class="text-xs text-muted-foreground/70" data-testid="projects-group-summary">
                 · {{ group.items.length }}
                 {{ group.items.length === 1 ? 'proyecto' : 'proyectos' }} · responsable
-                <strong class="font-semibold text-texto-suave">{{ group.manager ?? 'sin responsable' }}</strong>
+                <strong class="font-semibold text-muted-foreground">{{ group.manager ?? 'sin responsable' }}</strong>
               </span>
             </div>
 
             <span
-              class="inline-flex items-center gap-1.5 rounded-control border border-borde bg-tarjeta px-2.5 py-1 text-cp-xs font-medium text-texto-suave"
+              class="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-muted-foreground"
               data-testid="projects-group-hours"
             >
-              <strong class="font-mono tabular-nums text-texto-marca">{{ horasDe(group) }}</strong>
+              <strong class="font-mono tabular-nums text-accent-foreground">{{ horasDe(group) }}</strong>
               h planificadas
             </span>
           </header>
@@ -380,7 +380,7 @@ onMounted(load)
           <div class="overflow-x-auto">
             <table class="w-full border-collapse text-left">
               <thead>
-                <tr class="border-b border-borde text-cp-micro font-semibold text-texto-tenue">
+                <tr class="border-b border-border text-xs font-semibold text-muted-foreground/70">
                   <th scope="col" class="px-4 py-2 font-semibold">Proyecto</th>
                   <th scope="col" class="px-4 py-2 font-semibold">Responsable</th>
                   <th scope="col" class="px-4 py-2 font-semibold">Equipo</th>
@@ -393,7 +393,7 @@ onMounted(load)
                 <tr
                   v-for="project in group.items"
                   :key="project.id"
-                  class="cursor-pointer border-t border-borde-suave transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foco"
+                  class="cursor-pointer border-t border-border/50 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   role="button"
                   tabindex="0"
                   :title="`${project.name} — Abrir proyecto`"
@@ -407,16 +407,16 @@ onMounted(load)
                   <td class="px-4 py-3 align-middle">
                     <div class="flex items-center gap-2.5">
                       <span
-                        class="h-4 w-1 flex-none rounded-pastilla"
+                        class="h-4 w-1 flex-none rounded-full"
                         :style="{ backgroundColor: group.color ?? 'rgb(var(--cp-borde))' }"
                         aria-hidden="true"
                       ></span>
                       <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                          <span v-if="codigoDe(project.name)" class="font-mono text-cp-xs font-bold text-texto-marca">
+                          <span v-if="codigoDe(project.name)" class="font-mono text-xs font-bold text-accent-foreground">
                             {{ codigoDe(project.name).codigo }}
                           </span>
-                          <span class="truncate text-cp-xs font-semibold text-texto-suave">
+                          <span class="truncate text-xs font-semibold text-muted-foreground">
                             {{ codigoDe(project.name)?.resto ?? project.name }}
                           </span>
                         </div>
@@ -425,7 +425,7 @@ onMounted(load)
                   </td>
 
                   <!-- Responsable del proyecto. -->
-                  <td class="px-4 py-3 align-middle text-cp-xs text-texto-suave">
+                  <td class="px-4 py-3 align-middle text-xs text-muted-foreground">
                     {{ project.owner_name ?? 'Sin responsable' }}
                   </td>
 
@@ -435,7 +435,7 @@ onMounted(load)
                       <PersonAvatar
                         v-for="(member, index) in avataresDe(project)"
                         :key="member.user_id"
-                        class="ring-2 ring-tarjeta"
+                        class="ring-2 ring-card"
                         :class="index > 0 ? '-ml-1.5' : ''"
                         :color="group.color ?? ''"
                         :nombre="member.name"
@@ -445,40 +445,40 @@ onMounted(load)
                       />
                       <span
                         v-if="restoDe(project)"
-                        class="ml-1 text-cp-xs tabular-nums text-texto-tenue"
+                        class="ml-1 text-xs tabular-nums text-muted-foreground/70"
                         data-testid="project-members-rest"
                       >
                         +{{ restoDe(project) }}
                       </span>
                     </span>
-                    <span v-else class="text-cp-xs text-texto-tenue">—</span>
+                    <span v-else class="text-xs text-muted-foreground/70">—</span>
                   </td>
 
                   <!-- Tareas: completadas/total y barra de avance. -->
                   <td class="px-4 py-3 align-middle">
                     <div v-if="resumenDe(project)" class="w-28">
-                      <div class="mb-1 flex items-center justify-between font-mono text-cp-xs tabular-nums text-texto-suave">
+                      <div class="mb-1 flex items-center justify-between font-mono text-xs tabular-nums text-muted-foreground">
                         <span data-testid="project-tasks">
                           {{ resumenDe(project).tasks_done }}/{{ resumenDe(project).tasks_total }}
                         </span>
-                        <span class="text-cp-micro text-texto-tenue">{{ avanceDe(project) }}%</span>
+                        <span class="text-xs text-muted-foreground/70">{{ avanceDe(project) }}%</span>
                       </div>
-                      <div class="h-1 w-full overflow-hidden rounded-pastilla bg-tarjeta-suave">
+                      <div class="h-1 w-full overflow-hidden rounded-full bg-muted">
                         <div
-                          class="h-full rounded-pastilla bg-primario"
+                          class="h-full rounded-full bg-primary"
                           :style="{ width: `${avanceDe(project)}%` }"
                           data-testid="project-tasks-bar"
                         ></div>
                       </div>
                     </div>
-                    <span v-else class="text-cp-xs text-texto-tenue">—</span>
+                    <span v-else class="text-xs text-muted-foreground/70">—</span>
                   </td>
 
                   <!-- Carga esta semana: chip con la escala comun de carga. -->
                   <td class="px-4 py-3 align-middle">
                     <template v-if="cargaDe(project).tipo === 'porcentaje'">
                       <span
-                        class="inline-flex items-center gap-1 rounded-control px-2 py-0.5 font-mono text-cp-xs font-semibold tabular-nums"
+                        class="inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-mono text-xs font-semibold tabular-nums"
                         :class="cargaDe(project).chip"
                       >
                         <svg
@@ -501,13 +501,13 @@ onMounted(load)
                         {{ cargaDe(project).estadoLabel }}
                       </span>
                     </template>
-                    <span v-else class="text-cp-xs text-texto-tenue">—</span>
+                    <span v-else class="text-xs text-muted-foreground/70">—</span>
                   </td>
 
                   <!-- Estado: pastilla al extremo derecho. -->
                   <td class="px-4 py-3 text-right align-middle">
                     <span
-                      class="inline-flex items-center gap-1.5 rounded-pastilla px-2 py-0.5 text-cp-micro font-semibold"
+                      class="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold"
                       :class="pildoraEstadoProyecto(project.status)"
                     >
                       <span

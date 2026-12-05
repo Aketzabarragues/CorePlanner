@@ -182,7 +182,7 @@ watch(
       <template #filters>
         <nav
           v-if="visibleTabs.length > 1"
-          class="inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-control bg-tarjeta-suave p-1"
+          class="inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-md bg-muted p-1"
           aria-label="Secciones de la configuración"
         >
           <button
@@ -190,11 +190,11 @@ watch(
             :key="item.name"
             type="button"
             :data-testid="`tab-${item.name}`"
-            class="min-h-9 whitespace-nowrap rounded-control px-3 py-1.5 text-cp-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="min-h-9 whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             :class="
               tab === item.name
-                ? 'bg-tarjeta text-texto-marca font-semibold shadow-control'
-                : 'text-texto-suave hover:bg-tarjeta/70 hover:text-texto'
+                ? 'bg-card text-accent-foreground font-semibold shadow'
+                : 'text-muted-foreground hover:bg-card/70 hover:text-foreground'
             "
             :aria-pressed="tab === item.name"
             @click="selectTab(item.name)"
@@ -207,7 +207,7 @@ watch(
         <button
           type="button"
           data-testid="header-action"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="accionPestana.onClick"
         >
           {{ accionPestana.etiqueta }}

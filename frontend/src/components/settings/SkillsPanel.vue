@@ -94,21 +94,21 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
 </script>
 
 <template>
-  <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
+  <section class="rounded-lg border border-border bg-card shadow-sm">
     <AlertBanner v-if="error" variant="error" class="p-4" data-testid="skill-catalog-error">
       {{ error }}
     </AlertBanner>
 
     <div class="overflow-x-auto">
-      <table class="w-full text-cp-sm">
-        <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
+      <table class="w-full text-sm">
+        <thead class="bg-muted text-left text-xs text-muted-foreground/70">
           <tr>
             <th class="px-3 py-2.5 font-semibold">Competencia</th>
             <th class="px-3 py-2.5 font-semibold">Personas</th>
             <th />
           </tr>
         </thead>
-        <tbody class="divide-y divide-borde-suave">
+        <tbody class="divide-y divide-border/50">
           <tr
             v-for="skill in skills"
             :key="skill.id"
@@ -120,17 +120,17 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
                   v-model="editingName"
                   type="text"
                   maxlength="100"
-                  class="w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-1.5 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  class="w-full rounded-md border border-input bg-muted px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   data-testid="rename-skill-input"
                   @keyup.enter="saveRename"
                   @keyup.esc="editingId = null"
                 />
               </template>
               <template v-else>
-                <span class="font-medium text-texto">{{ skill.name }}</span>
+                <span class="font-medium text-foreground">{{ skill.name }}</span>
               </template>
             </td>
-            <td class="px-3 py-2 tabular-nums text-texto-suave">
+            <td class="px-3 py-2 tabular-nums text-muted-foreground">
               {{ skill.person_count }} persona{{ skill.person_count === 1 ? '' : 's' }}
             </td>
             <td class="px-3 py-2 text-right">
@@ -138,7 +138,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
                 <template v-if="editingId === skill.id">
                   <button
                     type="button"
-                    class="text-cp-sm font-medium text-primario-medio hover:underline"
+                    class="text-sm font-medium text-primary/60 hover:underline"
                     data-testid="save-skill-name"
                     @click="saveRename"
                   >
@@ -146,7 +146,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
                   </button>
                   <button
                     type="button"
-                    class="text-cp-sm text-texto-tenue hover:underline"
+                    class="text-sm text-muted-foreground/70 hover:underline"
                     data-testid="cancel-skill-name"
                     @click="editingId = null"
                   >
@@ -156,7 +156,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
                 <template v-else>
                   <button
                     type="button"
-                    class="text-cp-sm font-medium text-primario-medio hover:underline"
+                    class="text-sm font-medium text-primary/60 hover:underline"
                     :data-testid="`rename-skill-${skill.id}`"
                     @click="startRename(skill)"
                   >
@@ -164,7 +164,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
                   </button>
                   <button
                     type="button"
-                    class="text-cp-sm font-medium text-peligro-texto hover:underline"
+                    class="text-sm font-medium text-destructive hover:underline"
                     :data-testid="`remove-skill-${skill.id}`"
                     @click="removeSkill(skill)"
                   >
@@ -175,7 +175,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
             </td>
           </tr>
           <tr v-if="!skills.length">
-            <td colspan="3" class="px-3 py-4 text-cp-sm text-texto-tenue">
+            <td colspan="3" class="px-3 py-4 text-sm text-muted-foreground/70">
               Todavía no hay competencias en el catálogo.
             </td>
           </tr>
@@ -185,21 +185,21 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
 
     <ModalDialog :open="formOpen" title="Nueva competencia" size="sm" @close="closeForm">
       <form id="form-competencia" @submit.prevent="addSkill">
-        <label class="block text-cp-sm font-medium text-texto">
+        <label class="block text-sm font-medium text-foreground">
           Nombre de la competencia
           <input
             v-model="newName"
             type="text"
             maxlength="100"
             placeholder="Robótica, TIA Portal..."
-            class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco placeholder:text-texto-tenue"
+            class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring placeholder:text-muted-foreground/70"
             data-testid="new-skill-name"
           />
         </label>
 
         <p
           v-if="formError"
-          class="mt-3 rounded-control border border-peligro-borde bg-peligro-fondo p-3 text-cp-sm text-peligro-texto"
+          class="mt-3 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
           data-testid="skill-form-error"
         >
           {{ formError }}
@@ -209,7 +209,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
       <template #footer="{ submit }">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="closeForm"
         >
           Cancelar
@@ -217,7 +217,7 @@ useConfigAccion({ etiqueta: '+ Nueva competencia', onClick: openCreate })
         <button
           type="button"
           @click="submit"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="add-skill"
         >
           Añadir

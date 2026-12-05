@@ -223,7 +223,7 @@ describe('AppShell', () => {
     expect(lateral.text()).toContain('Planta Norte')
     expect(lateral.find('img').exists()).toBe(false)
     // El badge lleva solo la inicial del nombre, no el nombre entero.
-    expect(lateral.find('span.rounded-control').text()).toBe('P')
+    expect(lateral.find('span.rounded-md').text()).toBe('P')
   })
 
   it('el menu global agrupa las vistas en cuatro grupos', async () => {
@@ -418,9 +418,9 @@ describe('AppShell', () => {
     // El hover y el activo no comparten clases: el hover es suyo y el activo
     // se aplica con la variante `data-[active=true]`. Si un dia el activo
     // heredara la clase del hover, la distincion visual se pierde.
-    expect(activo.classes()).toContain('hover:bg-lateral-hover/60')
-    expect(activo.classes()).toContain('data-[active=true]:bg-lateral-activo-fondo/20')
-    expect(activo.classes()).not.toContain('bg-lateral-activo-fondo/20')
+    expect(activo.classes()).toContain('hover:bg-sidebar-accent/50')
+    expect(activo.classes()).toContain('data-[active=true]:bg-sidebar-accent/20')
+    expect(activo.classes()).not.toContain('bg-sidebar-accent/20')
   })
 
   it('en el tablero se marca la entrada Tablero del menu', async () => {

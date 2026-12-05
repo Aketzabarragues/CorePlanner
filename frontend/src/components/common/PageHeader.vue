@@ -96,7 +96,7 @@ onMounted(() => {
       <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
         <!-- Titulo + insignia + ayuda -->
         <div class="flex min-w-0 shrink items-center gap-2">
-          <h1 class="truncate font-titulo text-cp-titulo font-bold tracking-tight text-texto-marca">
+          <h1 class="truncate font-sans text-lg font-bold tracking-tight text-accent-foreground">
             {{ title }}
           </h1>
 
@@ -108,7 +108,7 @@ onMounted(() => {
           -->
           <span
             v-if="contexto || $slots.contexto"
-            class="inline-flex min-w-0 max-w-[280px] flex-none items-center gap-1.5 rounded-pastilla border px-2.5 py-1 text-cp-xs font-medium"
+            class="inline-flex min-w-0 max-w-[280px] flex-none items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium"
             :class="claseInsignia"
           >
             <span
@@ -126,7 +126,7 @@ onMounted(() => {
         <!-- Separador vertical: solo cuando los filtros van en linea -->
         <span
           v-if="$slots.filters"
-          class="hidden h-6 w-px flex-none bg-borde xl:block"
+          class="hidden h-6 w-px flex-none bg-border xl:block"
           aria-hidden="true"
         ></span>
 
@@ -164,7 +164,7 @@ onMounted(() => {
       <div class="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
           <div class="flex min-w-0 shrink items-center gap-2">
-            <h1 class="truncate font-titulo text-cp-titulo font-bold tracking-tight text-texto-marca">
+            <h1 class="truncate font-sans text-lg font-bold tracking-tight text-accent-foreground">
               {{ title }}
             </h1>
 
@@ -173,7 +173,7 @@ onMounted(() => {
 
           <span
             v-if="$slots.filters"
-            class="hidden h-6 w-px flex-none bg-borde xl:block"
+            class="hidden h-6 w-px flex-none bg-border xl:block"
             aria-hidden="true"
           ></span>
 
@@ -189,7 +189,7 @@ onMounted(() => {
         <!-- Insignia de contexto al extremo derecho de la primera linea. -->
         <span
           v-if="contexto || $slots.contexto"
-          class="inline-flex min-w-0 max-w-[280px] flex-none items-center gap-1.5 rounded-pastilla border px-2.5 py-1 text-cp-xs font-medium"
+          class="inline-flex min-w-0 max-w-[280px] flex-none items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium"
           :class="claseInsignia"
         >
           <span

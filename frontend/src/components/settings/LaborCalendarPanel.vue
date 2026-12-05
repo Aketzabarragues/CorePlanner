@@ -206,25 +206,25 @@ onMounted(load)
     <div class="grid gap-4 lg:grid-cols-3">
       <section
         aria-label="Calendario de días no laborables"
-        class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta lg:col-span-2"
+        class="rounded-lg border border-border bg-card shadow-sm lg:col-span-2"
       >
-        <header class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-borde-suave px-4 py-3">
+        <header class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-border/50 px-4 py-3">
           <div class="flex items-center gap-2">
             <button
               type="button"
-              class="flex h-10 w-10 items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta text-cp-sm text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="flex h-10 w-10 items-center justify-center rounded-md border border-input bg-card text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Mes anterior"
               data-testid="labor-prev"
               @click="step(-1)"
             >
               ‹
             </button>
-            <h2 class="min-w-36 text-center font-titulo text-cp-base font-semibold text-texto-marca" data-testid="labor-month">
+            <h2 class="min-w-36 text-center font-sans text-base font-semibold text-accent-foreground" data-testid="labor-month">
               {{ monthLabel(month) }}
             </h2>
             <button
               type="button"
-              class="flex h-10 w-10 items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta text-cp-sm text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="flex h-10 w-10 items-center justify-center rounded-md border border-input bg-card text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-label="Mes siguiente"
               data-testid="labor-next"
               @click="step(1)"
@@ -233,14 +233,14 @@ onMounted(load)
             </button>
             <button
               type="button"
-              class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="labor-today"
               @click="setMonth(currentMonthKey())"
             >
               Hoy
             </button>
           </div>
-          <p class="text-cp-xs text-texto-tenue">
+          <p class="text-xs text-muted-foreground/70">
             Pulsa un día para ver a quién afecta y cuántas horas de capacidad se pierden.
           </p>
         </header>
@@ -258,20 +258,20 @@ onMounted(load)
 
       <aside
         aria-label="Detalle del día"
-        class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta"
+        class="rounded-lg border border-border bg-card shadow-sm"
         data-testid="labor-detail"
       >
         <div class="p-4">
           <template v-if="!selectedDate">
-            <p class="text-cp-sm text-texto-suave">Selecciona un día del mes.</p>
+            <p class="text-sm text-muted-foreground">Selecciona un día del mes.</p>
           </template>
 
           <template v-else-if="!selectedDays.length">
             <div class="flex flex-col gap-2 py-4 text-center">
-              <span class="font-titulo text-cp-base font-semibold text-texto-marca">
+              <span class="font-sans text-base font-semibold text-accent-foreground">
                 {{ longDateLabel(selectedDate) }}
               </span>
-              <p class="text-cp-sm text-texto-suave">
+              <p class="text-sm text-muted-foreground">
                 <template v-if="editable">
                   Día laborable normal. Puedes marcarlo como no laborable para todos, para un
                   departamento o para una persona.
@@ -281,7 +281,7 @@ onMounted(load)
               <button
                 v-if="editable"
                 type="button"
-                class="mx-auto inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="mx-auto inline-flex min-h-10 items-center rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="labor-add-day"
                 @click="startNewDay"
               >
@@ -292,11 +292,11 @@ onMounted(load)
 
           <template v-else>
             <div class="flex flex-col gap-1">
-              <span class="text-cp-xs text-texto-tenue">{{ longDateLabel(selectedDate) }}</span>
+              <span class="text-xs text-muted-foreground/70">{{ longDateLabel(selectedDate) }}</span>
               <span
                 v-for="day in selectedDays"
                 :key="day.id"
-                class="font-titulo text-cp-titulo font-semibold text-texto-marca"
+                class="font-sans text-lg font-semibold text-accent-foreground"
                 data-testid="labor-day-name"
               >
                 {{ day.name }}
@@ -304,7 +304,7 @@ onMounted(load)
               <span
                 v-for="day in selectedDays"
                 :key="`scope-${day.id}`"
-                class="mt-1 inline-block self-start rounded-pastilla px-2 py-0.5 text-cp-xs font-medium"
+                class="mt-1 inline-block self-start rounded-full px-2 py-0.5 text-xs font-medium"
                 :class="scopePill(day.scope)"
                 data-testid="labor-day-scope"
               >
@@ -312,8 +312,8 @@ onMounted(load)
               </span>
             </div>
 
-            <div class="mt-3 border-t border-borde-suave pt-3">
-              <span class="text-cp-micro font-semibold text-texto-tenue">
+            <div class="mt-3 border-t border-border/50 pt-3">
+              <span class="text-xs font-semibold text-muted-foreground/70">
                 Impacto en la capacidad semanal
               </span>
               <div role="list" class="mt-1 flex flex-col">
@@ -321,21 +321,21 @@ onMounted(load)
                   v-for="row in weekImpact"
                   :key="`${row.user_id}-${row.week}`"
                   role="listitem"
-                  class="flex items-center gap-2 border-t border-borde-suave py-1.5 first:border-t-0"
+                  class="flex items-center gap-2 border-t border-border/50 py-1.5 first:border-t-0"
                   data-testid="labor-impact-row"
                 >
-                  <span class="flex-1 text-cp-sm text-texto">{{ row.user_name }}</span>
-                  <span class="text-cp-xs tabular-nums text-texto-suave">
+                  <span class="flex-1 text-sm text-foreground">{{ row.user_name }}</span>
+                  <span class="text-xs tabular-nums text-muted-foreground">
                     {{ hoursText(row.capacity_without) }} h →
                     {{ hoursText(row.capacity_effective) }} h
                   </span>
                   <span
-                    class="rounded-pastilla bg-tarjeta-suave px-2 py-0.5 text-cp-xs font-medium tabular-nums text-texto"
+                    class="rounded-full bg-muted px-2 py-0.5 text-xs font-medium tabular-nums text-foreground"
                   >
                     −{{ hoursText(row.difference) }} h
                   </span>
                 </div>
-                <p v-if="!weekImpact.length" class="py-1.5 text-cp-xs text-texto-tenue">
+                <p v-if="!weekImpact.length" class="py-1.5 text-xs text-muted-foreground/70">
                   Este festivo no le quita horas a nadie.
                 </p>
               </div>
@@ -343,7 +343,7 @@ onMounted(load)
 
             <div
               v-if="affectedTasks"
-              class="mt-3 flex items-start gap-2 rounded-control border border-aviso-borde bg-aviso-fondo p-2.5 text-cp-xs text-aviso-texto"
+              class="mt-3 flex items-start gap-2 rounded-md border border-aviso-borde bg-aviso-fondo p-2.5 text-xs text-aviso-texto"
               data-testid="labor-warning"
             >
               <span>
@@ -355,7 +355,7 @@ onMounted(load)
             <div v-if="editable" class="mt-3 flex flex-wrap gap-2">
               <button
                 type="button"
-                class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="labor-edit-day"
                 @click="startNewDay"
               >
@@ -363,7 +363,7 @@ onMounted(load)
               </button>
               <button
                 type="button"
-                class="inline-flex min-h-10 items-center rounded-control border border-peligro-borde bg-tarjeta px-3 py-1.5 text-cp-sm font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-card px-3 py-1.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 data-testid="labor-delete-day"
                 @click="deleting = selectedDays[0]"
               >
@@ -383,32 +383,32 @@ onMounted(load)
     >
       <form id="form-dia-no-laborable" data-testid="non-working-form" @submit.prevent="addDay">
         <div class="grid gap-3 sm:grid-cols-2">
-          <label class="block text-cp-xs font-medium text-texto">
+          <label class="block text-xs font-medium text-foreground">
             Fecha
             <input
               v-model="form.date"
               type="date"
               required
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="day-date"
             />
           </label>
-          <label class="block text-cp-xs font-medium text-texto">
+          <label class="block text-xs font-medium text-foreground">
             Motivo
             <input
               v-model="form.name"
               type="text"
               required
               maxlength="255"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="day-name"
             />
           </label>
-          <label class="block text-cp-xs font-medium text-texto">
+          <label class="block text-xs font-medium text-foreground">
             Alcance
             <select
               v-model="form.scope"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="day-scope"
             >
               <option value="global">Global</option>
@@ -416,12 +416,12 @@ onMounted(load)
               <option value="person">Persona</option>
             </select>
           </label>
-          <label v-if="form.scope === 'department'" class="block text-cp-xs font-medium text-texto">
+          <label v-if="form.scope === 'department'" class="block text-xs font-medium text-foreground">
             Departamento
             <select
               v-model="form.department_id"
               required
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="day-department"
             >
               <option value="" disabled>Selecciona...</option>
@@ -430,12 +430,12 @@ onMounted(load)
               </option>
             </select>
           </label>
-          <label v-else-if="form.scope === 'person'" class="block text-cp-xs font-medium text-texto">
+          <label v-else-if="form.scope === 'person'" class="block text-xs font-medium text-foreground">
             Persona
             <select
               v-model="form.user_id"
               required
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               data-testid="day-user"
             >
               <option value="" disabled>Selecciona...</option>
@@ -445,7 +445,7 @@ onMounted(load)
             </select>
           </label>
         </div>
-        <label class="mt-3 flex items-center gap-2 text-cp-sm font-medium text-texto">
+        <label class="mt-3 flex items-center gap-2 text-sm font-medium text-foreground">
           <input v-model="form.half_day" type="checkbox" class="h-4 w-4 rounded" data-testid="day-half" />
           Medio día laborable
         </label>
@@ -456,7 +456,7 @@ onMounted(load)
           type="button"
           @click="submit"
           :disabled="saving"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
           data-testid="save-day"
         >
           Añadir al calendario
@@ -464,17 +464,17 @@ onMounted(load)
       </template>
     </ModalDialog>
 
-    <section class="mt-4 rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
-      <header class="border-b border-borde-suave px-4 py-3">
-        <h2 class="font-titulo text-cp-titulo font-bold text-texto-marca">Impacto en la capacidad del mes</h2>
-        <p class="mt-0.5 text-cp-xs text-texto-tenue">
+    <section class="mt-4 rounded-lg border border-border bg-card shadow-sm">
+      <header class="border-b border-border/50 px-4 py-3">
+        <h2 class="font-sans text-lg font-bold text-accent-foreground">Impacto en la capacidad del mes</h2>
+        <p class="mt-0.5 text-xs text-muted-foreground/70">
           Solo las semanas en las que un día no laborable quita horas.
         </p>
       </header>
       <div class="p-4">
-        <div class="overflow-x-auto rounded-control border border-borde bg-tarjeta" data-testid="labor-impact">
-          <table class="w-full text-cp-sm">
-            <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
+        <div class="overflow-x-auto rounded-md border border-border bg-card" data-testid="labor-impact">
+          <table class="w-full text-sm">
+            <thead class="bg-muted text-left text-xs text-muted-foreground/70">
               <tr>
                 <th class="whitespace-nowrap px-3 py-2.5 text-left font-semibold">Persona</th>
                 <th class="whitespace-nowrap px-3 py-2.5 text-left font-semibold">Semana</th>
@@ -484,23 +484,23 @@ onMounted(load)
                 <th class="whitespace-nowrap px-3 py-2.5 text-right font-semibold">Diferencia</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-borde-suave">
+            <tbody class="divide-y divide-border/50">
               <tr
                 v-for="row in impact"
                 :key="`${row.user_id}-${row.week}`"
                 data-testid="labor-impact-month-row"
               >
-                <td class="px-3 py-2 text-texto">{{ row.user_name }}</td>
-                <td class="px-3 py-2 tabular-nums text-texto-suave">{{ row.week }}</td>
-                <td class="px-3 py-2 text-texto-suave">{{ row.reasons.join(', ') }}</td>
-                <td class="px-3 py-2 text-right tabular-nums text-texto-suave">{{ hoursText(row.capacity_without) }}</td>
-                <td class="px-3 py-2 text-right tabular-nums text-texto-suave">{{ hoursText(row.capacity_effective) }}</td>
-                <td class="px-3 py-2 text-right font-medium tabular-nums text-peligro-texto">
+                <td class="px-3 py-2 text-foreground">{{ row.user_name }}</td>
+                <td class="px-3 py-2 tabular-nums text-muted-foreground">{{ row.week }}</td>
+                <td class="px-3 py-2 text-muted-foreground">{{ row.reasons.join(', ') }}</td>
+                <td class="px-3 py-2 text-right tabular-nums text-muted-foreground">{{ hoursText(row.capacity_without) }}</td>
+                <td class="px-3 py-2 text-right tabular-nums text-muted-foreground">{{ hoursText(row.capacity_effective) }}</td>
+                <td class="px-3 py-2 text-right font-medium tabular-nums text-destructive">
                   -{{ hoursText(row.difference) }}
                 </td>
               </tr>
               <tr v-if="!impact.length">
-                <td colspan="6" class="px-3 py-4 text-center text-cp-sm text-texto-tenue" data-testid="labor-impact-empty">
+                <td colspan="6" class="px-3 py-4 text-center text-sm text-muted-foreground/70" data-testid="labor-impact-empty">
                   Ningún día no laborable quita horas en este mes.
                 </td>
               </tr>
@@ -516,7 +516,7 @@ onMounted(load)
       size="sm"
       @close="deleting = null"
     >
-      <p class="text-cp-sm text-texto">
+      <p class="text-sm text-foreground">
         Se va a eliminar «{{ deleting?.name }}» del {{ deleting?.date }}. Las horas de
         capacidad se recuperan.
       </p>
@@ -524,7 +524,7 @@ onMounted(load)
       <template #footer>
         <button
           type="button"
-          class="inline-flex min-h-10 items-center rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           data-testid="labor-cancel-delete"
           @click="deleting = null"
         >
@@ -533,7 +533,7 @@ onMounted(load)
         <button
           type="button"
           :disabled="saving"
-          class="inline-flex min-h-10 items-center rounded-control border border-peligro-borde bg-tarjeta px-3 py-1.5 text-cp-sm font-semibold text-peligro-texto transition-colors hover:bg-peligro-fondo focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+          class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-card px-3 py-1.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
           data-testid="labor-confirm-delete"
           @click="removeDay"
         >

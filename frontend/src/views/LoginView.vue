@@ -51,7 +51,7 @@ onMounted(() => {
 <template>
   <main class="flex min-h-screen items-center justify-center p-6">
     <form
-      class="w-full max-w-sm space-y-4 rounded-tarjeta border border-borde bg-tarjeta p-6 shadow-tarjeta"
+      class="w-full max-w-sm space-y-4 rounded-lg border border-border bg-card p-6 shadow-sm"
       @submit.prevent="submit"
     >
       <!--
@@ -75,7 +75,7 @@ onMounted(() => {
         />
         <span
           v-else-if="branding.nombrePropio"
-          class="mx-auto flex h-16 w-16 items-center justify-center rounded-control bg-primario text-cp-titulo font-bold text-sobre-primario"
+          class="mx-auto flex h-16 w-16 items-center justify-center rounded-md bg-primary text-lg font-bold text-primary-foreground"
           aria-hidden="true"
           >{{ branding.inicial }}</span
         >
@@ -85,29 +85,29 @@ onMounted(() => {
           alt=""
           class="mx-auto h-16 w-16 object-contain"
         />
-        <h1 class="mt-4 text-cp-titulo font-semibold text-primario-fuerte">{{ branding.appName }}</h1>
-        <p class="mt-1 text-cp-sm text-texto-tenue">{{ branding.loginMessage }}</p>
+        <h1 class="mt-4 text-lg font-semibold text-primary">{{ branding.appName }}</h1>
+        <p class="mt-1 text-sm text-muted-foreground/70">{{ branding.loginMessage }}</p>
       </div>
 
       <label class="block">
-        <span class="text-cp-sm font-medium text-texto">Email</span>
+        <span class="text-sm font-medium text-foreground">Email</span>
         <input
           v-model="email"
           type="email"
           required
           autocomplete="username"
-          class="mt-1 w-full min-h-10 rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="mt-1 w-full min-h-10 rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </label>
 
       <label class="block">
-        <span class="text-cp-sm font-medium text-texto">Contraseña</span>
+        <span class="text-sm font-medium text-foreground">Contraseña</span>
         <input
           v-model="password"
           type="password"
           required
           autocomplete="current-password"
-          class="mt-1 w-full min-h-10 rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="mt-1 w-full min-h-10 rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         />
       </label>
 
@@ -118,7 +118,7 @@ onMounted(() => {
       <button
         type="submit"
         :disabled="pending"
-        class="w-full rounded-control bg-primario-fuerte px-3 py-2 text-cp-sm font-medium text-sobre-primario shadow-primaria disabled:opacity-60"
+        class="w-full rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground shadow-md disabled:opacity-60"
       >
         {{ pending ? 'Entrando...' : 'Entrar' }}
       </button>

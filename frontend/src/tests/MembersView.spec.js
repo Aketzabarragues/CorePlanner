@@ -205,15 +205,15 @@ describe('MembersView', () => {
     const wrapper = await mountView()
 
     const boton = wrapper.find('[data-testid="new-member"]')
-    expect(boton.classes()).toContain('rounded-control')
-    expect(boton.classes()).toContain('bg-primario-fuerte')
-    expect(boton.classes()).toContain('text-sobre-primario')
-    expect(boton.classes()).toContain('shadow-primaria')
+    expect(boton.classes()).toContain('rounded-md')
+    expect(boton.classes()).toContain('bg-primary')
+    expect(boton.classes()).toContain('text-primary-foreground')
+    expect(boton.classes()).toContain('shadow-md')
 
     const cabecera = wrapper.find('thead tr')
-    expect(cabecera.classes()).toContain('bg-tarjeta-suave')
-    expect(wrapper.find('tbody th').classes()).toContain('border-borde')
-    expect(wrapper.find('tbody th').classes()).toContain('bg-tarjeta')
+    expect(cabecera.classes()).toContain('bg-muted')
+    expect(wrapper.find('tbody th').classes()).toContain('border-border')
+    expect(wrapper.find('tbody th').classes()).toContain('bg-card')
   })
 
   it('saca a una persona del proyecto', async () => {

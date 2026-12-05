@@ -739,7 +739,7 @@ watch(
   -->
   <div
     class="flex h-full min-h-0 flex-col"
-    :class="ampliado ? 'fixed inset-0 z-40 overflow-auto bg-lienzo p-3 sm:p-6' : ''"
+    :class="ampliado ? 'fixed inset-0 z-40 overflow-auto bg-background p-3 sm:p-6' : ''"
   >
     <PageHeader
       class="shrink-0"
@@ -797,11 +797,11 @@ watch(
 
         <!-- Navegador de periodo: anterior / etiqueta central / siguiente. -->
         <div
-          class="inline-flex items-center gap-0.5 rounded-control border border-borde bg-tarjeta p-0.5 shadow-control"
+          class="inline-flex items-center gap-0.5 rounded-md border border-border bg-card p-0.5 shadow"
         >
           <button
             type="button"
-            class="relative p-1.5 rounded-control text-texto-tenue transition-colors hover:bg-tarjeta-suave hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+            class="relative p-1.5 rounded-md text-muted-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             aria-label="Periodo anterior"
             data-testid="calendar-prev"
             @click="step(-1)"
@@ -811,18 +811,18 @@ watch(
             </span>
           </button>
 
-          <span class="min-w-[112px] px-2.5 text-center text-cp-sm font-semibold text-texto-marca">
+          <span class="min-w-[112px] px-2.5 text-center text-sm font-semibold text-accent-foreground">
             <span v-if="view === 'month'" data-testid="calendar-month">{{ monthLabel(month) }}</span>
             <span v-else-if="view === 'week'" data-testid="calendar-week">
               {{ weekRangeLabel(week) }}
-              <span class="font-normal text-texto-tenue">{{ week }}</span>
+              <span class="font-normal text-muted-foreground/70">{{ week }}</span>
             </span>
             <span v-else data-testid="calendar-day">{{ longDateLabel(day) }}</span>
           </span>
 
           <button
             type="button"
-            class="relative p-1.5 rounded-control text-texto-tenue transition-colors hover:bg-tarjeta-suave hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+            class="relative p-1.5 rounded-md text-muted-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             aria-label="Periodo siguiente"
             data-testid="calendar-next"
             @click="step(1)"
@@ -835,7 +835,7 @@ watch(
 
         <button
           type="button"
-          class="relative inline-flex items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+          class="relative inline-flex items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
           data-testid="calendar-today"
           @click="goToday"
         >
@@ -852,7 +852,7 @@ watch(
         -->
         <button
           type="button"
-          class="relative flex items-center justify-center rounded-control border border-borde bg-tarjeta p-1.5 text-texto-suave transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-tarjeta-suave hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="relative flex items-center justify-center rounded-md border border-border bg-card p-1.5 text-muted-foreground transition-colors after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           :aria-label="ampliado ? 'Salir de la vista ampliada' : 'Ampliar a pantalla completa'"
           :aria-pressed="ampliado"
           :title="ampliado ? 'Salir de la vista ampliada (Escape)' : 'Ampliar a pantalla completa'"
@@ -894,7 +894,7 @@ watch(
         Ninguna tarea coincide con los filtros.
       </AlertBanner>
 
-      <p v-if="undatedTaskIds.length" class="mb-3 shrink-0 text-cp-xs text-aviso-texto">
+      <p v-if="undatedTaskIds.length" class="mb-3 shrink-0 text-xs text-aviso-texto">
         {{ avisoSinFechas }}
       </p>
 
@@ -956,7 +956,7 @@ watch(
             <button
               v-if="semanaConTrabajo"
               type="button"
-              class="rounded-control border border-borde-fuerte bg-tarjeta px-2 py-0.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave"
+              class="rounded-md border border-input bg-card px-2 py-0.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
               data-testid="calendar-goto-busy-week"
               @click="irASemanaConTrabajo"
             >
@@ -1004,7 +1004,7 @@ watch(
         </div>
       </div>
 
-      <p v-if="view !== 'day'" class="mt-3 shrink-0 text-cp-xs text-texto-tenue">
+      <p v-if="view !== 'day'" class="mt-3 shrink-0 text-xs text-muted-foreground/70">
         Las tareas se ven de lunes a viernes: el motor de capacidad solo reparte
         horas entre días laborables. El fin de semana queda vacío.
       </p>
@@ -1043,7 +1043,7 @@ watch(
       <template #footer="{ submit }">
         <button
           type="button"
-          class="rounded border border-borde-fuerte px-3 py-2 text-sm"
+          class="rounded border border-input px-3 py-2 text-sm"
           @click="altaDelDia = null"
         >
           Cancelar
@@ -1052,7 +1052,7 @@ watch(
           type="button"
           @click="submit"
           :disabled="saving"
-          class="rounded bg-primario-fuerte px-3 py-2 text-sm font-medium text-sobre-primario disabled:opacity-60"
+          class="rounded bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
         >
           {{ saving ? 'Guardando...' : 'Guardar' }}
         </button>
@@ -1065,7 +1065,7 @@ watch(
     -->
     <div
       v-if="fantasma"
-      class="pointer-events-none fixed z-50 flex h-6 select-none items-center gap-1.5 rounded-control border border-borde bg-tarjeta pl-1.5 pr-2 shadow-flotante"
+      class="pointer-events-none fixed z-50 flex h-6 select-none items-center gap-1.5 rounded-md border border-border bg-card pl-1.5 pr-2 shadow-lg"
       :style="{
         left: `${fantasma.x}px`,
         top: `${fantasma.y}px`,
@@ -1073,8 +1073,8 @@ watch(
       data-testid="calendar-drag-ghost"
     >
       <span class="h-4 w-1 shrink-0 rounded-sm" :style="{ backgroundColor: fantasma.color }" />
-      <span class="text-cp-xs font-medium text-texto">{{ fantasma.etiqueta }}</span>
-      <span class="rounded-pastilla bg-primario-fuerte px-1.5 py-0.5 text-cp-micro font-semibold text-sobre-primario">
+      <span class="text-xs font-medium text-foreground">{{ fantasma.etiqueta }}</span>
+      <span class="rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
         {{ fantasma.rango }}
       </span>
     </div>

@@ -78,7 +78,7 @@ const textoSeleccionado = computed(
   <label class="inline-flex min-w-0 items-center gap-1.5" :for="idEtiqueta">
     <span
       :id="idEtiqueta"
-      class="text-cp-xs font-medium text-texto-suave"
+      class="text-xs font-medium text-muted-foreground"
       :class="etiquetaVisible ? 'shrink-0' : 'sr-only'"
     >
       {{ label }}
@@ -94,7 +94,7 @@ const textoSeleccionado = computed(
           :title="`${label}: ${textoSeleccionado}`"
           :class="[
             ancho,
-            'w-full min-w-0 cursor-pointer truncate rounded-control border border-borde-fuerte bg-tarjeta-suave py-1.5 pl-3 pr-8 text-cp-sm font-medium text-texto transition-colors hover:border-foco hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco',
+            'w-full min-w-0 cursor-pointer truncate rounded-md border border-input bg-muted py-1.5 pl-3 pr-8 text-sm font-medium text-foreground transition-colors hover:border-ring hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
           ]"
         >
           <!--

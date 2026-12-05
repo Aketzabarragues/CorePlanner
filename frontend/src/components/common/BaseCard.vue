@@ -25,7 +25,7 @@ defineProps({
 <template>
   <Card
     as="section"
-    class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta"
+    class="rounded-lg border border-border bg-card shadow-sm"
     :class="compacta ? 'p-4' : 'p-5'"
   >
     <CardHeader
@@ -36,11 +36,11 @@ defineProps({
         <CardTitle
           v-if="title"
           as="h2"
-          class="font-titulo text-cp-titulo font-bold text-texto-marca"
+          class="font-sans text-lg font-bold text-accent-foreground"
         >
           {{ title }}
         </CardTitle>
-        <p v-if="nota" class="mt-0.5 text-cp-xs text-texto-tenue">{{ nota }}</p>
+        <p v-if="nota" class="mt-0.5 text-xs text-muted-foreground/70">{{ nota }}</p>
       </div>
       <div
         v-if="$slots['header-extra']"

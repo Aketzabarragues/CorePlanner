@@ -108,8 +108,8 @@ describe('PageHeader', () => {
   it('el titulo lleva su aspecto', () => {
     const wrapper = mount(PageHeader, { props: { title: 'Panel' } })
 
-    expect(wrapper.find('h1').classes()).toContain('text-cp-titulo')
-    expect(wrapper.find('h1').classes()).toContain('text-texto-marca')
+    expect(wrapper.find('h1').classes()).toContain('text-lg')
+    expect(wrapper.find('h1').classes()).toContain('text-accent-foreground')
   })
 
   it('sin filtros no sale el grupo ni el separador', () => {
@@ -124,7 +124,7 @@ describe('PageHeader', () => {
       props: { title: 'Panel', contexto: { texto: 'Sin departamento' } },
     })
 
-    const insignia = wrapper.find('.rounded-pastilla')
+    const insignia = wrapper.find('.rounded-full')
     expect(insignia.text()).toBe('Sin departamento')
     expect(insignia.classes()).toEqual(
       expect.arrayContaining(['border-borde', 'bg-tarjeta-suave', 'text-texto-suave']),
@@ -138,7 +138,7 @@ describe('PageHeader', () => {
       props: { title: 'Calendario', contexto: { texto: 'Solo lectura', tono: 'aviso', punto: true } },
     })
 
-    const insignia = wrapper.find('.rounded-pastilla')
+    const insignia = wrapper.find('.rounded-full')
     expect(insignia.text()).toBe('Solo lectura')
     expect(insignia.classes()).toEqual(
       expect.arrayContaining(['border-aviso-borde', 'bg-aviso-fondo', 'text-aviso-texto']),
@@ -152,7 +152,7 @@ describe('PageHeader', () => {
         props: { title: 'Panel', contexto: { texto: 'x', tono, punto: true } },
       })
 
-      const insignia = wrapper.find('.rounded-pastilla')
+      const insignia = wrapper.find('.rounded-full')
       expect(insignia.classes()).toEqual(
         expect.arrayContaining([`border-${tono}-borde`, `bg-${tono}-fondo`, `text-${tono}-texto`]),
       )
@@ -179,9 +179,9 @@ describe('PageHeader', () => {
     expect(filaUno.querySelector('h1').textContent).toBe('Calendario')
     expect(filaUno.querySelector('[data-testid="filtro"]')).not.toBeNull()
     // ...la insignia al extremo derecho de la primera linea, no en la segunda.
-    const insignia = filaUno.querySelector('.rounded-pastilla')
+    const insignia = filaUno.querySelector('.rounded-full')
     expect(insignia.textContent).toContain('Solo lectura')
-    expect(filaDos.querySelector('.rounded-pastilla')).toBeNull()
+    expect(filaDos.querySelector('.rounded-full')).toBeNull()
     // La fila2 va en la segunda linea.
     expect(filaDos.querySelector('[data-testid="fila2"]').textContent).toBe('Mes')
     expect(filaUno.querySelector('[data-testid="fila2"]')).toBeNull()
@@ -192,7 +192,7 @@ describe('PageHeader', () => {
       props: { title: 'Panel', contexto: { texto: 'x', punto: true } },
     })
 
-    expect(wrapper.find('.rounded-pastilla').find('span[aria-hidden="true"]').classes()).toContain(
+    expect(wrapper.find('.rounded-full').find('span[aria-hidden="true"]').classes()).toContain(
       'bg-neutro-punto',
     )
   })
@@ -206,7 +206,7 @@ describe('PageHeader', () => {
       },
     })
 
-    const insignia = wrapper.find('.rounded-pastilla')
+    const insignia = wrapper.find('.rounded-full')
     expect(insignia.text()).toContain('Periodo activo ·')
     expect(insignia.text()).toContain('S48 – S03')
     expect(

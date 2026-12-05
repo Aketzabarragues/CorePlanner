@@ -244,13 +244,13 @@ useTaskReload(load)
       <template #actions>
         <span
           v-if="!loading && !error"
-          class="inline-flex items-center gap-1.5 rounded-control border border-borde bg-tarjeta-suave px-3 py-1.5 text-cp-sm font-medium text-texto-suave"
+          class="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted px-3 py-1.5 text-sm font-medium text-muted-foreground"
         >
-          <strong class="font-mono tabular-nums text-texto-marca">
+          <strong class="font-mono tabular-nums text-accent-foreground">
             {{ plural(tasks.length, 'tarea', 'tareas') }}
           </strong>
           ·
-          <strong class="font-mono tabular-nums text-texto-marca">{{ formatHours(totalHours) }}</strong>
+          <strong class="font-mono tabular-nums text-accent-foreground">{{ formatHours(totalHours) }}</strong>
           en el período
         </span>
       </template>
@@ -289,7 +289,7 @@ useTaskReload(load)
           <template #header-extra>
             <span
               v-if="weeks.length > 1"
-              class="rounded-control border border-borde bg-tarjeta-suave px-2.5 py-1 font-mono text-cp-micro tabular-nums text-texto-suave"
+              class="rounded-md border border-border bg-muted px-2.5 py-1 font-mono text-xs tabular-nums text-muted-foreground"
               data-testid="my-work-weeks-range"
             >
               Sem {{ weekNumber(weeks[0].week) }} → Sem {{ weekNumber(weeks.at(-1).week) }}
@@ -306,50 +306,50 @@ useTaskReload(load)
           <template #header-extra>
             <span
               v-if="currentWeek"
-              class="rounded-pastilla bg-primario-fuerte px-2 py-0.5 text-cp-micro font-bold tabular-nums text-sobre-primario"
+              class="rounded-full bg-primary px-2 py-0.5 text-xs font-bold tabular-nums text-primary-foreground"
               data-testid="my-work-week-badge"
             >
               Sem {{ weekNumber(currentWeek.week) }}
             </span>
           </template>
           <template v-if="card">
-            <p class="mt-0.5 text-cp-xs text-texto-tenue">
+            <p class="mt-0.5 text-xs text-muted-foreground/70">
               {{ weekRangeLabel(currentWeek.week) }}
             </p>
             <div class="mt-3 flex items-baseline gap-2">
-              <span class="font-mono text-cp-display font-bold tabular-nums text-texto-marca">
+              <span class="font-mono text-3xl font-bold tabular-nums text-accent-foreground">
                 {{ formatHours(currentWeek.hours) }}
               </span>
-              <span class="font-mono text-cp-sm tabular-nums text-texto-tenue">
+              <span class="font-mono text-sm tabular-nums text-muted-foreground/70">
                 de {{ formatHours(currentWeek.capacity) }}
               </span>
             </div>
-            <span class="mt-2.5 block h-2 w-full overflow-hidden rounded-pastilla bg-tarjeta-suave">
+            <span class="mt-2.5 block h-2 w-full overflow-hidden rounded-full bg-muted">
               <span
-                class="block h-full rounded-pastilla"
+                class="block h-full rounded-full"
                 :class="card.barClass"
                 :style="{ width: `${card.barWidth}%` }"
               />
             </span>
             <div class="mt-2.5 flex items-center gap-2">
               <span
-                class="rounded-pastilla bg-neutro-fondo px-2.5 py-0.5 text-cp-xs font-semibold text-neutro-texto"
+                class="rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold text-muted-foreground"
                 data-testid="my-work-card-state"
               >
                 {{ card.label }} · {{ card.ratioText }}
               </span>
               <span
                 v-if="card.free"
-                class="font-mono text-cp-xs tabular-nums text-texto-tenue"
+                class="font-mono text-xs tabular-nums text-muted-foreground/70"
                 data-testid="my-work-card-free"
               >
                 {{ card.free }}
               </span>
             </div>
-            <div class="mt-4 space-y-1.5 border-t border-borde-suave pt-3 text-cp-xs text-texto-suave">
+            <div class="mt-4 space-y-1.5 border-t border-border/50 pt-3 text-xs text-muted-foreground">
               <div class="flex items-center justify-between gap-2">
                 <span>Asignación activa</span>
-                <strong class="font-medium text-texto">
+                <strong class="font-medium text-foreground">
                   {{ plural(weekTasks.length, 'tarea', 'tareas') }} en
                   {{ plural(weekProjects, 'proyecto', 'proyectos') }}
                 </strong>
@@ -360,7 +360,7 @@ useTaskReload(load)
               >
                 <span>Próximo festivo</span>
                 <span
-                  class="rounded-control border border-aviso-borde bg-aviso-fondo px-2 py-0.5 font-mono text-cp-micro font-medium text-aviso-texto"
+                  class="rounded-md border border-aviso-borde bg-aviso-fondo px-2 py-0.5 font-mono text-xs font-medium text-aviso-texto"
                   data-testid="my-work-next-holiday"
                 >
                   {{ fechaCorta(nextHoliday.date) }}
@@ -371,7 +371,7 @@ useTaskReload(load)
               </div>
             </div>
           </template>
-          <p v-else class="text-cp-sm text-texto-tenue">
+          <p v-else class="text-sm text-muted-foreground/70">
             No hay ninguna semana en el periodo de planificación.
           </p>
         </BaseCard>
@@ -380,7 +380,7 @@ useTaskReload(load)
       <BaseCard aria-label="Mis tareas" title="Mis tareas">
         <template #header-extra>
           <span
-            class="rounded-pastilla bg-tarjeta-suave px-2 py-0.5 font-mono text-cp-micro font-semibold tabular-nums text-texto-suave"
+            class="rounded-full bg-muted px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-muted-foreground"
             data-testid="my-work-task-count"
           >
             {{ visibleTasks.length }}
@@ -388,18 +388,18 @@ useTaskReload(load)
           <div
             role="group"
             aria-label="Filtrar tareas"
-            class="inline-flex items-center gap-0.5 rounded-control bg-tarjeta-suave p-1"
+            class="inline-flex items-center gap-0.5 rounded-md bg-muted p-1"
           >
             <button
               v-for="item in TABS"
               :key="item.name"
               type="button"
               :aria-pressed="tab === item.name"
-              class="min-h-9 rounded-control px-3 py-1.5 text-cp-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="min-h-9 rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               :class="
                 tab === item.name
-                  ? 'bg-tarjeta text-texto-marca font-semibold shadow-control'
-                  : 'text-texto-suave hover:bg-tarjeta/70 hover:text-texto'
+                  ? 'bg-card text-accent-foreground font-semibold shadow'
+                  : 'text-muted-foreground hover:bg-card/70 hover:text-foreground'
               "
               :data-testid="`my-work-tab-${item.name}`"
               @click="tab = item.name"
@@ -414,14 +414,14 @@ useTaskReload(load)
             v-for="task in visibleTasks"
             :key="task.id"
             role="listitem"
-            class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-borde-suave py-3 transition-colors hover:bg-tarjeta-suave/60"
+            class="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/50 py-3 transition-colors hover:bg-muted/60"
             data-testid="my-work-task"
           >
             <div class="min-w-0 flex-1 basis-60">
-              <p class="text-cp-sm font-bold text-texto">{{ task.title }}</p>
-              <div class="mt-0.5 flex flex-wrap items-center gap-2 text-cp-xs text-texto-tenue">
+              <p class="text-sm font-bold text-foreground">{{ task.title }}</p>
+              <div class="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground/70">
                 <span
-                  class="rounded-control bg-neutro-fondo px-2 py-0.5 font-mono font-semibold text-neutro-texto"
+                  class="rounded-md bg-muted px-2 py-0.5 font-mono font-semibold text-muted-foreground"
                 >
                   {{ task.project_name }}
                 </span>
@@ -429,12 +429,12 @@ useTaskReload(load)
               </div>
             </div>
 
-            <span class="w-14 text-right font-mono text-cp-sm font-bold tabular-nums text-texto">
+            <span class="w-14 text-right font-mono text-sm font-bold tabular-nums text-foreground">
               {{ formatHours(task.hours) }}
             </span>
 
             <span
-              class="w-32 rounded-pastilla px-2.5 py-0.5 text-center text-cp-xs font-semibold"
+              class="w-32 rounded-full px-2.5 py-0.5 text-center text-xs font-semibold"
               :style="statusPill(task.status, estadosDe(task.project_id))"
             >
               {{ columnLabel(task.status, estadosDe(task.project_id)) }}
@@ -444,7 +444,7 @@ useTaskReload(load)
               :value="task.status"
               :disabled="saving"
               :aria-label="`Cambiar el estado de ${task.title}`"
-              class="min-h-10 rounded-control border border-borde-fuerte bg-tarjeta px-2.5 py-1.5 text-cp-sm text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+              class="min-h-10 rounded-md border border-input bg-card px-2.5 py-1.5 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="my-work-status"
               @change="changeStatus(task, $event)"
             >
@@ -459,7 +459,7 @@ useTaskReload(load)
           </div>
           <p
             v-if="!visibleTasks.length"
-            class="border-t border-borde-suave py-4 text-center text-cp-sm text-texto-tenue"
+            class="border-t border-border/50 py-4 text-center text-sm text-muted-foreground/70"
             data-testid="my-work-empty"
           >
             No tienes tareas en esta pestaña.

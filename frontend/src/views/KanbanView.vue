@@ -507,7 +507,7 @@ onBeforeUnmount(() => drag.anular())
       ayuda="Arrastra una tarjeta a otra columna o cambia su estado en el desplegable."
     >
       <template #actions>
-        <p v-if="saving" class="text-cp-xs text-texto-tenue">Guardando...</p>
+        <p v-if="saving" class="text-xs text-muted-foreground/70">Guardando...</p>
       </template>
     </PageHeader>
 
@@ -530,9 +530,9 @@ onBeforeUnmount(() => drag.anular())
       @retry="reintentar"
     >
       <!-- El numero de columnas lo da la lista de estados, no una constante. -->
-      <div v-if="!tieneTarjetas" class="mb-4 rounded-tarjeta border border-dashed border-borde-fuerte bg-tarjeta p-6 text-center">
-        <p class="text-cp-sm font-semibold text-texto-marca">Este proyecto todavía no tiene tareas</p>
-        <p class="mt-1 text-cp-xs text-texto-tenue">
+      <div v-if="!tieneTarjetas" class="mb-4 rounded-lg border border-dashed border-input bg-card p-6 text-center">
+        <p class="text-sm font-semibold text-accent-foreground">Este proyecto todavía no tiene tareas</p>
+        <p class="mt-1 text-xs text-muted-foreground/70">
           Las tareas que crees aparecerán en la primera columna del tablero.
         </p>
       </div>
@@ -541,12 +541,12 @@ onBeforeUnmount(() => drag.anular())
           v-for="(columna, index) in board"
           :key="columna.status"
           :ref="(element) => (columnElements[index] = element)"
-          class="flex min-h-32 flex-col rounded-control border bg-tarjeta-suave p-2.5 transition-colors"
-          :class="hoverColumn === columna.status ? 'border-primario bg-tarjeta' : 'border-borde'"
+          class="flex min-h-32 flex-col rounded-md border bg-muted p-2.5 transition-colors"
+          :class="hoverColumn === columna.status ? 'border-primary bg-card' : 'border-border'"
         >
-          <h2 class="mb-2 flex items-center justify-between gap-2 text-cp-sm">
-            <span class="truncate font-semibold text-texto">{{ columna.label }}</span>
-            <span class="shrink-0 font-mono text-cp-micro tabular-nums text-texto-tenue">
+          <h2 class="mb-2 flex items-center justify-between gap-2 text-sm">
+            <span class="truncate font-semibold text-foreground">{{ columna.label }}</span>
+            <span class="shrink-0 font-mono text-xs tabular-nums text-muted-foreground/70">
               {{ columna.task_count }}
               {{ columna.task_count === 1 ? 'tarea' : 'tareas' }} ·
               {{ formatHours(columna.estimated_hours) }}
@@ -556,7 +556,7 @@ onBeforeUnmount(() => drag.anular())
           <article
             v-for="task in columna.tasks"
             :key="task.id"
-            class="group relative mb-2 select-none overflow-hidden rounded-control border border-borde bg-tarjeta p-2.5 shadow-tarjeta transition-colors last:mb-0 hover:border-primario"
+            class="group relative mb-2 select-none overflow-hidden rounded-md border border-border bg-card p-2.5 shadow-sm transition-colors last:mb-0 hover:border-primary"
             :class="[
               canEdit ? 'cursor-grab' : 'cursor-default',
               draggingId === task.id ? 'opacity-60' : '',
@@ -576,7 +576,7 @@ onBeforeUnmount(() => drag.anular())
             <!-- Fila 1: el titulo, con su edicion in situ por doble clic. -->
             <p
               v-if="!(editando && editando.id === task.id && editando.campo === 'title')"
-              class="text-cp-sm font-semibold text-texto"
+              class="text-sm font-semibold text-foreground"
               :title="canEdit ? 'Doble clic para editar el título' : 'Solo lectura'"
               @dblclick="abrirEdicion(task, 'title')"
             >
@@ -586,7 +586,7 @@ onBeforeUnmount(() => drag.anular())
               v-else
               :value="editando.valor"
               type="text"
-              class="w-full rounded-control border border-borde-fuerte bg-tarjeta px-2 py-1 text-cp-sm text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="w-full rounded-md border border-input bg-card px-2 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               @input="editando.valor = $event.target.value"
               @keyup.enter="guardarEdicion(task)"
               @keyup.esc="editando = null"
@@ -599,7 +599,7 @@ onBeforeUnmount(() => drag.anular())
               <select
                 :value="task.assigned_to ?? ''"
                 :disabled="!canEdit"
-                class="h-7 max-w-[9rem] shrink-0 rounded-control border border-borde-suave bg-tarjeta pl-2 pr-5 text-cp-xs text-texto transition-colors hover:border-borde focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:bg-tarjeta-suave disabled:text-texto-tenue"
+                class="h-7 max-w-[9rem] shrink-0 rounded-md border border-border/50 bg-card pl-2 pr-5 text-xs text-foreground transition-colors hover:border-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground/70"
                 :title="canEdit ? 'Cambiar el responsable de la tarea' : 'Solo lectura'"
                 @change="asignar(task, $event)"
               >
@@ -610,7 +610,7 @@ onBeforeUnmount(() => drag.anular())
               </select>
               <span
                 v-if="!(editando && editando.id === task.id && editando.campo === 'estimated_hours')"
-                class="font-mono text-cp-xs tabular-nums text-texto-suave"
+                class="font-mono text-xs tabular-nums text-muted-foreground"
                 :title="canEdit ? 'Doble clic para editar las horas estimadas' : 'Solo lectura'"
                 data-testid="kanban-hours"
                 @dblclick="abrirEdicion(task, 'estimated_hours')"
@@ -623,7 +623,7 @@ onBeforeUnmount(() => drag.anular())
                 type="number"
                 min="0"
                 step="0.25"
-                class="h-7 w-16 rounded-control border border-borde-fuerte bg-tarjeta px-1.5 font-mono text-cp-xs text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="h-7 w-16 rounded-md border border-input bg-card px-1.5 font-mono text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 @input="editando.valor = $event.target.value"
                 @keyup.enter="guardarEdicion(task)"
                 @keyup.esc="editando = null"
@@ -632,7 +632,7 @@ onBeforeUnmount(() => drag.anular())
               />
               <span
                 v-if="task.start_date"
-                class="font-mono text-cp-xs tabular-nums text-texto-tenue"
+                class="font-mono text-xs tabular-nums text-muted-foreground/70"
                 :title="`${task.start_date} → ${task.end_date}`"
               >
                 {{ rangoFechas(task.start_date, task.end_date) }}
@@ -644,7 +644,7 @@ onBeforeUnmount(() => drag.anular())
               <select
                 :value="task.status"
                 :disabled="!canEdit"
-                class="h-7 max-w-[11rem] shrink-0 rounded-control border border-borde-suave pl-2 pr-5 text-cp-xs font-medium transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:cursor-not-allowed disabled:opacity-70"
+                class="h-7 max-w-[11rem] shrink-0 rounded-md border border-border/50 pl-2 pr-5 text-xs font-medium transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-70"
                 :style="statusPill(task.status, estados)"
                 :title="canEdit ? 'Cambiar el estado de la tarea' : 'Solo lectura'"
                 @change="moveFromSelect(task, $event)"
@@ -668,21 +668,21 @@ onBeforeUnmount(() => drag.anular())
           -->
           <div
             v-if="draggingId !== null && hoverColumn === columna.status"
-            class="mb-2 flex min-h-14 items-center justify-center rounded-control border border-dashed border-primario bg-primario-suave text-cp-xs font-medium text-primario-fuerte"
+            class="mb-2 flex min-h-14 items-center justify-center rounded-md border border-dashed border-primary bg-primary/15 text-xs font-medium text-primary"
             aria-hidden="true"
           >
             Soltar aquí
           </div>
           <div
             v-if="!columna.tasks.length"
-            class="flex min-h-14 flex-1 items-center justify-center rounded-control border border-dashed border-borde px-3 py-4 text-center text-cp-xs text-texto-tenue"
+            class="flex min-h-14 flex-1 items-center justify-center rounded-md border border-dashed border-border px-3 py-4 text-center text-xs text-muted-foreground/70"
           >
             Sin tareas
           </div>
           <button
             v-if="canEdit && altaAbierta !== columna.status"
             type="button"
-            class="mt-2 inline-flex min-h-10 w-full items-center gap-1.5 rounded-control px-2 py-1.5 text-left text-cp-xs font-medium text-texto-tenue transition-colors hover:bg-tarjeta hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+            class="mt-2 inline-flex min-h-10 w-full items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-xs font-medium text-muted-foreground/70 transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             data-testid="kanban-add-task"
             @click="abrirAlta(columna.status)"
           >
@@ -690,7 +690,7 @@ onBeforeUnmount(() => drag.anular())
           </button>
           <form
             v-if="canEdit && altaAbierta === columna.status"
-            class="mt-2 space-y-1.5 border-t border-borde pt-2"
+            class="mt-2 space-y-1.5 border-t border-border pt-2"
             data-testid="kanban-new-task"
             @submit.prevent="crearTarea(columna.status)"
             @keydown.esc="cerrarAlta()"
@@ -700,7 +700,7 @@ onBeforeUnmount(() => drag.anular())
               ref="titleInput"
               type="text"
               placeholder="Nueva tarea"
-              class="w-full rounded-control border border-borde-fuerte bg-tarjeta px-2 py-1.5 text-cp-sm text-texto placeholder:text-texto-tenue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="w-full rounded-md border border-input bg-card px-2 py-1.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             />
             <div class="flex items-center gap-1.5">
               <input
@@ -709,11 +709,11 @@ onBeforeUnmount(() => drag.anular())
                 min="0"
                 step="0.25"
                 placeholder="Horas"
-                class="w-16 rounded-control border border-borde-fuerte bg-tarjeta px-1.5 py-1.5 font-mono text-cp-xs text-texto placeholder:text-texto-tenue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="w-16 rounded-md border border-input bg-card px-1.5 py-1.5 font-mono text-xs text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
               <select
                 v-model="nuevas[columna.status].assigned_to"
-                class="min-h-10 min-w-0 flex-1 rounded-control border border-borde-fuerte bg-tarjeta px-1.5 py-1.5 text-cp-xs text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="min-h-10 min-w-0 flex-1 rounded-md border border-input bg-card px-1.5 py-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="">Sin asignar</option>
                 <option v-for="member in members" :key="member.user_id" :value="member.user_id">
@@ -722,7 +722,7 @@ onBeforeUnmount(() => drag.anular())
               </select>
               <button
                 type="submit"
-                class="inline-flex min-h-10 items-center rounded-control bg-primario-fuerte px-2.5 py-1.5 text-cp-xs font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                class="inline-flex min-h-10 items-center rounded-md bg-primary px-2.5 py-1.5 text-xs font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Crear
               </button>
@@ -753,29 +753,29 @@ onBeforeUnmount(() => drag.anular())
     <div
       v-if="fantasma"
       data-testid="kanban-drag-ghost"
-      class="pointer-events-none fixed z-50 w-60 select-none rounded-control border border-primario bg-tarjeta p-2.5 shadow-flotante"
+      class="pointer-events-none fixed z-50 w-60 select-none rounded-md border border-primary bg-card p-2.5 shadow-lg"
       :style="{
         left: `${fantasma.x}px`,
         top: `${fantasma.y}px`,
       }"
     >
-      <p class="text-cp-sm font-semibold text-texto">{{ fantasma.tarea.title }}</p>
+      <p class="text-sm font-semibold text-foreground">{{ fantasma.tarea.title }}</p>
       <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-        <span class="text-cp-xs text-texto-suave">
+        <span class="text-xs text-muted-foreground">
           {{ fantasma.tarea.assigned_name ?? 'Sin asignar' }}
         </span>
-        <span class="font-mono text-cp-xs tabular-nums text-texto-suave">
+        <span class="font-mono text-xs tabular-nums text-muted-foreground">
           {{ formatHours(fantasma.tarea.estimated_hours) }}
         </span>
         <span
           v-if="fantasma.tarea.start_date"
-          class="font-mono text-cp-xs tabular-nums text-texto-tenue"
+          class="font-mono text-xs tabular-nums text-muted-foreground/70"
         >
           {{ rangoFechas(fantasma.tarea.start_date, fantasma.tarea.end_date) }}
         </span>
       </div>
       <span
-        class="mt-1.5 inline-flex h-7 items-center rounded-control px-2 text-cp-xs font-medium"
+        class="mt-1.5 inline-flex h-7 items-center rounded-md px-2 text-xs font-medium"
         :style="statusPill(fantasma.tarea.status, estados)"
       >
         {{ columnLabel(fantasma.tarea.status, estados) }}

@@ -246,30 +246,30 @@ useTaskReload(load)
       loading-label="Cargando las tareas"
       @retry="reintentar"
     >
-      <p class="mb-3 text-right text-cp-xs text-texto-tenue" data-testid="task-count">
+      <p class="mb-3 text-right text-xs text-muted-foreground/70" data-testid="task-count">
         {{ ordenadas.length }} de {{ tasks.length }} tareas
       </p>
 
-      <div class="overflow-x-auto rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
-        <table class="w-full border-collapse text-cp-sm" data-testid="task-table">
+      <div class="overflow-x-auto rounded-lg border border-border bg-card shadow-sm">
+        <table class="w-full border-collapse text-sm" data-testid="task-table">
           <thead>
-            <tr class="bg-tarjeta-suave">
+            <tr class="bg-muted">
               <th
                 v-for="column in COLUMNAS"
                 :key="column.key"
-                class="border-b border-borde px-3 py-2 text-left text-cp-xs font-semibold text-texto-tenue"
+                class="border-b border-border px-3 py-2 text-left text-xs font-semibold text-muted-foreground/70"
               >
                 <button
                   type="button"
-                  class="inline-flex min-h-10 items-center gap-1 rounded-control px-1 text-left transition-colors hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-                  :class="orden.key === column.key ? 'text-texto-marca' : 'text-texto-tenue'"
+                  class="inline-flex min-h-10 items-center gap-1 rounded-md px-1 text-left transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  :class="orden.key === column.key ? 'text-accent-foreground' : 'text-muted-foreground/70'"
                   :data-testid="`sort-${column.key}`"
                   @click="ordenarPor(column.key)"
                 >
                   {{ column.label }}
                   <span
                     class="inline-flex h-3.5 w-3.5"
-                    :class="orden.key === column.key ? 'text-texto-marca' : 'text-texto-tenue'"
+                    :class="orden.key === column.key ? 'text-accent-foreground' : 'text-muted-foreground/70'"
                   >
                     <span
                       class="inline-flex h-full w-full transition-transform"
@@ -286,47 +286,47 @@ useTaskReload(load)
             <tr
               v-for="task in ordenadas"
               :key="task.id"
-              class="border-b border-borde-suave transition-colors hover:bg-tarjeta-suave/60"
+              class="border-b border-border/50 transition-colors hover:bg-muted/60"
               data-testid="task-row"
               @click="abrirTarea(task)"
             >
-              <td class="border-b border-borde-suave px-3 py-2">
+              <td class="border-b border-border/50 px-3 py-2">
                 <button
                   type="button"
-                  class="text-left font-semibold text-texto transition-colors hover:text-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  class="text-left font-semibold text-foreground transition-colors hover:text-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   data-testid="task-title"
                   @click.stop="abrirTarea(task)"
                 >
                   {{ task.title }}
                 </button>
               </td>
-              <td class="border-b border-borde-suave px-3 py-2 text-texto-suave">
+              <td class="border-b border-border/50 px-3 py-2 text-muted-foreground">
                 {{ task.assigned_name ?? 'Sin asignar' }}
               </td>
-              <td class="border-b border-borde-suave px-3 py-2">
+              <td class="border-b border-border/50 px-3 py-2">
                 <span
-                  class="inline-flex items-center rounded-pastilla px-2 py-0.5 text-cp-xs font-semibold"
+                  class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold"
                   :style="statusPill(task.status, estados.value)"
                 >
                   {{ columnLabel(task.status, estados.value) }}
                 </span>
               </td>
-              <td class="border-b border-borde-suave px-3 py-2 font-mono text-cp-xs tabular-nums text-texto-suave">
+              <td class="border-b border-border/50 px-3 py-2 font-mono text-xs tabular-nums text-muted-foreground">
                 {{ task.start_date ?? '—' }} → {{ task.end_date ?? '—' }}
               </td>
-              <td class="border-b border-borde-suave px-3 py-2 text-right font-mono text-cp-xs tabular-nums text-texto">
+              <td class="border-b border-border/50 px-3 py-2 text-right font-mono text-xs tabular-nums text-foreground">
                 {{ formatHours(task.estimated_hours) }}
               </td>
-              <td class="border-b border-borde-suave px-3 py-2 font-mono text-cp-xs tabular-nums text-texto-suave">
+              <td class="border-b border-border/50 px-3 py-2 font-mono text-xs tabular-nums text-muted-foreground">
                 <span v-if="task.checklist_total > 0" data-testid="task-checklist-progress">
                   {{ task.checklist_done }}/{{ task.checklist_total }} hechos
                 </span>
               </td>
             </tr>
             <tr v-if="!ordenadas.length">
-              <td :colspan="COLUMNAS.length" class="px-3 py-10 text-center text-cp-sm text-texto-tenue">
-                <p class="font-semibold text-texto">No hay tareas que enseñar</p>
-                <p class="mt-1 text-cp-xs">
+              <td :colspan="COLUMNAS.length" class="px-3 py-10 text-center text-sm text-muted-foreground/70">
+                <p class="font-semibold text-foreground">No hay tareas que enseñar</p>
+                <p class="mt-1 text-xs">
                   Ajusta los filtros o crea la primera tarea en el tablero.
                 </p>
               </td>

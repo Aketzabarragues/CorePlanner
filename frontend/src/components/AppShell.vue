@@ -248,7 +248,7 @@ watch(
 
 <template>
   <SidebarProvider
-    class="h-screen overflow-hidden bg-lienzo"
+    class="h-screen overflow-hidden bg-background"
     :open="!collapsed"
     @update:open="(v) => setCollapsed(!v)"
   >
@@ -297,7 +297,7 @@ watch(
         />
         <span
           v-else-if="branding.nombrePropio"
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-control bg-primario text-cp-xs font-bold text-sobre-primario"
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-primary text-xs font-bold text-primary-foreground"
           aria-hidden="true"
           >{{ branding.inicial }}</span
         >
@@ -308,12 +308,12 @@ watch(
           class="h-8 w-8 shrink-0 object-contain"
         />
         <span class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-          <span class="block truncate text-cp-base font-semibold tracking-tight text-texto-inverso">{{ branding.appName }}</span>
-          <span class="block font-mono text-cp-xs leading-tight text-lateral-texto-tenue">v0.1</span>
+          <span class="block truncate text-base font-semibold tracking-tight text-primary-foreground">{{ branding.appName }}</span>
+          <span class="block font-mono text-xs leading-tight text-sidebar-foreground/70">v0.1</span>
         </span>
         <button
           type="button"
-          class="hidden p-1.5 rounded-control text-lateral-texto-tenue transition-colors hover:bg-lateral-hover hover:text-texto-inverso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco sm:block"
+          class="hidden p-1.5 rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent/50 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:block"
           :title="collapsed ? 'Expandir el menú' : 'Colapsar el menú'"
           data-testid="sidebar-toggle"
           @click="toggleSidebar"
@@ -333,7 +333,7 @@ watch(
           >
             <SidebarGroupLabel
               v-if="sections.length > 1"
-              class="mb-1.5 h-auto px-2.5 text-cp-micro font-semibold text-lateral-titulo-seccion"
+              class="mb-1.5 h-auto px-2.5 text-xs font-semibold text-sidebar-foreground/60"
             >
               {{ section.title }}
             </SidebarGroupLabel>
@@ -344,15 +344,15 @@ watch(
                     as-child
                     :is-active="activeView === item.name"
                     :tooltip="item.label"
-                    class="h-auto border border-transparent px-2.5 py-2 text-cp-sm font-medium text-lateral-texto hover:bg-lateral-hover/60 hover:text-texto-inverso active:bg-lateral-hover/60 active:text-lateral-texto data-[state=open]:hover:bg-lateral-hover/60 data-[active=true]:border-lateral-activo-borde/30 data-[active=true]:bg-lateral-activo-fondo/20 data-[active=true]:font-semibold data-[active=true]:text-lateral-activo-texto"
+                    class="h-auto border border-transparent px-2.5 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-primary-foreground active:bg-sidebar-accent/50 active:text-sidebar-foreground data-[state=open]:hover:bg-sidebar-accent/50 data-[active=true]:border-sidebar-border/30 data-[active=true]:bg-sidebar-accent/20 data-[active=true]:font-semibold data-[active=true]:text-sidebar-accent-foreground"
                   >
                     <RouterLink :to="linkFor(item)">
                       <span
                         class="inline-flex h-4 w-4 shrink-0"
                         :class="
                           activeView === item.name
-                            ? 'text-lateral-activo-icono'
-                            : 'text-lateral-texto-tenue'
+                            ? 'text-sidebar-accent-foreground'
+                            : 'text-sidebar-foreground/70'
                         "
                       >
                         <AppIcon :name="item.icon" />
@@ -374,10 +374,10 @@ watch(
                   <SidebarMenuButton
                     as-child
                     tooltip="Volver a vista global"
-                    class="h-auto border border-transparent px-2.5 py-2 text-cp-sm font-medium text-lateral-texto hover:bg-lateral-hover/60 hover:text-texto-inverso active:bg-lateral-hover/60 active:text-lateral-texto data-[state=open]:hover:bg-lateral-hover/60"
+                    class="h-auto border border-transparent px-2.5 py-2 text-sm font-medium text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-primary-foreground active:bg-sidebar-accent/50 active:text-sidebar-foreground data-[state=open]:hover:bg-sidebar-accent/50"
                   >
                     <RouterLink :to="globalTarget" data-testid="volver-global">
-                      <span class="inline-flex h-4 w-4 shrink-0 text-lateral-texto-tenue">
+                      <span class="inline-flex h-4 w-4 shrink-0 text-sidebar-foreground/70">
                         <AppIcon name="arrowLeft" />
                       </span>
                       <span class="flex-1 truncate group-data-[collapsible=icon]:hidden">
@@ -399,24 +399,24 @@ watch(
         via para cerrar la sesion y no hay otra en el lateral.
       -->
       <SidebarFooter
-        class="flex-row items-center gap-2 border-t border-lateral-borde p-3 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:p-2"
+        class="flex-row items-center gap-2 border-t border-sidebar-border p-3 group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:gap-2 group-data-[collapsible=icon]:p-2"
       >
         <span
           data-testid="user-avatar"
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-avatar bg-lateral-avatar text-cp-xs font-bold text-texto-inverso"
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sidebar-primary text-xs font-bold text-primary-foreground"
         >
           {{ initials }}
         </span>
         <span class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">
-          <span class="block truncate text-cp-sm font-semibold text-texto-inverso">
+          <span class="block truncate text-sm font-semibold text-primary-foreground">
             {{ auth.user?.name }}
           </span>
-          <span class="block truncate text-cp-xs text-lateral-texto-tenue">
+          <span class="block truncate text-xs text-sidebar-foreground/70">
             {{ roleLabel || userDepartment?.name || 'Sin departamento' }}
           </span>
         </span>
         <button
-          class="p-1.5 rounded-control text-lateral-texto-tenue transition-colors hover:bg-lateral-hover hover:text-texto-inverso focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="p-1.5 rounded-md text-sidebar-foreground/70 transition-colors hover:bg-sidebar-accent/50 hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           type="button"
           title="Cerrar sesión"
           data-testid="logout"
@@ -449,7 +449,7 @@ watch(
         salirse de su contexto de apilamiento.
       -->
       <header
-        class="relative z-30 flex flex-wrap items-center gap-3 border-b border-borde bg-cabecera px-5 py-3"
+        class="relative z-30 flex flex-wrap items-center gap-3 border-b border-border bg-background px-5 py-3"
       >
         <!-- Boton de menu: solo en movil, 44x44 -->
         <SidebarMobileTrigger />
@@ -474,26 +474,26 @@ watch(
         <div v-if="currentProject" class="flex shrink-0 items-center gap-2">
           <span
             v-if="status.tone === 'active'"
-            class="rounded-pastilla bg-ok-fondo px-2.5 py-1 text-cp-xs font-medium text-ok-texto"
+            class="rounded-full bg-ok-fondo px-2.5 py-1 text-xs font-medium text-ok-texto"
           >
             {{ status.label }}
           </span>
           <span
             v-else-if="status.tone === 'paused'"
-            class="rounded-pastilla bg-aviso-fondo px-2.5 py-1 text-cp-xs font-medium text-aviso-texto"
+            class="rounded-full bg-aviso-fondo px-2.5 py-1 text-xs font-medium text-aviso-texto"
           >
             {{ status.label }}
           </span>
           <span
             v-else
-            class="rounded-pastilla bg-neutro-fondo px-2.5 py-1 text-cp-xs font-medium text-neutro-texto"
+            class="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground"
           >
             {{ status.label }}
           </span>
 
           <span
             v-if="!canEdit"
-            class="rounded-pastilla bg-neutro-fondo px-2.5 py-1 text-cp-xs font-medium text-neutro-texto"
+            class="rounded-full bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground"
             title="No tienes permiso de escritura en este proyecto"
           >
             Solo lectura
@@ -502,7 +502,7 @@ watch(
           <button
             v-if="canEdit"
             type="button"
-            class="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-medium text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+            class="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md bg-primary px-3 py-1.5 text-sm font-medium text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             data-testid="new-task"
             @click="openNewTask"
           >
@@ -518,7 +518,7 @@ watch(
         `min-h-0`: la vista se desplaza por dentro de `main` cuando su
         contenido no cabe; la pagina (`html`) nunca crece.
       -->
-      <main class="flex-1 min-h-0 overflow-auto bg-lienzo p-3 sm:p-6">
+      <main class="flex-1 min-h-0 overflow-auto bg-background p-3 sm:p-6">
         <AlertBanner v-if="error" variant="error" class="mb-3">
           {{ error }}
         </AlertBanner>
@@ -541,7 +541,7 @@ watch(
       <template #footer="{ submit }">
         <button
           type="button"
-          class="rounded border border-borde-fuerte px-3 py-2 text-sm"
+          class="rounded border border-input px-3 py-2 text-sm"
           @click="showNewTask = false"
         >
           Cancelar
@@ -550,7 +550,7 @@ watch(
           type="button"
           @click="submit"
           :disabled="saving"
-          class="rounded bg-primario-fuerte px-3 py-2 text-sm font-medium text-sobre-primario disabled:opacity-60"
+          class="rounded bg-primary px-3 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
         >
           {{ saving ? 'Guardando...' : 'Guardar' }}
         </button>

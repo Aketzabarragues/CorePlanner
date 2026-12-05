@@ -280,16 +280,16 @@ describe('TaskListView', () => {
     const wrapper = await mountList()
 
     const estado = wrapper.find('[data-testid="filter-status"]')
-    for (const clase of ['rounded-control', 'border-borde-fuerte', 'bg-tarjeta-suave', 'text-cp-sm']) {
+    for (const clase of ['rounded-md', 'border-input', 'bg-muted', 'text-sm']) {
       expect(estado.classes()).toContain(clase)
     }
     const persona = wrapper.find('[data-testid="filter-person"]')
-    expect(persona.classes()).toContain('border-borde-fuerte')
+    expect(persona.classes()).toContain('border-input')
 
     const filaCabecera = wrapper.find('thead tr')
-    expect(filaCabecera.classes()).toContain('bg-tarjeta-suave')
+    expect(filaCabecera.classes()).toContain('bg-muted')
     const cabecera = wrapper.find('thead th')
-    expect(cabecera.classes()).toContain('border-borde')
-    expect(wrapper.find('[data-testid="task-count"]').classes()).toContain('text-cp-xs')
+    expect(cabecera.classes()).toContain('border-border')
+    expect(wrapper.find('[data-testid="task-count"]').classes()).toContain('text-xs')
   })
 })

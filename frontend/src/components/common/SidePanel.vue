@@ -46,17 +46,17 @@ function alCerrar() {
   <Sheet :open="open" :modal="modal" @update:open="alCerrar">
     <SheetContent
       side="right"
-      class="flex w-full max-w-md flex-col gap-0 overflow-y-auto bg-tarjeta p-0 shadow-flotante [&>button]:hidden"
+      class="flex w-full max-w-md flex-col gap-0 overflow-y-auto bg-card p-0 shadow-lg [&>button]:hidden"
     >
-      <SheetHeader class="flex items-start justify-between gap-4 border-b border-borde p-4">
+      <SheetHeader class="flex items-start justify-between gap-4 border-b border-border p-4">
         <div class="min-w-0">
-          <SheetTitle class="text-base font-semibold text-primario-fuerte">
+          <SheetTitle class="text-base font-semibold text-primary">
             {{ title }}
           </SheetTitle>
           <slot name="subtitle">
             <SheetDescription
               v-if="subtitle"
-              class="mt-1 text-sm font-normal text-texto-tenue"
+              class="mt-1 text-sm font-normal text-muted-foreground/70"
               data-testid="side-panel-subtitle"
             >
               {{ subtitle }}
@@ -65,7 +65,7 @@ function alCerrar() {
         </div>
         <button
           type="button"
-          class="rounded-control border border-borde-fuerte px-2 py-1 text-xs text-texto-suave"
+          class="rounded-md border border-input px-2 py-1 text-xs text-muted-foreground"
           data-testid="side-panel-close"
           @click="emit('close')"
         >

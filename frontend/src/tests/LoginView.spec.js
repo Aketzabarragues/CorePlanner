@@ -114,21 +114,21 @@ describe('LoginView', () => {
   it('la tarjeta, los campos y el boton primario usan la piel de tokens', async () => {
     const { wrapper } = await mountLogin()
 
-    expect(wrapper.find('form').classes()).toContain('rounded-tarjeta')
-    expect(wrapper.find('form').classes()).toContain('border-borde')
-    expect(wrapper.find('form').classes()).toContain('bg-tarjeta')
-    expect(wrapper.find('form').classes()).toContain('shadow-tarjeta')
+    expect(wrapper.find('form').classes()).toContain('rounded-lg')
+    expect(wrapper.find('form').classes()).toContain('border-border')
+    expect(wrapper.find('form').classes()).toContain('bg-card')
+    expect(wrapper.find('form').classes()).toContain('shadow-sm')
 
     const email = wrapper.find('input[type=email]')
-    expect(email.classes()).toContain('rounded-control')
-    expect(email.classes()).toContain('border-borde-fuerte')
-    expect(email.classes()).toContain('bg-tarjeta-suave')
-    expect(email.classes()).toContain('text-cp-sm')
+    expect(email.classes()).toContain('rounded-md')
+    expect(email.classes()).toContain('border-input')
+    expect(email.classes()).toContain('bg-muted')
+    expect(email.classes()).toContain('text-sm')
 
     const boton = wrapper.find('button[type=submit]')
-    expect(boton.classes()).toContain('bg-primario-fuerte')
-    expect(boton.classes()).toContain('text-sobre-primario')
-    expect(boton.classes()).toContain('shadow-primaria')
+    expect(boton.classes()).toContain('bg-primary')
+    expect(boton.classes()).toContain('text-primary-foreground')
+    expect(boton.classes()).toContain('shadow-md')
   })
 
   it('muestra el error si las credenciales no valen', async () => {
@@ -167,7 +167,7 @@ describe('LoginView', () => {
     expect(wrapper.find('img').exists()).toBe(false)
     expect(wrapper.find('h1').text()).toBe('Planta Norte')
     // El badge lleva solo la inicial del nombre, no el nombre entero.
-    expect(wrapper.find('span.rounded-control').text()).toBe('P')
+    expect(wrapper.find('span.rounded-md').text()).toBe('P')
   })
 
   it('con nombre propio pinta el mensaje de acceso configurado', async () => {

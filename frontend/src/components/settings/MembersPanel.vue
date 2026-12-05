@@ -90,30 +90,30 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
 </script>
 
 <template>
-  <section class="rounded-tarjeta border border-borde bg-tarjeta shadow-tarjeta">
+  <section class="rounded-lg border border-border bg-card shadow-sm">
     <div v-for="project in props.projects" :key="project.id" class="px-3 py-3">
-      <h3 class="mb-2 text-cp-sm font-semibold text-texto-marca">{{ project.name }}</h3>
+      <h3 class="mb-2 text-sm font-semibold text-accent-foreground">{{ project.name }}</h3>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-cp-sm">
-          <thead class="bg-tarjeta-suave text-left text-cp-micro text-texto-tenue">
+        <table class="w-full text-sm">
+          <thead class="bg-muted text-left text-xs text-muted-foreground/70">
             <tr>
               <th class="px-3 py-2.5 font-semibold">Persona</th>
               <th class="px-3 py-2.5 font-semibold">Rol en el proyecto</th>
               <th />
             </tr>
           </thead>
-          <tbody class="divide-y divide-borde-suave">
+          <tbody class="divide-y divide-border/50">
             <tr
               v-for="member in props.membersByProject[project.id] ?? []"
               :key="member.user_id"
             >
-              <td class="px-3 py-2 text-texto">{{ member.name }}</td>
-              <td class="px-3 py-2 text-texto-suave">{{ member.role_name }}</td>
+              <td class="px-3 py-2 text-foreground">{{ member.name }}</td>
+              <td class="px-3 py-2 text-muted-foreground">{{ member.role_name }}</td>
               <td class="px-3 py-2 text-right">
                 <button
                   type="button"
-                  class="rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+                  class="rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   @click="remove(project.id, member.user_id)"
                 >
                   Quitar
@@ -121,7 +121,7 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
               </td>
             </tr>
             <tr v-if="!(props.membersByProject[project.id] ?? []).length">
-              <td class="px-3 py-2 text-cp-sm text-texto-tenue" colspan="3">Sin miembros.</td>
+              <td class="px-3 py-2 text-sm text-muted-foreground/70" colspan="3">Sin miembros.</td>
             </tr>
           </tbody>
         </table>
@@ -131,11 +131,11 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
     <ModalDialog :open="formOpen" title="Añadir persona a un proyecto" @close="closeForm">
       <form id="form-miembro" @submit.prevent="add">
         <div class="grid grid-cols-3 gap-3">
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Proyecto
             <select
               v-model="selection.project_id"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">Elige un proyecto</option>
               <option v-for="project in props.projects" :key="project.id" :value="String(project.id)">
@@ -143,11 +143,11 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Persona
             <select
               v-model="selection.user_id"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">Elige una persona</option>
               <option v-for="person in props.people" :key="person.id" :value="String(person.id)">
@@ -155,11 +155,11 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
               </option>
             </select>
           </label>
-          <label class="block text-cp-sm font-medium text-texto">
+          <label class="block text-sm font-medium text-foreground">
             Rol
             <select
               v-model="selection.role_id"
-              class="mt-1 w-full rounded-control border border-borde-fuerte bg-tarjeta-suave px-3 py-2 text-cp-sm text-texto transition-colors hover:bg-tarjeta focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+              class="mt-1 w-full rounded-md border border-input bg-muted px-3 py-2 text-sm text-foreground transition-colors hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <option value="">Elige un rol</option>
               <option v-for="role in props.projectRoles" :key="role.id" :value="String(role.id)">
@@ -177,7 +177,7 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
       <template #footer="{ submit }">
         <button
           type="button"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control border border-borde-fuerte bg-tarjeta px-3 py-1.5 text-cp-sm font-medium text-texto transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-input bg-card px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           @click="closeForm"
         >
           Cancelar
@@ -186,7 +186,7 @@ useConfigAccion({ etiqueta: '+ Añadir persona', onClick: openCreate })
           type="button"
           @click="submit"
           :disabled="saving"
-          class="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primario-fuerte px-3 py-1.5 text-cp-sm font-semibold text-sobre-primario shadow-primaria transition-colors hover:bg-primario-medio focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco disabled:opacity-60"
+          class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground shadow-md transition-colors hover:bg-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
         >
           Añadir
         </button>

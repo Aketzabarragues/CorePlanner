@@ -76,7 +76,7 @@ const SIZE_CLASS = {
 <template>
   <div
     v-if="open"
-    class="fixed inset-0 z-50 flex items-end justify-center bg-overlay/45 p-0 sm:items-center sm:p-4"
+    class="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4"
     @click.self="emit('close')"
   >
     <div
@@ -86,19 +86,19 @@ const SIZE_CLASS = {
       :aria-labelledby="titleId"
       :aria-describedby="subtitle ? subtitleId : undefined"
       tabindex="-1"
-      class="flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-tarjeta bg-tarjeta shadow-flotante sm:rounded-tarjeta"
+      class="flex max-h-[90vh] w-full flex-col overflow-hidden rounded-t-lg bg-card shadow-lg sm:rounded-lg"
       :class="[SIZE_CLASS[size] ?? SIZE_CLASS.md]"
     >
       <!-- Cabecera gris -->
-      <div class="flex shrink-0 items-start justify-between gap-4 border-b border-borde-suave bg-tarjeta-suave px-5 py-3">
+      <div class="flex shrink-0 items-start justify-between gap-4 border-b border-border/50 bg-muted px-5 py-3">
         <div class="min-w-0">
-          <h2 :id="titleId" class="truncate text-cp-titulo font-bold text-texto-marca">
+          <h2 :id="titleId" class="truncate text-lg font-bold text-accent-foreground">
             {{ title }}
           </h2>
           <p
             v-if="subtitle"
             :id="subtitleId"
-            class="mt-0.5 text-cp-sm text-texto-suave"
+            class="mt-0.5 text-sm text-muted-foreground"
             data-testid="modal-subtitle"
           >
             {{ subtitle }}
@@ -107,7 +107,7 @@ const SIZE_CLASS = {
 
         <button
           type="button"
-          class="flex h-10 w-10 flex-none items-center justify-center rounded-control text-texto-tenue transition-colors hover:bg-tarjeta hover:text-texto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+          class="flex h-10 w-10 flex-none items-center justify-center rounded-md text-muted-foreground/70 transition-colors hover:bg-card hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-label="Cerrar"
           data-testid="modal-close"
           @click="emit('close')"
@@ -127,7 +127,7 @@ const SIZE_CLASS = {
       <div
         v-if="$slots.footer"
         data-testid="modal-footer"
-        class="shrink-0 border-t border-borde bg-tarjeta px-5 py-3"
+        class="shrink-0 border-t border-border bg-card px-5 py-3"
       >
         <div class="flex justify-end gap-2">
           <slot name="footer" :submit="enviarForm" />

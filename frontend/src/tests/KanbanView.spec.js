@@ -890,18 +890,18 @@ describe('KanbanView', () => {
     const wrapper = await mountKanban()
 
     const columna = wrapper.find('section')
-    for (const clase of ['rounded-control', 'bg-tarjeta-suave', 'border-borde']) {
+    for (const clase of ['rounded-md', 'bg-muted', 'border-border']) {
       expect(columna.classes()).toContain(clase)
     }
 
     const tarjeta = wrapper.findAll('article')[0]
-    for (const clase of ['rounded-control', 'border-borde', 'bg-tarjeta', 'shadow-tarjeta']) {
+    for (const clase of ['rounded-md', 'border-border', 'bg-card', 'shadow-sm']) {
       expect(tarjeta.classes()).toContain(clase)
     }
 
     // Las horas son una cifra discreta, sin badge de fondo.
     const horas = tarjeta.find('[data-testid="kanban-hours"]')
-    for (const clase of ['font-mono', 'text-cp-xs', 'tabular-nums', 'text-texto-suave']) {
+    for (const clase of ['font-mono', 'text-xs', 'tabular-nums', 'text-muted-foreground']) {
       expect(horas.classes()).toContain(clase)
     }
   })

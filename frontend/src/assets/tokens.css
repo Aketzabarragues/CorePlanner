@@ -7,7 +7,6 @@
   /* Marca */
   --cp-primario: 24 24 27;
   --cp-primario-medio: 24 24 27;
-  --cp-primario-fuerte: 24 24 27;
   --cp-primario-suave: 244 244 245;
   --cp-sobre-primario: 250 250 250;
 
@@ -15,39 +14,25 @@
   --cp-lienzo: 255 255 255;
   --cp-tarjeta: 255 255 255;
   --cp-tarjeta-suave: 244 244 245;
-  --cp-cabecera: 255 255 255;
-  --cp-overlay: 15 23 42;
 
   /* Texto */
   --cp-texto: 24 24 27;
   --cp-texto-suave: 113 113 122;
-  --cp-texto-tenue: 113 113 122;
-  --cp-texto-inverso: 250 250 250;
   --cp-texto-marca: 24 24 27;
 
   /* Borde */
   --cp-borde: 228 228 231;
-  --cp-borde-suave: 228 228 231;
   --cp-borde-fuerte: 161 161 170;
   --cp-foco: 24 24 27;
 
   /* Lateral */
   --cp-lateral-fondo: 250 250 250;
   --cp-lateral-texto: 24 24 27;
-  --cp-lateral-texto-tenue: 113 113 122;
-  --cp-lateral-titulo-seccion: 113 113 122;
   --cp-lateral-borde: 228 228 231;
-  --cp-lateral-hover: 244 244 245;
-  --cp-lateral-hover-opacidad: 0.6;
-  /* Activo: familia del azul de marca, nunca la paleta de Tailwind.
-     El fondo y el borde se diluyen sobre el fondo del lateral. */
+  /* Activo: el fondo y el borde se diluyen sobre el fondo del lateral. */
   --cp-lateral-activo-fondo: 244 244 245;
-  --cp-lateral-activo-fondo-opacidad: 0.2;
   --cp-lateral-activo-borde: 228 228 231;
-  --cp-lateral-activo-borde-opacidad: 0.3;
   --cp-lateral-activo-texto: 24 24 27;
-  --cp-lateral-activo-icono: 24 24 27;
-  --cp-lateral-avatar: 24 24 27;
 
   /* Estado: fondo, texto, borde, punto */
   --cp-ok-fondo: 236 253 245;
@@ -58,9 +43,6 @@
   --cp-aviso-texto: 120 53 15;
   --cp-aviso-borde: 253 230 138;
   --cp-aviso-punto: 180 83 9;
-  --cp-peligro-fondo: 254 242 242;
-  --cp-peligro-texto: 153 27 27;
-  --cp-peligro-borde: 254 202 202;
   --cp-peligro-punto: 220 38 38;
   --cp-info-fondo: 239 246 255;
   --cp-info-texto: 30 64 175;
@@ -68,7 +50,6 @@
   --cp-info-punto: 59 130 246;
   --cp-neutro-fondo: 241 245 249;
   --cp-neutro-texto: 51 65 85;
-  --cp-neutro-borde: 226 232 240;
   --cp-neutro-punto: 100 116 139;
 
   /* Carga: fondo, texto, barra y borde de cada estado de la celda */
@@ -102,25 +83,9 @@
   --cp-carga-sobrecarga-alta-borde: 153 27 27;
 
   /* Medidas */
-  --cp-radio-tarjeta: 1rem;
   --cp-radio-control: 0.5rem;
-  --cp-radio-pastilla: 9999px;
-  --cp-radio-avatar: 9999px;
-  --cp-sombra-tarjeta: 0 1px 2px 0 rgb(15 23 42 / 0.04);
-  --cp-sombra-control: 0 1px 3px 0 rgb(15 23 42 / 0.10), 0 1px 2px -1px rgb(15 23 42 / 0.10);
-  --cp-sombra-primaria: 0 1px 2px 0 rgb(0 52 102 / 0.24);
-  --cp-sombra-flotante: 0 12px 32px -8px rgb(15 23 42 / 0.28);
-  --cp-sombra-foco: 0 0 0 3px rgb(0 100 180 / 0.28);
   --cp-fuente-sans: 'Inter Variable';
   --cp-fuente-mono: 'JetBrains Mono Variable';
-  --cp-fuente-titulo: 'Space Grotesk Variable';
-  --cp-texto-micro: 0.625rem;
-  --cp-texto-xs: 0.6875rem;
-  --cp-texto-sm: 0.75rem;
-  --cp-texto-base: 0.875rem;
-  --cp-texto-titulo: 1rem;
-  --cp-texto-kpi: 1.5rem;
-  --cp-texto-display: 1.875rem;
 
   /* Trama */
   --cp-trama-a: 248 250 252;

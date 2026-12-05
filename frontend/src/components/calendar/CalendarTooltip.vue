@@ -60,37 +60,37 @@ const estilo = computed(() => {
 <template>
   <Card
     v-if="datos"
-    class="pointer-events-none fixed z-50 w-64 rounded-control bg-lateral-fondo p-3 text-cp-xs text-lateral-texto shadow-flotante"
+    class="pointer-events-none fixed z-50 w-64 rounded-md bg-sidebar p-3 text-xs text-sidebar-foreground shadow-lg"
     :style="estilo"
     aria-hidden="true"
     data-testid="calendar-tooltip"
   >
     <CardHeader class="gap-y-0 p-0">
-      <p class="text-cp-micro font-semibold text-lateral-texto-tenue">Tarea</p>
-      <p class="text-cp-sm font-semibold leading-tight text-lateral-activo-texto">{{ datos.titulo }}</p>
+      <p class="text-xs font-semibold text-sidebar-foreground/70">Tarea</p>
+      <p class="text-sm font-semibold leading-tight text-sidebar-accent-foreground">{{ datos.titulo }}</p>
     </CardHeader>
 
     <CardContent class="p-0">
-      <dl class="mt-1.5 space-y-0.5 text-cp-xs leading-tight">
+      <dl class="mt-1.5 space-y-0.5 text-xs leading-tight">
         <div class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Proyecto</dt>
-          <dd class="text-lateral-texto">{{ datos.proyecto }}</dd>
+          <dt class="w-16 shrink-0 text-sidebar-foreground/70">Proyecto</dt>
+          <dd class="text-sidebar-foreground">{{ datos.proyecto }}</dd>
         </div>
         <div v-if="datos.persona" class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Persona</dt>
-          <dd class="text-lateral-texto">{{ datos.persona }}</dd>
+          <dt class="w-16 shrink-0 text-sidebar-foreground/70">Persona</dt>
+          <dd class="text-sidebar-foreground">{{ datos.persona }}</dd>
         </div>
         <div class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Rango</dt>
-          <dd class="text-lateral-texto">Del {{ fecha(datos.inicio) }} al {{ fecha(datos.fin) }}</dd>
+          <dt class="w-16 shrink-0 text-sidebar-foreground/70">Rango</dt>
+          <dd class="text-sidebar-foreground">Del {{ fecha(datos.inicio) }} al {{ fecha(datos.fin) }}</dd>
         </div>
         <div v-if="datos.estado" class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Estado</dt>
-          <dd class="text-lateral-texto">{{ datos.estado }}</dd>
+          <dt class="w-16 shrink-0 text-sidebar-foreground/70">Estado</dt>
+          <dd class="text-sidebar-foreground">{{ datos.estado }}</dd>
         </div>
         <div v-if="datos.avance > 0" class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-lateral-texto-tenue">Avance</dt>
-          <dd class="text-lateral-texto tabular-nums">{{ datos.avance }} %</dd>
+          <dt class="w-16 shrink-0 text-sidebar-foreground/70">Avance</dt>
+          <dd class="text-sidebar-foreground tabular-nums">{{ datos.avance }} %</dd>
         </div>
       </dl>
     </CardContent>

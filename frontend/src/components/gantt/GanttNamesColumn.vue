@@ -300,7 +300,7 @@ onBeforeUnmount(() => {
 <template>
   <div
     ref="raiz"
-    class="gantt__nombres relative shrink-0 border-r border-borde"
+    class="gantt__nombres relative shrink-0 border-r border-border"
     :style="estiloRaiz"
     data-testid="gantt-names"
     @mouseleave="alSalir"
@@ -312,7 +312,7 @@ onBeforeUnmount(() => {
     -->
     <div
       ref="cabecera"
-      class="gantt__nombres-cabecera grid border-b border-borde bg-tarjeta-suave"
+      class="gantt__nombres-cabecera grid border-b border-border bg-muted"
       :style="{
         height: `${GANTT_METRICS.headerHeight}px`,
         gridTemplateColumns: plantillaColumnas,
@@ -322,7 +322,7 @@ onBeforeUnmount(() => {
         v-for="columna in encabezados"
         :key="columna.key"
         type="button"
-        class="flex items-center gap-1 text-left text-cp-xs font-semibold text-texto-marca transition-colors hover:bg-tarjeta focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foco"
+        class="flex items-center gap-1 text-left text-xs font-semibold text-accent-foreground transition-colors hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         :class="claseDeCabecera(columna.key)"
         :aria-sort="ariaSortDe(columna.key)"
         :title="tituloDeOrden(columna.key)"
@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
         @click="emit('ordenar', columna.key)"
       >
         <span class="truncate">{{ columna.label }}</span>
-        <span v-if="sentidoDe(columna.key)" aria-hidden="true" class="text-cp-micro">
+        <span v-if="sentidoDe(columna.key)" aria-hidden="true" class="text-xs">
           {{ sentidoDe(columna.key) === 'asc' ? '↑' : '↓' }}
         </span>
       </button>
@@ -351,7 +351,7 @@ onBeforeUnmount(() => {
           <button
             v-if="fila.type === 'group'"
             type="button"
-            class="flex h-9 w-full items-center gap-1.5 border-b border-borde bg-tarjeta-suave px-3 text-left transition-colors hover:bg-tarjeta focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-foco"
+            class="flex h-9 w-full items-center gap-1.5 border-b border-border bg-muted px-3 text-left transition-colors hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
             :class="claseDeFila(fila)"
             :aria-expanded="!fila.colapsado"
             :title="fila.colapsado ? 'Expandir grupo' : 'Colapsar grupo'"
@@ -362,21 +362,21 @@ onBeforeUnmount(() => {
             @mouseleave="alSalir"
           >
             <span
-              class="h-3 w-3 shrink-0 text-texto-tenue transition-transform"
+              class="h-3 w-3 shrink-0 text-muted-foreground/70 transition-transform"
               :class="fila.colapsado ? '' : 'rotate-90'"
             >
               <AppIcon name="chevronRight" />
             </span>
             <span
               v-if="fila.color || fila.colorClass"
-              class="h-4 w-1 shrink-0 rounded-pastilla"
+              class="h-4 w-1 shrink-0 rounded-full"
               :class="fila.colorClass"
               :style="fila.color ? { backgroundColor: fila.color } : undefined"
             />
-            <span class="truncate text-cp-sm font-semibold text-texto-marca">
+            <span class="truncate text-sm font-semibold text-accent-foreground">
               {{ fila.label }}
             </span>
-            <span class="ml-auto shrink-0 font-mono text-cp-micro text-texto-tenue">
+            <span class="ml-auto shrink-0 font-mono text-xs text-muted-foreground/70">
               {{ fila.cuantas }}
             </span>
           </button>
@@ -390,7 +390,7 @@ onBeforeUnmount(() => {
           <div
             v-else
             aria-hidden="true"
-            class="grid h-10 items-center border-b border-borde-suave"
+            class="grid h-10 items-center border-b border-border/50"
             :class="claseDeFila(fila)"
             :style="{ gridTemplateColumns: plantillaColumnas }"
             @mouseenter="alEntrar(fila)"
@@ -404,12 +404,12 @@ onBeforeUnmount(() => {
               />
               <div class="min-w-0 flex-1 leading-tight">
                 <span
-                  class="block truncate text-cp-sm font-medium text-texto"
+                  class="block truncate text-sm font-medium text-foreground"
                   :title="fila.title"
                 >
                   {{ fila.title }}
                 </span>
-                <span class="block truncate text-cp-micro text-texto-tenue">
+                <span class="block truncate text-xs text-muted-foreground/70">
                   {{ fila.assignedName ?? 'Sin asignar' }} ·
                   <span class="font-mono">{{ codigoDe(fila.projectName) }}</span>
                 </span>
@@ -418,7 +418,7 @@ onBeforeUnmount(() => {
             <span
               v-for="columna in elegidas"
               :key="columna.key"
-              class="truncate px-2 text-cp-micro text-texto-suave"
+              class="truncate px-2 text-xs text-muted-foreground"
               :title="fila.celdas?.[columna.key]"
               :data-testid="`gantt-celda-${columna.key}`"
             >
@@ -442,7 +442,7 @@ onBeforeUnmount(() => {
       :aria-valuemax="maximo"
       aria-label="Ancho de la columna de tareas"
       tabindex="0"
-      class="group absolute inset-y-0 right-0 z-10 w-2 -translate-x-1/2 cursor-col-resize touch-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-foco"
+      class="group absolute inset-y-0 right-0 z-10 w-2 -translate-x-1/2 cursor-col-resize touch-none select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       data-testid="gantt-names-handle"
       @pointerdown="alAgarrar"
       @pointermove="alArrastrar"
@@ -451,7 +451,7 @@ onBeforeUnmount(() => {
       @keydown="alTecla"
     >
       <span
-        class="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-borde-fuerte transition-colors group-hover:bg-primario"
+        class="pointer-events-none absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-input transition-colors group-hover:bg-primary"
       />
     </div>
   </div>

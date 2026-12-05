@@ -80,27 +80,27 @@ function festivosDe(dia) {
 </script>
 
 <template>
-  <tr class="border-b border-borde bg-tarjeta" data-testid="week-lane-header">
+  <tr class="border-b border-border bg-card" data-testid="week-lane-header">
     <th
-      class="w-[200px] border-r border-borde px-3 py-1.5 text-left align-top"
+      class="w-[200px] border-r border-border px-3 py-1.5 text-left align-top"
       scope="col"
       :title="claveSemana ? `Semana ${claveSemana}` : undefined"
     >
-      <span class="block text-cp-xs font-bold text-texto-marca" data-testid="week-lane-range">
+      <span class="block text-xs font-bold text-accent-foreground" data-testid="week-lane-range">
         {{ rango }}
       </span>
     </th>
     <th
       v-for="dia in days"
       :key="dia.date"
-      class="border-b border-l border-borde px-2 py-1.5 align-top"
+      class="border-b border-l border-border px-2 py-1.5 align-top"
       :class="
         dia.weekend
           ? 'cp-trama-fin-semana'
           : destino && dia.date >= destino.start && dia.date <= destino.end
             ? 'bg-aviso-fondo/60'
             : esHoy(dia)
-              ? 'bg-primario-suave'
+              ? 'bg-primary/15'
               : ''
       "
       scope="col"
@@ -111,8 +111,8 @@ function festivosDe(dia) {
       <span class="flex min-w-0 items-center gap-1">
         <button
           type="button"
-          class="shrink-0 text-left text-cp-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco"
-          :class="esHoy(dia) ? 'text-primario-fuerte' : 'text-texto hover:text-primario-medio'"
+          class="shrink-0 text-left text-sm font-semibold tabular-nums transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          :class="esHoy(dia) ? 'text-primary' : 'text-foreground hover:text-primary/60'"
           :title="`Ver el día ${dia.date}${esHoy(dia) ? ' (hoy)' : ''}`"
           :aria-label="etiquetaDia(dia)"
           :data-testid="`week-day-${dia.date}`"
@@ -120,7 +120,7 @@ function festivosDe(dia) {
         >
           {{ dia.day }}
         </button>
-        <span class="shrink-0 text-cp-micro text-texto-tenue">
+        <span class="shrink-0 text-xs text-muted-foreground/70">
           {{ NOMBRES_DIA[dia.weekday] }}
         </span>
         <span v-if="esHoy(dia)" class="sr-only" data-testid="week-lane-today">Hoy</span>
@@ -132,7 +132,7 @@ function festivosDe(dia) {
         <template v-for="festivo in festivosDe(dia)" :key="festivo.id">
           <span
             v-if="festivo.scope === 'global'"
-            class="block truncate text-cp-micro font-medium text-peligro-texto"
+            class="block truncate text-xs font-medium text-destructive"
             :title="festivo.name"
             data-testid="week-lane-holiday"
           >
@@ -140,7 +140,7 @@ function festivosDe(dia) {
           </span>
           <span
             v-else-if="festivo.department_name"
-            class="block truncate text-cp-micro font-medium text-aviso-texto"
+            class="block truncate text-xs font-medium text-aviso-texto"
             :title="`${festivo.name} (${festivo.department_name})`"
             data-testid="week-lane-holiday"
           >
@@ -148,7 +148,7 @@ function festivosDe(dia) {
           </span>
           <span
             v-else
-            class="block truncate text-cp-micro font-medium text-info-texto"
+            class="block truncate text-xs font-medium text-info-texto"
             :title="festivo.user_name ? `${festivo.name} (${festivo.user_name})` : festivo.name"
             data-testid="week-lane-holiday"
           >

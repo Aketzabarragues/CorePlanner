@@ -137,18 +137,18 @@ function atajoCuatroSemanas() {
   <div ref="root" class="relative">
     <button
       type="button"
-      class="relative inline-flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:justify-start 2xl:gap-2 2xl:px-3"
+      class="relative inline-flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:justify-start 2xl:gap-2 2xl:px-3"
       :aria-expanded="abierto"
       aria-label="Elegir el rango de fechas"
       title="Elegir el rango de fechas"
       data-testid="gantt-toggle-range"
       @click="alternar"
     >
-      <span class="h-4 w-4 text-texto-tenue"><AppIcon name="calendar" /></span>
-      <span class="hidden text-cp-sm font-medium 2xl:inline">Rango</span>
+      <span class="h-4 w-4 text-muted-foreground/70"><AppIcon name="calendar" /></span>
+      <span class="hidden text-sm font-medium 2xl:inline">Rango</span>
       <span
         v-if="diasElegidos"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 text-cp-micro font-semibold tabular-nums text-sobre-primario"
+        class="rounded-full bg-primary px-1.5 text-xs font-semibold tabular-nums text-primary-foreground"
         data-testid="gantt-range-days"
       >
         {{ diasElegidos }}
@@ -157,49 +157,49 @@ function atajoCuatroSemanas() {
 
     <div
       v-if="abierto"
-      class="absolute left-0 z-30 mt-1 w-72 rounded-control bg-tarjeta p-3 shadow-flotante ring-1 ring-borde"
+      class="absolute left-0 z-30 mt-1 w-72 rounded-md bg-card p-3 shadow-lg ring-1 ring-border"
       data-testid="gantt-range-panel"
     >
-      <span class="text-cp-micro font-semibold text-texto-tenue">
+      <span class="text-xs font-semibold text-muted-foreground/70">
         Rango de fechas
       </span>
 
-      <p class="mt-1 text-cp-sm text-texto" data-testid="gantt-range-texto">
+      <p class="mt-1 text-sm text-foreground" data-testid="gantt-range-texto">
         {{ props.texto }}
       </p>
-      <p class="mt-1 text-cp-micro text-texto-tenue" data-testid="gantt-range-modo">
+      <p class="mt-1 text-xs text-muted-foreground/70" data-testid="gantt-range-modo">
         {{ esPlan ? 'Todo el plan' : 'Rango elegido' }}
       </p>
 
       <div class="mt-3 grid grid-cols-2 gap-2">
         <label class="block">
-          <span class="text-cp-sm font-medium">Desde</span>
+          <span class="text-sm font-medium">Desde</span>
           <input
             v-model="desdeInput"
             type="date"
-            class="mt-1 w-full rounded-control border border-borde-fuerte px-3 py-2 text-cp-sm"
+            class="mt-1 w-full rounded-md border border-input px-3 py-2 text-sm"
             data-testid="gantt-range-from"
           />
         </label>
         <label class="block">
-          <span class="text-cp-sm font-medium">Hasta</span>
+          <span class="text-sm font-medium">Hasta</span>
           <input
             v-model="hastaInput"
             type="date"
-            class="mt-1 w-full rounded-control border border-borde-fuerte px-3 py-2 text-cp-sm"
+            class="mt-1 w-full rounded-md border border-input px-3 py-2 text-sm"
             data-testid="gantt-range-to"
           />
         </label>
       </div>
 
-      <p v-if="error" class="mt-2 text-cp-sm text-peligro-texto" data-testid="gantt-range-error">
+      <p v-if="error" class="mt-2 text-sm text-destructive" data-testid="gantt-range-error">
         {{ error }}
       </p>
 
       <div class="mt-3 flex flex-wrap gap-1">
         <button
           type="button"
-          class="h-8 rounded-control border border-borde-fuerte bg-tarjeta px-2 text-cp-micro font-medium text-texto hover:bg-tarjeta-suave"
+          class="h-8 rounded-md border border-input bg-card px-2 text-xs font-medium text-foreground hover:bg-muted"
           data-testid="gantt-range-shortcut-plan"
           @click="atajoPlan"
         >
@@ -207,7 +207,7 @@ function atajoCuatroSemanas() {
         </button>
         <button
           type="button"
-          class="h-8 rounded-control border border-borde-fuerte bg-tarjeta px-2 text-cp-micro font-medium text-texto hover:bg-tarjeta-suave"
+          class="h-8 rounded-md border border-input bg-card px-2 text-xs font-medium text-foreground hover:bg-muted"
           data-testid="gantt-range-shortcut-week"
           @click="atajoSemana"
         >
@@ -215,7 +215,7 @@ function atajoCuatroSemanas() {
         </button>
         <button
           type="button"
-          class="h-8 rounded-control border border-borde-fuerte bg-tarjeta px-2 text-cp-micro font-medium text-texto hover:bg-tarjeta-suave"
+          class="h-8 rounded-md border border-input bg-card px-2 text-xs font-medium text-foreground hover:bg-muted"
           data-testid="gantt-range-shortcut-month"
           @click="atajoMes"
         >
@@ -223,7 +223,7 @@ function atajoCuatroSemanas() {
         </button>
         <button
           type="button"
-          class="h-8 rounded-control border border-borde-fuerte bg-tarjeta px-2 text-cp-micro font-medium text-texto hover:bg-tarjeta-suave"
+          class="h-8 rounded-md border border-input bg-card px-2 text-xs font-medium text-foreground hover:bg-muted"
           data-testid="gantt-range-shortcut-4weeks"
           @click="atajoCuatroSemanas"
         >
@@ -233,7 +233,7 @@ function atajoCuatroSemanas() {
 
       <button
         type="button"
-        class="mt-3 w-full rounded-control bg-primario-fuerte px-3 py-2 text-cp-sm font-medium text-sobre-primario hover:bg-primario-medio"
+        class="mt-3 w-full rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/60"
         data-testid="gantt-range-apply"
         @click="aplicar"
       >

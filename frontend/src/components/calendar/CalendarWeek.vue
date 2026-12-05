@@ -256,18 +256,18 @@ function alCrearHueco(event) {
       <tr
         v-for="(carril, indiceCarril) in fila.carriles"
         :key="`${fila.id ?? 'sin-asignar'}-${indiceCarril}`"
-        class="border-b border-borde-suave"
+        class="border-b border-border/50"
         :class="[
-          fila.id === null ? 'bg-tarjeta-suave' : '',
+          fila.id === null ? 'bg-muted' : '',
           indiceCarril === 0 && cambiaDeDepartamento(fila)
-            ? 'border-t-2 border-t-borde-fuerte'
+            ? 'border-t-2 border-t-input'
             : '',
         ]"
         :data-testid="`week-lane-row-${fila.id ?? 'sin-asignar'}-${indiceCarril}`"
       >
         <th
           v-if="indiceCarril === 0"
-          class="sticky left-0 z-10 w-[200px] border-r border-borde bg-tarjeta px-3 py-1.5 text-left align-top"
+          class="sticky left-0 z-10 w-[200px] border-r border-border bg-card px-3 py-1.5 text-left align-top"
           :rowspan="fila.carriles.length"
           scope="row"
           :data-testid="
@@ -282,10 +282,10 @@ function alCrearHueco(event) {
               tamano="md"
             />
             <span class="min-w-0">
-              <span class="block truncate text-cp-xs font-semibold text-texto">{{ fila.name }}</span>
+              <span class="block truncate text-xs font-semibold text-foreground">{{ fila.name }}</span>
               <span
                 v-if="fila.department_name"
-                class="flex min-w-0 items-center gap-1 text-cp-xs text-texto-tenue"
+                class="flex min-w-0 items-center gap-1 text-xs text-muted-foreground/70"
               >
                 <span
                   class="h-1.5 w-1.5 flex-none rounded-full"
@@ -301,7 +301,7 @@ function alCrearHueco(event) {
         <td
           v-for="celda in celdasDe(carril)"
           :key="`${celda.tipo}-${celda.inicio}`"
-          class="border-l border-borde-suave p-0.5 align-middle transition-colors hover:bg-tarjeta-suave/70"
+          class="border-l border-border/50 p-0.5 align-middle transition-colors hover:bg-muted/70"
           :class="
             esFinDeSemana(celda.inicio)
               ? 'cp-trama-fin-semana'

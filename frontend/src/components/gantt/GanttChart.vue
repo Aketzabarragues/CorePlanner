@@ -812,7 +812,7 @@ defineExpose({ centrarHoy, arrastrando })
     sigue desplazandose cuando las filas no caben.
   -->
   <div
-    class="gantt relative flex max-h-full overflow-hidden rounded-tarjeta border border-borde bg-tarjeta"
+    class="gantt relative flex max-h-full overflow-hidden rounded-lg border border-border bg-card"
     role="group"
     aria-roledescription="diagrama de Gantt"
     aria-label="Diagrama de Gantt"
@@ -1131,13 +1131,13 @@ defineExpose({ centrarHoy, arrastrando })
     <!-- Fantasma del arrastre: mismo patron que el del Kanban. -->
     <div
       v-if="fantasma"
-      class="pointer-events-none fixed z-50 flex h-6 select-none items-center gap-1.5 rounded-control border border-primario bg-tarjeta pl-1.5 pr-2 shadow-flotante"
+      class="pointer-events-none fixed z-50 flex h-6 select-none items-center gap-1.5 rounded-md border border-primary bg-card pl-1.5 pr-2 shadow-lg"
       :style="{ left: `${fantasma.x}px`, top: `${fantasma.y}px` }"
       data-testid="gantt-drag-ghost"
     >
       <span class="h-4 w-1 shrink-0 rounded-sm" :style="{ backgroundColor: fantasma.color }" />
-      <span class="text-cp-xs font-medium text-texto">{{ fantasma.etiqueta }}</span>
-      <span class="rounded-pastilla bg-primario-fuerte px-1.5 py-0.5 text-cp-micro font-semibold text-sobre-primario">
+      <span class="text-xs font-medium text-foreground">{{ fantasma.etiqueta }}</span>
+      <span class="rounded-full bg-primary px-1.5 py-0.5 text-xs font-semibold text-primary-foreground">
         {{ fantasma.rango }}
       </span>
     </div>

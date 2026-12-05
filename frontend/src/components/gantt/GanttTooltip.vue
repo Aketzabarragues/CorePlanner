@@ -86,57 +86,57 @@ const estilo = computed(() => {
 <template>
   <Card
     v-if="datos"
-    class="pointer-events-none fixed z-50 w-64 rounded-control border border-borde bg-tarjeta px-2.5 py-2 shadow-flotante"
+    class="pointer-events-none fixed z-50 w-64 rounded-md border border-border bg-card px-2.5 py-2 shadow-lg"
     :style="estilo"
     aria-hidden="true"
     data-testid="gantt-tooltip"
   >
     <CardHeader class="gap-y-0 p-0">
-      <p class="text-cp-micro font-semibold text-texto-tenue">Tarea</p>
-      <p class="text-cp-xs font-semibold leading-tight text-texto">{{ datos.titulo }}</p>
+      <p class="text-xs font-semibold text-muted-foreground/70">Tarea</p>
+      <p class="text-xs font-semibold leading-tight text-foreground">{{ datos.titulo }}</p>
     </CardHeader>
 
     <CardContent class="p-0">
-      <dl class="mt-1.5 space-y-0.5 text-cp-xs leading-tight">
+      <dl class="mt-1.5 space-y-0.5 text-xs leading-tight">
         <div class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-texto-tenue">Inicio</dt>
-          <dd class="text-texto-suave">{{ fecha(datos.inicio) }}</dd>
+          <dt class="w-16 shrink-0 text-muted-foreground/70">Inicio</dt>
+          <dd class="text-muted-foreground">{{ fecha(datos.inicio) }}</dd>
         </div>
         <div class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-texto-tenue">Fin</dt>
-          <dd class="text-texto-suave">{{ fecha(datos.fin) }}</dd>
+          <dt class="w-16 shrink-0 text-muted-foreground/70">Fin</dt>
+          <dd class="text-muted-foreground">{{ fecha(datos.fin) }}</dd>
         </div>
         <div class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-texto-tenue">Duración</dt>
-          <dd class="text-texto-suave tabular-nums">
+          <dt class="w-16 shrink-0 text-muted-foreground/70">Duración</dt>
+          <dd class="text-muted-foreground tabular-nums">
             {{ datos.duracion }} {{ datos.duracion === 1 ? 'día' : 'días' }}
           </dd>
         </div>
         <div v-if="datos.avance > 0" class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-texto-tenue">Avance</dt>
-          <dd class="text-texto-suave tabular-nums">{{ datos.avance }} %</dd>
+          <dt class="w-16 shrink-0 text-muted-foreground/70">Avance</dt>
+          <dd class="text-muted-foreground tabular-nums">{{ datos.avance }} %</dd>
         </div>
         <div v-if="datos.critica" class="flex gap-1.5">
-          <dt class="w-16 shrink-0 text-texto-tenue">Ruta</dt>
-          <dd class="text-texto-suave">Crítica</dd>
+          <dt class="w-16 shrink-0 text-muted-foreground/70">Ruta</dt>
+          <dd class="text-muted-foreground">Crítica</dd>
         </div>
       </dl>
 
       <div v-for="grupo in grupos" :key="grupo.titulo" class="mt-1.5">
-        <p class="text-cp-micro font-semibold text-texto-tenue">
+        <p class="text-xs font-semibold text-muted-foreground/70">
           {{ grupo.titulo }}
         </p>
         <ul class="mt-0.5 space-y-0.5">
           <li
             v-for="(entrada, indice) in grupo.entradas"
             :key="`${grupo.titulo}-${indice}`"
-            class="flex items-baseline gap-1.5 text-cp-xs leading-tight text-texto-suave"
+            class="flex items-baseline gap-1.5 text-xs leading-tight text-muted-foreground"
           >
             <span class="min-w-0 flex-1 truncate">{{ entrada.titulo }}</span>
             <!-- El tipo del vinculo: FS es fin a inicio, el unico que hay. -->
             <span
               v-if="entrada.tipo === 'precedes'"
-              class="shrink-0 rounded-pastilla bg-tarjeta-suave px-1 text-cp-micro font-medium text-texto-tenue"
+              class="shrink-0 rounded-full bg-muted px-1 text-xs font-medium text-muted-foreground/70"
             >FS</span>
           </li>
         </ul>

@@ -36,18 +36,18 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
   <div ref="root" class="relative">
     <button
       type="button"
-      class="relative inline-flex items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta p-1.5 text-texto after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:gap-2 2xl:px-3"
+      class="relative inline-flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:gap-2 2xl:px-3"
       :aria-expanded="abierto"
       aria-label="Columnas del panel de nombres"
       title="Columnas del panel de nombres"
       data-testid="gantt-toggle-columns"
       @click="abierto = !abierto"
     >
-      <span class="h-4 w-4 text-texto-tenue"><AppIcon name="columns" /></span>
-      <span class="hidden text-cp-sm font-medium 2xl:inline">Columnas</span>
+      <span class="h-4 w-4 text-muted-foreground/70"><AppIcon name="columns" /></span>
+      <span class="hidden text-sm font-medium 2xl:inline">Columnas</span>
       <span
         v-if="props.seleccionadas.length"
-        class="rounded-pastilla bg-primario-fuerte px-1.5 text-cp-micro font-semibold tabular-nums text-sobre-primario"
+        class="rounded-full bg-primary px-1.5 text-xs font-semibold tabular-nums text-primary-foreground"
         data-testid="gantt-columns-count"
       >
         {{ props.seleccionadas.length }}
@@ -56,17 +56,17 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 
     <div
       v-if="abierto"
-      class="absolute left-0 z-30 mt-1 w-52 rounded-control bg-tarjeta p-3 shadow-flotante ring-1 ring-borde"
+      class="absolute left-0 z-30 mt-1 w-52 rounded-md bg-card p-3 shadow-lg ring-1 ring-border"
       data-testid="gantt-columns-panel"
     >
-      <span class="text-cp-micro font-semibold text-texto-tenue">
+      <span class="text-xs font-semibold text-muted-foreground/70">
         Columnas
       </span>
 
       <label
         v-for="columna in props.columnas"
         :key="columna.key"
-        class="mt-2 flex items-center gap-2 text-cp-sm text-texto"
+        class="mt-2 flex items-center gap-2 text-sm text-foreground"
       >
         <input
           type="checkbox"

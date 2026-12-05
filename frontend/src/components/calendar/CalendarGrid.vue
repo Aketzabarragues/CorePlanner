@@ -264,7 +264,7 @@ defineExpose({ medir })
 <template>
   <table
     ref="tabla"
-    class="w-full min-w-[42rem] table-fixed border-collapse text-cp-base"
+    class="w-full min-w-[42rem] table-fixed border-collapse text-base"
     :data-testid="testid || undefined"
   >
     <CalendarWeek

@@ -485,8 +485,8 @@ describe('CalendarView', () => {
     // La senal visual no es una pastilla: la celda entera lleva el tinte suave
     // de la marca y el boton del numero va en el color de marca.
     const celda = wrapper.find('[data-testid="week-lane-head-2026-11-06"]')
-    expect(celda.classes()).toContain('bg-primario-suave')
-    expect(celda.find('button').classes()).toContain('text-primario-fuerte')
+    expect(celda.classes()).toContain('bg-primary/15')
+    expect(celda.find('button').classes()).toContain('text-primary')
     expect(celda.find('button').attributes('aria-label')).toBe('Ver el día 6 (hoy)')
   })
 
@@ -1980,20 +1980,20 @@ describe('CalendarWeek', () => {
     // de abajo; el separador de arriba, si lo hay, lo pinta la fila previa.
     const ana = wrapper.find('[data-testid="week-lane-row-2-0"]')
     expect(ana.classes()).toContain('border-b')
-    expect(ana.classes()).toContain('border-borde-suave')
+    expect(ana.classes()).toContain('border-border/50')
     expect(ana.classes()).not.toContain('border-t-2')
 
     // Cambio de departamento: linea marcada en el borde fuerte.
     const carmen = wrapper.find('[data-testid="week-lane-row-4-0"]')
     expect(carmen.classes()).toContain('border-t-2')
-    expect(carmen.classes()).toContain('border-t-borde-fuerte')
+    expect(carmen.classes()).toContain('border-t-input')
     expect(carmen.classes()).toContain('border-b')
-    expect(carmen.classes()).toContain('border-borde-suave')
+    expect(carmen.classes()).toContain('border-border/50')
 
     // Mismo departamento que la anterior: vuelve a la linea suave.
     const dario = wrapper.find('[data-testid="week-lane-row-5-0"]')
     expect(dario.classes()).toContain('border-b')
-    expect(dario.classes()).toContain('border-borde-suave')
+    expect(dario.classes()).toContain('border-border/50')
     expect(dario.classes()).not.toContain('border-t-2')
   })
 })

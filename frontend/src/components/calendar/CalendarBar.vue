@@ -140,11 +140,11 @@ function estiloBarra(tarea) {
 
 <template>
   <div
-    class="relative flex min-w-0 flex-col justify-center overflow-hidden rounded-control border-l-[3px] px-1.5 py-0.5"
+    class="relative flex min-w-0 flex-col justify-center overflow-hidden rounded-md border-l-[3px] px-1.5 py-0.5"
     :class="[
       barra.tarea.is_provisional
-        ? 'border border-dashed border-borde-fuerte bg-tarjeta text-texto'
-        : 'text-sobre-primario',
+        ? 'border border-dashed border-input bg-card text-foreground'
+        : 'text-primary-foreground',
       editable ? 'cursor-grab' : 'cursor-pointer',
       previsualizada ? 'opacity-60 pointer-events-none' : '',
     ]"
@@ -168,16 +168,16 @@ function estiloBarra(tarea) {
     @mouseleave="emit('salir')"
   >
     <span class="flex min-w-0 items-center justify-between gap-2">
-      <span class="min-w-0 truncate text-cp-xs font-semibold leading-tight">
+      <span class="min-w-0 truncate text-xs font-semibold leading-tight">
         {{ barra.tarea.title }}
       </span>
-      <span class="shrink-0 font-mono text-cp-micro font-medium leading-tight opacity-75">
+      <span class="shrink-0 font-mono text-xs font-medium leading-tight opacity-75">
         {{ barra.tarea.progress }} %
       </span>
     </span>
     <span
       v-if="muestraProyecto"
-      class="truncate font-mono text-cp-micro leading-tight opacity-80"
+      class="truncate font-mono text-xs leading-tight opacity-80"
     >
       {{ barra.tarea.project_name }}
     </span>

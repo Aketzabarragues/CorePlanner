@@ -233,7 +233,7 @@ describe('ProjectSummaryView', () => {
 
     const pestana = wrapper.find('[data-testid="project-tab-resumen"]')
     expect(pestana.classes()).toContain('font-semibold')
-    expect(pestana.classes()).toContain('text-texto-marca')
+    expect(pestana.classes()).toContain('text-accent-foreground')
 
     const seccion = wrapper.find('section')
     for (const clase of ['rounded-lg', 'border-border', 'bg-card', 'shadow-sm']) {

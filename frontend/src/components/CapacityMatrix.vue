@@ -173,7 +173,7 @@ const MODES = [
 ]
 
 /** Aspecto de una celda mientras se arrastra una tarea. */
-const PREVIEW_BORDER = 'border-2 border-dashed border-borde-fuerte'
+const PREVIEW_BORDER = 'border-2 border-dashed border-input'
 
 /**
  * Marca del veredicto de la politica de capacidad.
@@ -183,10 +183,10 @@ const PREVIEW_BORDER = 'border-2 border-dashed border-borde-fuerte'
  */
 const VERDICT_BADGE = {
   aviso: 'border-aviso-borde bg-aviso-fondo text-aviso-texto',
-  aprobacion: 'border-peligro-borde bg-peligro-fondo text-peligro-texto',
+  aprobacion: 'border-destructive/30 bg-destructive/10 text-destructive',
 }
 const PREVIEW_BLOCKED =
-  'border-2 border-dashed border-borde-fuerte cp-trama-rayado text-texto-tenue cursor-not-allowed'
+  'border-2 border-dashed border-input cp-trama-rayado text-muted-foreground/70 cursor-not-allowed'
 
 /** Tarea que se esta arrastrando, con su semana y su persona de origen. */
 const dragging = ref(null)
@@ -439,7 +439,7 @@ function previewOf(row, week) {
     return {
       principal: `${centimas(Number(celda.hours ?? 0) - horas)} h`,
       sub: `origen · −${horas} h`,
-      clases: `${PREVIEW_BORDER} bg-tarjeta text-texto-suave`,
+      clases: `${PREVIEW_BORDER} bg-card text-muted-foreground`,
       permitido: true,
       origen: true,
     }

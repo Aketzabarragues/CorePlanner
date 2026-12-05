@@ -1781,8 +1781,8 @@ describe('veredicto de politica de capacidad', () => {
     const wrapper = await mountMatrix()
 
     const marca = wrapper.get('[data-testid="cell-policy-aprobacion"]')
-    expect(marca.classes().join(' ')).toContain('bg-peligro-fondo')
-    expect(marca.classes().join(' ')).toContain('text-peligro-texto')
+    expect(marca.classes().join(' ')).toContain('bg-destructive/10')
+    expect(marca.classes().join(' ')).toContain('text-destructive')
     expect(marca.find('svg').exists()).toBe(true)
     expect(marca.text()).toContain('aprobación')
   })

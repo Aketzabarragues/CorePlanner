@@ -6,10 +6,10 @@
  * `role="group"` con su nombre accesible y cada boton, `aria-pressed`, para que
  * un lector de pantalla sepa cual es el activo. El aspecto es el mismo en
  * todos los usos (escala del Gantt, modo de la celda, vista del calendario):
- * pastilla agrupada, pista `bg-tarjeta-suave` y opcion activa en `bg-tarjeta`
- * con `shadow-control`.
+ * pastilla agrupada, pista `bg-muted` y opcion activa en `bg-card`
+ * con `shadow`.
  *
- * Altura: las opciones miden ~28 px (`px-2.5 py-1 text-cp-sm`) y la pista
+ * Altura: las opciones miden ~28 px (`px-2.5 py-1 text-sm`) y la pista
  * completa ~36 px (`p-1`), como el boceto. La caja visible queda por debajo
  * de los 40 px del suelo tactil, asi que cada opcion lleva un pseudo-elemento
  * transparente que extiende la zona pulsable a 40 px.

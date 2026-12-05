@@ -12,7 +12,7 @@
  * apilados) y el resto de atributos (`title`, `data-testid`).
  *
  * Monta `Avatar` + `AvatarFallback` de `ui/avatar`. La raiz lleva el `style`
- * de `pildora` (fondo y color del texto) y el radio `rounded-avatar`; el
+ * de `pildora` (fondo y color del texto) y el radio `rounded-full`; el
  * fallback, hijo, es transparente y solo aporta las iniciales. No se usan las
  * variantes de tamano del primitivo: el proyecto tiene 4 tamanos propios.
  */
@@ -32,10 +32,10 @@ const props = defineProps({
 
 /** Clases de cada tamano: las literales, para que lleguen al bundle. */
 const TAMANO_CLASSES = {
-  xs: 'h-4 w-4 text-cp-micro',
-  sm: 'h-6 w-6 text-cp-micro',
-  md: 'h-8 w-8 text-cp-sm',
-  lg: 'h-10 w-10 text-cp-base',
+  xs: 'h-4 w-4 text-xs',
+  sm: 'h-6 w-6 text-xs',
+  md: 'h-8 w-8 text-sm',
+  lg: 'h-10 w-10 text-base',
 }
 
 const claseTamano = computed(() => TAMANO_CLASSES[props.tamano] ?? TAMANO_CLASSES.md)

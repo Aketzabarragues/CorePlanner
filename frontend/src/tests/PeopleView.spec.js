@@ -451,7 +451,7 @@ describe('PeopleView', () => {
     const celda = fila.findAll('td')[3]
     expect(celda.text()).toBe('Objetivo')
     expect(celda.find('span').classes()).toContain('rounded-md')
-    expect(celda.find('span').classes()).toContain('bg-neutro-fondo')
+    expect(celda.find('span').classes()).toContain('bg-muted')
   })
 
   it('el contrato Techo lleva el tono azul, no el neutro', async () => {
@@ -496,9 +496,9 @@ describe('PeopleView', () => {
       'Con margen',
     ])
     expect(pildoras[0].classes()).toContain('bg-aviso-fondo')
-    expect(pildoras[2].classes()).toContain('bg-peligro-fondo')
+    expect(pildoras[2].classes()).toContain('bg-destructive/10')
     expect(pildoras[3].classes()).toContain('bg-ok-fondo')
-    expect(pildoras[4].classes()).toContain('bg-neutro-fondo')
+    expect(pildoras[4].classes()).toContain('bg-muted')
     // La pildora no parte en dos lineas.
     for (const pildora of pildoras) {
       expect(pildora.classes()).toContain('whitespace-nowrap')

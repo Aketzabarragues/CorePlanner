@@ -58,7 +58,7 @@ function colorAvatar(person) {
 function claseContrato(person) {
   return person.employment_type === 'techo'
     ? 'border-info-borde bg-info-fondo text-info-texto'
-    : 'border-borde bg-neutro-fondo text-neutro-texto'
+    : 'border-border bg-muted text-muted-foreground'
 }
 
 /**
@@ -74,15 +74,15 @@ function estadoDe(person) {
     return { label: 'Sin horario', clases: 'border-aviso-borde bg-aviso-fondo text-aviso-texto' }
   }
   if (person.capacity === null) {
-    return { label: 'Sin capacidad', clases: 'border-borde bg-neutro-fondo text-texto-suave' }
+    return { label: 'Sin capacidad', clases: 'border-border bg-muted text-muted-foreground' }
   }
   if (person.is_overloaded) {
-    return { label: 'Sobrecargada', clases: 'border-peligro-borde bg-peligro-fondo text-peligro-texto' }
+    return { label: 'Sobrecargada', clases: 'border-destructive/30 bg-destructive/10 text-destructive' }
   }
   if (person.hours === null) {
     return { label: 'Disponible', clases: 'border-ok-borde bg-ok-fondo text-ok-texto' }
   }
-  return { label: 'Con margen', clases: 'border-borde bg-neutro-fondo text-texto-suave' }
+  return { label: 'Con margen', clases: 'border-border bg-muted text-muted-foreground' }
 }
 </script>
 

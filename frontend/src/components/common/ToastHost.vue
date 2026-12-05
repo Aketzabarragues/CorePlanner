@@ -5,8 +5,8 @@
  * Dibuja la pila del store abajo a la derecha, por encima del velo de
  * ModalDialog (z-50 → z-[60]). Cada aviso reutiliza AlertBanner, el unico
  * patron de aviso de la aplicacion, con la variante `toast` (pastilla oscura
- * `bg-lateral-fondo` con `border-lateral-borde`, texto `text-lateral-texto`
- * y `shadow-flotante`). El contenedor no intercepta el raton donde no hay
+ * `bg-sidebar` con `border-sidebar-border`, texto `text-sidebar-foreground`
+ * y `shadow-lg`). El contenedor no intercepta el raton donde no hay
  * toast; cada toast si.
  */
 import { useToastStore } from '../../stores/toast'

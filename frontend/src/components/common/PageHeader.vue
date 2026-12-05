@@ -41,23 +41,23 @@ const props = defineProps({
 const TONOS = {
   ok: 'border-ok-borde bg-ok-fondo text-ok-texto',
   aviso: 'border-aviso-borde bg-aviso-fondo text-aviso-texto',
-  peligro: 'border-peligro-borde bg-peligro-fondo text-peligro-texto',
+  peligro: 'border-destructive/30 bg-destructive/10 text-destructive',
   info: 'border-info-borde bg-info-fondo text-info-texto',
-  neutro: 'border-neutro-borde bg-neutro-fondo text-neutro-texto',
+  neutro: 'border-border bg-muted text-muted-foreground',
 }
 const PUNTOS = {
   ok: 'bg-ok-punto',
   aviso: 'bg-aviso-punto',
-  peligro: 'bg-peligro-punto',
+  peligro: 'bg-destructive',
   info: 'bg-info-punto',
-  neutro: 'bg-neutro-punto',
+  neutro: 'bg-muted-foreground/80',
 }
 
 /** Sin tono la insignia se queda con su aspecto neutro por defecto. */
 const claseInsignia = computed(
   () =>
     TONOS[props.contexto?.tono] ??
-    'border-borde bg-tarjeta-suave text-texto-suave',
+    'border-border bg-muted text-muted-foreground',
 )
 const puntoClase = computed(
   () => (props.contexto?.punto ? PUNTOS[props.contexto.tono] ?? PUNTOS.neutro : ''),

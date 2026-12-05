@@ -757,7 +757,7 @@ watch(() => props.id, load)
             <button
               type="button"
               :disabled="borrandoGuardando || ((borrando?.task_count ?? 0) > 0 && !destino)"
-              class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-destructive/10 px-3 py-1.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+              class="inline-flex min-h-10 items-center rounded-md border border-destructive/30 bg-destructive/10 px-3 py-1.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               data-testid="task-status-delete-confirm"
               @click="borrarEstado"
             >

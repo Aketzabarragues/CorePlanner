@@ -209,12 +209,12 @@ function weekBarWidth(item) {
 const PILDORA_ESTADO = {
   active: 'bg-ok-fondo text-ok-texto',
   paused: 'bg-aviso-fondo text-aviso-texto',
-  neutral: 'bg-neutro-fondo text-neutro-texto',
+  neutral: 'bg-muted text-muted-foreground',
 }
 const PUNTO_ESTADO = {
   active: 'bg-ok-punto',
   paused: 'bg-aviso-punto',
-  neutral: 'bg-neutro-punto',
+  neutral: 'bg-muted-foreground/80',
 }
 
 /** Pestana activa de este espacio: la vista es la propia seccion. */
@@ -223,8 +223,8 @@ const tab = computed(() => 'Resumen')
 /** Aspecto de una pestana, segun sea la abierta o no. */
 function tabClass(name) {
   return tab.value === name
-    ? 'bg-tarjeta text-texto-marca font-semibold shadow-control'
-    : 'text-texto-suave hover:bg-tarjeta/70 hover:text-texto'
+    ? 'bg-card text-accent-foreground font-semibold shadow'
+    : 'text-muted-foreground hover:bg-card/70 hover:text-foreground'
 }
 
 onMounted(load)

@@ -7,8 +7,8 @@
  * SidePanel no se migra: sobrevive como excepcion, como columna lateral
  * no modal del desglose de celda de la matriz.
  *
- * Aspecto: cabecera gris (`bg-tarjeta-suave`, borde `border-borde`) con
- * cierre de icono, cuerpo con `p-5` y velo `bg-overlay/45`.
+ * Aspecto: cabecera gris (`bg-muted`, borde `border-border/50`) con
+ * cierre de icono, cuerpo con `p-5` y velo `bg-black/80`.
  *
  * Slots:
  *   default  — cuerpo del dialogo (con scroll independiente).

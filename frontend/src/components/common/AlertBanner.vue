@@ -12,8 +12,8 @@
  *
  * Variantes: `success`, `warning`, `info`, `error` (bloques en linea de tono
  * claro, fondo/texto/borde del estado e icono del color del texto) y `toast`
- * (pastilla oscura `bg-lateral-fondo` con `border-lateral-borde`, texto
- * `text-lateral-texto` e icono en el `punto` del estado: el punto es el unico
+ * (pastilla oscura `bg-sidebar` con `border-sidebar-border`, texto
+ * `text-sidebar-foreground` e icono en el `punto` del estado: el punto es el unico
  * color de estado que aguanta un fondo oscuro).
  *
  * Los nombres de las variantes se guardan en constantes y no en el atributo
@@ -56,15 +56,15 @@ const ICONO_PUNTO = {
   [SUCCESS]: 'bg-ok-punto',
   [WARNING]: 'bg-aviso-punto',
   [INFO]: 'bg-info-punto',
-  [ERROR]: 'bg-peligro-punto',
+  [ERROR]: 'bg-destructive',
 }
 
 const TONOS = {
   [SUCCESS]: 'border-ok-borde bg-ok-fondo text-ok-texto',
   [WARNING]: 'border-aviso-borde bg-aviso-fondo text-aviso-texto',
-  [ERROR]: 'border-peligro-borde bg-peligro-fondo text-peligro-texto',
+  [ERROR]: 'border-destructive/30 bg-destructive/10 text-destructive',
   [INFO]: 'border-info-borde bg-info-fondo text-info-texto',
-  [TOAST]: 'border-lateral-borde bg-lateral-fondo text-lateral-texto',
+  [TOAST]: 'border-sidebar-border bg-sidebar text-sidebar-foreground',
 }
 
 const icono = computed(() => ICONES[props.variant] ?? 'info')

@@ -127,7 +127,7 @@ describe('PageHeader', () => {
     const insignia = wrapper.find('.rounded-full')
     expect(insignia.text()).toBe('Sin departamento')
     expect(insignia.classes()).toEqual(
-      expect.arrayContaining(['border-borde', 'bg-tarjeta-suave', 'text-texto-suave']),
+      expect.arrayContaining(['border-border', 'bg-muted', 'text-muted-foreground']),
     )
     // Sin punto no sale el punto.
     expect(insignia.find('span[aria-hidden="true"]').exists()).toBe(false)
@@ -147,16 +147,22 @@ describe('PageHeader', () => {
   })
 
   it('cada tono da su clase al fondo, al borde y al punto', () => {
-    for (const tono of ['ok', 'peligro', 'info', 'neutro']) {
+    const esperados = {
+      ok: ['border-ok-borde', 'bg-ok-fondo', 'text-ok-texto', 'bg-ok-punto'],
+      peligro: ['border-destructive/30', 'bg-destructive/10', 'text-destructive', 'bg-destructive'],
+      info: ['border-info-borde', 'bg-info-fondo', 'text-info-texto', 'bg-info-punto'],
+      neutro: ['border-border', 'bg-muted', 'text-muted-foreground', 'bg-muted-foreground/80'],
+    }
+    for (const [tono, clases] of Object.entries(esperados)) {
       const wrapper = mount(PageHeader, {
         props: { title: 'Panel', contexto: { texto: 'x', tono, punto: true } },
       })
 
       const insignia = wrapper.find('.rounded-full')
       expect(insignia.classes()).toEqual(
-        expect.arrayContaining([`border-${tono}-borde`, `bg-${tono}-fondo`, `text-${tono}-texto`]),
+        expect.arrayContaining(clases.slice(0, 3)),
       )
-      expect(insignia.find('span[aria-hidden="true"]').classes()).toContain(`bg-${tono}-punto`)
+      expect(insignia.find('span[aria-hidden="true"]').classes()).toContain(clases[3])
     }
   })
 
@@ -193,7 +199,7 @@ describe('PageHeader', () => {
     })
 
     expect(wrapper.find('.rounded-full').find('span[aria-hidden="true"]').classes()).toContain(
-      'bg-neutro-punto',
+      'bg-muted-foreground/80',
     )
   })
 
@@ -211,6 +217,6 @@ describe('PageHeader', () => {
     expect(insignia.text()).toContain('S48 – S03')
     expect(
       insignia.classes(),
-    ).toEqual(expect.arrayContaining(['border-borde', 'bg-tarjeta-suave', 'text-texto-suave']))
+    ).toEqual(expect.arrayContaining(['border-border', 'bg-muted', 'text-muted-foreground']))
   })
 })

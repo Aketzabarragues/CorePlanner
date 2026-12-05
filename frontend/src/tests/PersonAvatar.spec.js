@@ -31,22 +31,22 @@ describe('PersonAvatar', () => {
     const xs = montar({ tamano: 'xs' })
     expect(xs.classes()).toContain('h-4')
     expect(xs.classes()).toContain('w-4')
-    expect(xs.classes()).toContain('text-cp-micro')
+    expect(xs.classes()).toContain('text-xs')
 
     const sm = montar({ tamano: 'sm' })
     expect(sm.classes()).toContain('h-6')
     expect(sm.classes()).toContain('w-6')
-    expect(sm.classes()).toContain('text-cp-micro')
+    expect(sm.classes()).toContain('text-xs')
 
     const md = montar()
     expect(md.classes()).toContain('h-8')
     expect(md.classes()).toContain('w-8')
-    expect(md.classes()).toContain('text-cp-sm')
+    expect(md.classes()).toContain('text-sm')
 
     const lg = montar({ tamano: 'lg' })
     expect(lg.classes()).toContain('h-10')
     expect(lg.classes()).toContain('w-10')
-    expect(lg.classes()).toContain('text-cp-base')
+    expect(lg.classes()).toContain('text-base')
   })
 
   it('con color, el estilo es la pildora: fondo pastel y texto con contraste', () => {

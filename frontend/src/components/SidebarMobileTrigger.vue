@@ -17,7 +17,7 @@ const { openMobile } = useSidebar()
 
 <template>
   <SidebarTrigger
-    class="flex h-11 w-11 flex-none items-center justify-center rounded-control border border-borde-fuerte bg-tarjeta text-texto-suave transition-colors hover:bg-tarjeta-suave focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foco sm:hidden"
+    class="flex h-11 w-11 flex-none items-center justify-center rounded-md border border-input bg-card text-muted-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:hidden"
     aria-label="Abrir el menú"
     :aria-expanded="openMobile"
     data-testid="menu-toggle"

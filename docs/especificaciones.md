@@ -1504,7 +1504,7 @@ vista global con filtro, asi que no entra en el menu global.
   Tablero, con `projectIn: 'params'`.
 - Tambien es una pestaña del resumen del proyecto, para que el camino sea el mismo
   desde los dos sitios.
-- Icono `list` propio en `AppIcon.vue`.
+- Icono `list` en `AppIcon.vue`.
 
 **La tabla**
 
@@ -1563,8 +1563,8 @@ vista global con filtro, asi que no entra en el menu global.
 1. **Es una vista del proyecto, no una vista global con filtro**: por eso la ruta
    lleva el id del proyecto y la entrada va en el menu del proyecto
    (`projectIn: 'params'`), no en el global.
-2. **El icono `list` es nuevo**: en Heroicons las rutas `list` y `board` son
-   identicas, y `board` ya lo usa el Tablero.
+2. **El icono `list` es propio**: `AppIcon` lo dibuja con el icono `list` de lucide,
+   distinto del `columns` que usa el Tablero.
 3. **El orden por defecto es por fecha de inicio**: es la columna por la que se
    planifica. Titulo y responsable se ordenan de forma alfabetica.
 4. **Clic en la cabecera ordena ascendente y otro clic invierte**: al cambiar de

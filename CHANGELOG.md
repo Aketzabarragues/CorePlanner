@@ -49,6 +49,22 @@ Versionado segun [SemVer](https://semver.org/lang/es/).
 
 ### Changed
 
+- **frontend**: segunda ola de componentes propios migrados a los primitivos de
+  shadcn-vue, sin cambiar la API publica ni los sitios de uso. `SegmentedControl` se
+  monta sobre `ui/toggle-group` (`ToggleGroup` + `ToggleGroupItem` en modo `single`): el
+  `role="group"` del contenedor y el `aria-pressed` de cada boton los aporta reka, asi que
+  ya no se mantienen a mano. Los controles de las cabeceras del Gantt y del calendario
+  (`frontend/src/views/GanttView.vue` y `frontend/src/views/CalendarView.vue`, solo dentro
+  del `PageHeader`) pasan a `ui/button` y `ui/toggle`, con el criterio de la naturaleza
+  del control: lo que enciende y apaga un estado (la ruta critica y el modo ampliado) va
+  a `Toggle`, y lo que es una accion (periodo, zoom, exportacion, plan completo,
+  colapsar y expandir) va a `Button`. Se conservan todos los `data-testid`, `aria-label`,
+  `title`, textos, iconos y estados deshabilitados.
+- **frontend**: `AppIcon` dibuja los iconos con `lucide-vue-next` en vez de trazados SVG
+  de Heroicons a mano. El mapa queda en los 30 nombres que el repo usa de verdad, cada
+  uno con su icono de lucide; las tres claves sin uso (`chevronDown`, `chevronUp` y
+  `globe`) se retiran. El trazo se fija a 1.5 (lucide usa 2 por defecto) y el tamano lo
+  hereda del contenedor. La API publica no cambia: una sola prop `name`.
 - **frontend**: los componentes propios que hacian el mismo trabajo que un primitivo se
   reescriben por dentro como envoltorios finos, sin cambiar su API publica ni los sitios
   de uso: `BaseCard` (`ui/card`), `PersonAvatar` (`ui/avatar`), `KpiCard` (`ui/card` +

@@ -1,6 +1,5 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { nextTick } from 'vue'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
@@ -2164,12 +2163,18 @@ describe('columnas y orden del panel de nombres', () => {
     const { wrapper, router } = await mountGantt({ cols: 'persona', group: 'persona' })
 
     await wrapper.get('[data-testid="gantt-toggle-columns"]').trigger('click')
+    await flushPromises()
 
+    // El panel vive en un portal de document.body: las casillas se leen de ahi.
     expect(wrapper.get('[data-testid="gantt-columns-count"]').text()).toBe('1')
-    expect(wrapper.get('[data-testid="gantt-column-persona"]').element.checked).toBe(true)
-    expect(wrapper.get('[data-testid="gantt-column-inicio"]').element.checked).toBe(false)
+    const casillas = document.body.querySelectorAll('[data-testid^="gantt-column-"]')
+    expect(casillas.length).toBeGreaterThan(0)
+    const porClave = Object.fromEntries([...casillas].map((casilla) => [casilla.dataset.testid, casilla]))
+    expect(porClave['gantt-column-persona'].checked).toBe(true)
+    expect(porClave['gantt-column-inicio'].checked).toBe(false)
 
-    await wrapper.get('[data-testid="gantt-column-inicio"]').setValue(true)
+    porClave['gantt-column-inicio'].checked = true
+    porClave['gantt-column-inicio'].dispatchEvent(new Event('change', { bubbles: true }))
     await flushPromises()
     await flushPromises()
 
@@ -2417,6 +2422,9 @@ describe('rango de fechas del diagrama', () => {
 
   afterEach(() => {
     vi.restoreAllMocks()
+    // El panel del Popover vive en un portal de document.body: sin limpiarlo,
+    // el panel de un test se confunde con el del siguiente.
+    document.body.innerHTML = ''
   })
 
   it('el panel abre y se cierra al pulsar fuera', async () => {
@@ -2424,16 +2432,28 @@ describe('rango de fechas del diagrama', () => {
 
     const { wrapper } = await mountGantt()
 
-    expect(wrapper.find('[data-testid="gantt-range-panel"]').exists()).toBe(false)
+    // El panel del Popover vive en un portal de document.body: se consulta
+    // desde ahi, y el cierre por pulsar fuera se despacha con `pointerdown`,
+    // que es el evento que escucha reka.
+    // El estado del panel lo dice su `data-state`: `open` mientras esta
+    // abierto y `closed` cuando se cierra. No se mira que el elemento salga
+    // del DOM, porque reka lo deja un momento mientras sale la animacion.
+    const panel = () => document.body.querySelector('[data-testid="gantt-range-panel"]')
+    const abierto = () => panel()?.getAttribute('data-state') === 'open'
+    expect(abierto()).toBe(false)
     await wrapper.get('[data-testid="gantt-toggle-range"]').trigger('click')
-    expect(wrapper.find('[data-testid="gantt-range-panel"]').exists()).toBe(true)
+    await flushPromises()
+    expect(abierto()).toBe(true)
 
+    // El listener de pointerdown fuera se registra en un setTimeout(0): deja
+    // pasar el macrotask antes de despachar el evento.
+    await new Promise((resolver) => setTimeout(resolver, 0))
     const fuera = document.createElement('div')
     document.body.appendChild(fuera)
-    fuera.dispatchEvent(new MouseEvent('click', { bubbles: true }))
+    fuera.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))
     fuera.remove()
-    await nextTick()
-    expect(wrapper.find('[data-testid="gantt-range-panel"]').exists()).toBe(false)
+    await flushPromises()
+    expect(abierto()).toBe(false)
   })
 
   it('dos fechas mas Aplicar escriben la URL y el diagrama muestra el tramo', async () => {
@@ -2445,14 +2465,26 @@ describe('rango de fechas del diagrama', () => {
     expect(Number(wrapper.get('[data-testid="gantt-svg"]').attributes('width'))).toBe(14 * 14)
 
     await wrapper.get('[data-testid="gantt-toggle-range"]').trigger('click')
-    await wrapper.get('[data-testid="gantt-range-from"]').setValue('2026-11-05')
-    await wrapper.get('[data-testid="gantt-range-to"]').setValue('2026-11-07')
-    await wrapper.get('[data-testid="gantt-range-apply"]').trigger('click')
+    await flushPromises()
+    // Los campos y el boton del panel viven en el portal de document.body.
+    const desde = document.body.querySelector('[data-testid="gantt-range-from"]')
+    const hasta = document.body.querySelector('[data-testid="gantt-range-to"]')
+    desde.value = '2026-11-05'
+    desde.dispatchEvent(new Event('input', { bubbles: true }))
+    hasta.value = '2026-11-07'
+    hasta.dispatchEvent(new Event('input', { bubbles: true }))
+    await flushPromises()
+    document.body
+      .querySelector('[data-testid="gantt-range-apply"]')
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
 
     expect(router.currentRoute.value.query.from).toBe('2026-11-05')
     expect(router.currentRoute.value.query.to).toBe('2026-11-07')
-    expect(wrapper.find('[data-testid="gantt-range-panel"]').exists()).toBe(false)
+    // El panel se cierra al aplicar: lo dice su `data-state`.
+    expect(
+      document.body.querySelector('[data-testid="gantt-range-panel"]')?.getAttribute('data-state'),
+    ).not.toBe('open')
     // El tramo ampliado es la semana ISO del 2 al 8 de noviembre: una sola
     // celda de semana en el eje y 7 dias a 14 px en el lienzo.
     expect(Number(wrapper.get('[data-testid="gantt-svg"]').attributes('width'))).toBe(7 * 14)
@@ -2469,7 +2501,10 @@ describe('rango de fechas del diagrama', () => {
     expect(Number(wrapper.get('[data-testid="gantt-svg"]').attributes('width'))).toBe(7 * 14)
 
     await wrapper.get('[data-testid="gantt-toggle-range"]').trigger('click')
-    await wrapper.get('[data-testid="gantt-range-shortcut-plan"]').trigger('click')
+    await flushPromises()
+    document.body
+      .querySelector('[data-testid="gantt-range-shortcut-plan"]')
+      .dispatchEvent(new MouseEvent('click', { bubbles: true }))
     await flushPromises()
 
     expect(router.currentRoute.value.query.from).toBeUndefined()
@@ -2509,7 +2544,10 @@ describe('rango de fechas del diagrama', () => {
     for (const [indice, { atajo, desde, hasta, dias }] of casos.entries()) {
       const { wrapper, router } = await mountGantt()
       await wrapper.get('[data-testid="gantt-toggle-range"]').trigger('click')
-      await wrapper.get(atajo).trigger('click')
+      await flushPromises()
+      document.body
+        .querySelector(atajo)
+        .dispatchEvent(new MouseEvent('click', { bubbles: true }))
       await flushPromises()
 
       const query = router.currentRoute.value.query

@@ -2,9 +2,15 @@
 /**
  * Panel de rango de fechas del diagrama de Gantt.
  *
- * Es el patron del panel de columnas: un boton que abre un desplegable
- * absoluto, que se cierra al pulsar fuera. El rango vive en la URL (`?from=`
- * y `?to=`), asi que el panel solo propone el rango y la vista lo escribe.
+ * Usa el primitivo Popover (shadcn-vue / reka-ui): el disparador lleva el
+ * `aria-expanded` y el estado de apertura, y el contenido vive en un portal
+ * de `document.body`. El popover se cierra solo al pulsar fuera (pointerdown)
+ * y con Escape, asi que aqui no hay listener de `document`. El rango vive en
+ * la URL (`?from=` y `?to=`), asi que el panel solo propone el rango y la
+ * vista lo escribe.
+ *
+ * El Popover es controlado (`v-model:open`) porque escribir un rango o pulsar
+ * un atajo debe cerrar el panel desde dentro del componente.
  *
  * Los dos campos son de fecha y llevan las mismas clases que los del
  * formulario de tarea, para que el control se ve igual que los demas de la
@@ -12,9 +18,10 @@
  * de los campos. Un rango a medias no se escribe: para borrar el rango esta
  * el atajo "Todo el plan" y, en la barra, el boton "Completo".
  */
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import AppIcon from '../AppIcon.vue'
+import { Popover, PopoverContent, PopoverTrigger } from '../ui/popover'
 import { addDays, diffDays, parseIsoDate, toIsoDate } from '../../utils/ganttScale'
 import { localDateKey } from '../../utils/month'
 import { isoWeekKey, weekMonday } from '../../utils/weeks'
@@ -34,7 +41,6 @@ const abierto = ref(false)
 const desdeInput = ref('')
 const hastaInput = ref('')
 const error = ref('')
-const root = ref(null)
 
 /** Dias del rango elegido: el contador del boton. */
 const diasElegidos = computed(() => {
@@ -58,20 +64,9 @@ function sincronizar() {
 }
 
 watch(() => [props.desde, props.hasta], sincronizar)
-
-/** Abre y cierra el panel. */
-function alternar() {
-  abierto.value = !abierto.value
-  if (abierto.value) sincronizar()
-}
-
-/** Cierra el panel cuando se pulsa fuera. */
-function onDocumentClick(event) {
-  if (!root.value?.contains(event.target)) abierto.value = false
-}
-
-onMounted(() => document.addEventListener('click', onDocumentClick))
-onUnmounted(() => document.removeEventListener('click', onDocumentClick))
+watch(abierto, (value) => {
+  if (value) sincronizar()
+})
 
 /**
  * Escribe un rango y cierra el panel.
@@ -134,32 +129,34 @@ function atajoCuatroSemanas() {
 </script>
 
 <template>
-  <div ref="root" class="relative">
-    <button
-      type="button"
-      class="relative inline-flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:justify-start 2xl:gap-2 2xl:px-3"
-      :aria-expanded="abierto"
-      aria-label="Elegir el rango de fechas"
-      title="Elegir el rango de fechas"
-      data-testid="gantt-toggle-range"
-      @click="alternar"
-    >
-      <span class="h-4 w-4 text-muted-foreground/70"><AppIcon name="calendar" /></span>
-      <span class="hidden text-sm font-medium 2xl:inline">Rango</span>
-      <span
-        v-if="diasElegidos"
-        class="rounded-full bg-primary px-1.5 text-xs font-semibold tabular-nums text-primary-foreground"
-        data-testid="gantt-range-days"
+  <!-- Con `unmount-on-hide` el contenido sale del DOM al cerrarse, como en el
+       patron anterior con `v-if`; sin el, reka lo conserva oculto para la
+       animacion de salida. -->
+  <Popover v-model:open="abierto" unmount-on-hide>
+    <PopoverTrigger as-child>
+      <!-- Sin `aria-expanded` a mano: PopoverTrigger as-child lo escribe. -->
+      <button
+        type="button"
+        class="relative inline-flex items-center justify-center rounded-md border border-input bg-card p-1.5 text-foreground after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] 2xl:w-auto 2xl:justify-start 2xl:gap-2 2xl:px-3"
+        aria-label="Elegir el rango de fechas"
+        title="Elegir el rango de fechas"
+        data-testid="gantt-toggle-range"
       >
-        {{ diasElegidos }}
-      </span>
-    </button>
+        <span class="h-4 w-4 text-muted-foreground/70"><AppIcon name="calendar" /></span>
+        <span class="hidden text-sm font-medium 2xl:inline">Rango</span>
+        <span
+          v-if="diasElegidos"
+          class="rounded-full bg-primary px-1.5 text-xs font-semibold tabular-nums text-primary-foreground"
+          data-testid="gantt-range-days"
+        >
+          {{ diasElegidos }}
+        </span>
+      </button>
+    </PopoverTrigger>
 
-    <div
-      v-if="abierto"
-      class="absolute left-0 z-30 mt-1 w-72 rounded-md bg-card p-3 shadow-lg ring-1 ring-border"
-      data-testid="gantt-range-panel"
-    >
+    <!-- El ancho y el fondo son los del panel original; el border y la sombra
+         los pone la clase base del primitivo. -->
+    <PopoverContent align="start" class="w-72 bg-card p-3" data-testid="gantt-range-panel">
       <span class="text-xs font-semibold text-muted-foreground/70">
         Rango de fechas
       </span>
@@ -239,6 +236,6 @@ function atajoCuatroSemanas() {
       >
         Aplicar
       </button>
-    </div>
-  </div>
+    </PopoverContent>
+  </Popover>
 </template>

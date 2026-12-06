@@ -68,12 +68,18 @@ Rama `shadcn-puro`, 4 commits publicados (`8fd910f`, `8a8ab72`, `9805026`, `c894
 
 ## 4) Pendientes / Siguiente paso inmediato
 
-- **Nada pendiente de esta tanda.** Las 3 fases estan publicadas en `shadcn-puro`.
+- **Nada pendiente.** La segunda ola (3 fases) y la correccion puntual de los botones
+  deshabilitados estan publicadas en `shadcn-puro`.
 - `Main` intacto: no hay merge.
 - Conocimiento actualizado en `.operator/specs/shadcn-vue.md` (medidas fijas de los
-  primitivos, mapa de iconos, contrato de accesibilidad) y en `.operator/operator.md`
-  (la bateria completa se corre con `--no-file-parallelism`).
+  primitivos, mapa de iconos, contrato de accesibilidad, y el `disabled:` completo que
+  hay que restituir al migrar) y en `.operator/operator.md` (la bateria completa se
+  corre con `--no-file-parallelism`).
 - **Nota de entorno**: con el pool de workers por defecto, Vitest pierde ficheros de
   test enteros ("Worker exited unexpectedly") y el total varia entre 1204, 1193 y 1090.
   Sin paralelismo es estable: 1201 pasan y 3 fallan (los preexistentes de
   `SettingsView.spec.js`).
+- **Lecion de la migracion**: al pasar un `<button>` propio a `ui/button`, el estado
+  deshabilitado hay que compararlo entero, no solo el color. La base del `cva` trae
+  `disabled:opacity-50` de serie, que se suma a los colores propios del boton, y
+  `disabled:pointer-events-none` que oculta el `disabled:cursor-not-allowed` original.

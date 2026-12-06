@@ -832,7 +832,7 @@ watch(
             <span class="inline-flex h-3.5 w-3.5">
               <AppIcon name="chevronRight" />
             </span>
-          </button>
+          </Button>
         </div>
 
         <Button

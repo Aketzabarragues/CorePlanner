@@ -1961,7 +1961,7 @@ useTaskReload(load)
           <Button
             variant="ghost"
             size="sm"
-            class="relative h-auto px-2.5 py-1 text-sm text-muted-foreground focus-visible:ring-2 hover:bg-card/70 hover:text-foreground disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+            class="relative h-auto px-2.5 py-1 text-sm text-muted-foreground focus-visible:ring-2 hover:bg-card/70 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-100 disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             :disabled="!clavesDeGrupos.length"
             aria-label="Colapsar todos los grupos"
             title="Colapsar todos los grupos"
@@ -1973,7 +1973,7 @@ useTaskReload(load)
           <Button
             variant="ghost"
             size="sm"
-            class="relative h-auto px-2.5 py-1 text-sm text-muted-foreground focus-visible:ring-2 hover:bg-card/70 hover:text-foreground disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
+            class="relative h-auto px-2.5 py-1 text-sm text-muted-foreground focus-visible:ring-2 hover:bg-card/70 hover:text-foreground disabled:cursor-not-allowed disabled:opacity-100 disabled:bg-transparent disabled:text-muted-foreground/70 after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-['']"
             :disabled="!colapsados.size"
             aria-label="Expandir todos los grupos"
             title="Expandir todos los grupos"
@@ -2012,7 +2012,7 @@ useTaskReload(load)
         >
           <Button
             variant="outline"
-            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:bg-muted disabled:text-muted-foreground/70"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground/70"
             aria-label="Periodo anterior"
             :disabled="rangoCompleto"
             data-testid="range-previous"
@@ -2033,7 +2033,7 @@ useTaskReload(load)
           </span>
           <Button
             variant="outline"
-            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:bg-muted disabled:text-muted-foreground/70"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-card after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground/70"
             aria-label="Periodo siguiente"
             :disabled="rangoCompleto"
             data-testid="range-next"
@@ -2065,7 +2065,7 @@ useTaskReload(load)
         >
           <Button
             variant="outline"
-            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:text-muted-foreground/70"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:opacity-100 disabled:text-muted-foreground/70"
             aria-label="Menos detalle"
             :disabled="zoom <= ZOOM_MIN"
             data-testid="gantt-zoom-out"
@@ -2077,7 +2077,7 @@ useTaskReload(load)
           </Button>
           <Button
             variant="outline"
-            class="relative h-auto gap-1.5 border-input bg-card px-2.5 py-1.5 text-sm text-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:text-muted-foreground/70"
+            class="relative h-auto gap-1.5 border-input bg-card px-2.5 py-1.5 text-sm text-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:opacity-100 disabled:text-muted-foreground/70"
             aria-label="Ajustar al ancho"
             :disabled="zoom === 1"
             data-testid="gantt-zoom-fit"
@@ -2090,7 +2090,7 @@ useTaskReload(load)
           </Button>
           <Button
             variant="outline"
-            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:text-muted-foreground/70"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:opacity-100 disabled:text-muted-foreground/70"
             aria-label="Más detalle"
             :disabled="zoom >= ZOOM_MAX"
             data-testid="gantt-zoom-in"
@@ -2121,7 +2121,7 @@ useTaskReload(load)
           <Button
             v-if="projectFilter"
             variant="outline"
-            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:bg-muted disabled:text-muted-foreground/70"
+            class="relative h-auto w-auto border-input bg-card p-1.5 text-muted-foreground shadow-none focus-visible:ring-2 hover:bg-muted after:absolute after:-inset-y-2.5 after:left-0 after:right-0 after:content-[''] disabled:cursor-not-allowed disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground/70"
             :disabled="exportandoIcs"
             aria-label="Exportar el calendario en iCal"
             title="Exportar el calendario en iCal"
